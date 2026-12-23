@@ -74,7 +74,7 @@ export function EndpointView({ endpoint }: { endpoint: Endpoint }) {
           <div ref={results} className="flex min-w-0 scroll-mt-4 flex-col gap-4">
             {result && <ResultsPanel result={result} token={token} />}
             <Section title="curl" description="Reads your token from $ASANA_TOKEN, so it is safe to share.">
-              <CodeBlock label="curl command" code={previewCurl(endpoint, input, file?.name)} />
+              <CodeBlock label="curl command" language="curl" code={previewCurl(endpoint, input, file?.name)} />
             </Section>
           </div>
         </div>

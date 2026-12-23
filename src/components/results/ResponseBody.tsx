@@ -33,7 +33,7 @@ export function ResponseBody({ body }: { body: string }) {
         <FilteredTables value={parsed.value} />
       </Tabs.Panel>
       <Tabs.Panel id="raw" className="pt-4">
-        <CodeBlock label={LABEL} code={JSON.stringify(parsed.value, null, 2)} />
+        <CodeBlock label={LABEL} language="json" code={JSON.stringify(parsed.value, null, 2)} />
       </Tabs.Panel>
     </Tabs>
   );

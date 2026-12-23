@@ -28,3 +28,19 @@ test("a code block copies its exact text", async () => {
   expect(await navigator.clipboard.readText()).toBe("curl \\\n  'x'");
   expect(await screen.findByText("Copied")).toBeInTheDocument();
 });
+
+test("a code block colors its language and still copies the exact text", async () => {
+  const user = userEvent.setup();
+  const code = '{\n  "name": "Buy milk"\n}';
+  render(<CodeBlock label="response body" code={code} language="json" />);
+  expect(screen.getByText('"name"')).toHaveClass("text-code-key");
+  expect(screen.getByText('"Buy milk"')).toHaveClass("text-code-string");
+  expect(screen.getByRole("region").querySelector("pre")!.textContent).toBe(code);
+  await user.click(screen.getByRole("button", { name: "Copy response body" }));
+  expect(await navigator.clipboard.readText()).toBe(code);
+});
+
+test("a code block without a language is plain", () => {
+  render(<CodeBlock label="response body" code={'<html>"x"</html>'} />);
+  expect(screen.getByRole("region").querySelector("pre span")).toBeNull();
+});

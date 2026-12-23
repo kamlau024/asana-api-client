@@ -46,6 +46,19 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await seriousIssues(page)).toEqual([]);
     });
 
+    test("highlighted code has no serious accessibility issues", async ({ page }) => {
+      await saveToken(page);
+      await open(page, "/endpoints/projects/getProjects");
+      await page.getByRole("button", { name: "Get multiple projects" }).click();
+      await page.getByRole("tab", { name: "Raw JSON" }).click();
+      const body = page.getByRole("region", { name: "response body" });
+      await expect(body.getByText('"name"').first()).toHaveCSS(
+        "color",
+        colorScheme === "light" ? "rgb(11, 92, 173)" : "rgb(158, 220, 242)",
+      );
+      expect(await seriousIssues(page)).toEqual([]);
+    });
+
     test("pinned groups have no serious accessibility issues", async ({ page }) => {
       await open(page, "/");
       await page.getByRole("button", { name: "Pin Jobs", exact: true }).click();

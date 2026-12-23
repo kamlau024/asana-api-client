@@ -8,6 +8,10 @@
   --color-brand-coral: var(--brand-coral);
   --color-brand-pink: var(--brand-pink);
   --color-on-brand: var(--on-brand);
+  --color-code-key: var(--code-key);
+  --color-code-string: var(--code-string);
+  --color-code-number: var(--code-number);
+  --color-code-keyword: var(--code-keyword);
   --color-verb-get: var(--verb-get);
   --color-verb-post: var(--verb-post);
   --color-verb-put: var(--verb-put);

@@ -36,7 +36,7 @@ export function ResultsPanel({ result, token }: { result: RelayResult; token: st
       <RequestHeaders headers={request.headers} token={token} />
       {request.body !== null && (
         <Section title="Request body sent">
-          <CodeBlock label="request body" code={pretty(request.body)} />
+          <RequestBody body={request.body} />
         </Section>
       )}
     </>
@@ -66,7 +66,8 @@ function RequestHeaders({ headers, token }: { headers: Exchange["request"]["head
   );
 }
 
-function pretty(body: string): string {
+function RequestBody({ body }: { body: string }) {
   const parsed = parseBody(body);
-  return parsed.kind === "json" ? JSON.stringify(parsed.value, null, 2) : body;
+  if (parsed.kind !== "json") return <CodeBlock label="request body" code={body} />;
+  return <CodeBlock label="request body" language="json" code={JSON.stringify(parsed.value, null, 2)} />;
 }

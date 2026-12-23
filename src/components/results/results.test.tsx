@@ -83,7 +83,7 @@ describe("request and headers", () => {
     expect(screen.queryByRole("group", { name: "Request body sent" })).not.toBeInTheDocument();
     unmount();
     show(exchange(200, {}, { method: "POST", body: '{"data":{"name":"A"}}' }));
-    expect(group("Request body sent").getByText(/"name": "A"/)).toBeInTheDocument();
+    expect(group("Request body sent").getByRole("region")).toHaveTextContent('"name": "A"');
   });
 });
 

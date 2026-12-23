@@ -14,6 +14,12 @@
   --verb-put: #ffb469;
   --verb-delete: #ffadcd;
 
+  /* Syntax colors, all derived. */
+  --code-key: #0b5cad;
+  --code-string: #1b6e2d;
+  --code-number: #9a4a00;
+  --code-keyword: #8a1fa0;
+
   --background: #f3f3f3;
   --foreground: #0b0505;
   --surface: #ffffff;
@@ -45,6 +51,11 @@
 }
 
 .dark {
+  --code-key: #9edcf2;
+  --code-string: #9ef2a4;
+  --code-number: #ffb469;
+  --code-keyword: #ffc9ff;
+
   --background: #0b0505;
   --foreground: #ffffff;
   --surface: #1a1313; /* derived */
