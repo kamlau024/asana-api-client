@@ -37,7 +37,8 @@ export async function handleRelay(req: Request, options: Options): Promise<Respo
   try {
     return reply({ ok: true, exchange: await relay(req, options) }, 200);
   } catch (e) {
-    const error = e instanceof RelayError ? e : new RelayError("bad_request", "The app could not process this request.");
+    const error =
+      e instanceof RelayError ? e : new RelayError("bad_request", "The app could not process this request.");
     return reply({ ok: false, error: { kind: error.kind, message: error.message } }, HTTP_STATUS[error.kind]);
   }
 }

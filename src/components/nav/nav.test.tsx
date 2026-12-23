@@ -1,0 +1,118 @@
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+import { location, router } from "../../../tests/navigation";
+import { Providers } from "@/components/shell/Providers";
+import { ApiNav } from "./ApiNav";
+import { ResizablePanel } from "./ResizablePanel";
+
+beforeEach(() => {
+  localStorage.clear();
+  act(() => void window.dispatchEvent(new StorageEvent("storage", { key: null })));
+  location.pathname = "/";
+  vi.clearAllMocks();
+});
+
+const renderNav = (onNavigate = () => {}) =>
+  render(
+    <Providers>
+      <ApiNav onNavigate={onNavigate} />
+    </Providers>,
+  );
+const rows = () => screen.getAllByRole("row");
+const row = (name: string | RegExp) => screen.getByRole("row", { name });
+const search = () => screen.getByRole("searchbox", { name: "Filter API resources" });
+
+describe("ApiNav", () => {
+  test("shows the title, then the search, then the tree of 59 groups", () => {
+    renderNav();
+    const title = screen.getByRole("heading", { name: "API Resources" });
+    const tree = screen.getByRole("treegrid", { name: "API Resources" });
+    expect(title.compareDocumentPosition(search())).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(search().compareDocumentPosition(tree)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(rows()).toHaveLength(59);
+  });
+
+  test("expands and collapses every group", async () => {
+    renderNav();
+    await userEvent.click(screen.getByRole("button", { name: "Expand all" }));
+    expect(rows()).toHaveLength(59 + 311);
+    await userEvent.click(screen.getByRole("button", { name: "Collapse all" }));
+    expect(rows()).toHaveLength(59);
+  });
+
+  test("clicking a group opens it, and clicking an endpoint goes to its page", async () => {
+    const onNavigate = vi.fn();
+    renderNav(onNavigate);
+    await userEvent.click(row(/^Jobs/));
+    await userEvent.click(row(/Get a job by id/));
+    expect(router.push).toHaveBeenCalledWith("/endpoints/jobs/getJob", undefined);
+    expect(onNavigate).toHaveBeenCalled();
+  });
+
+  test("searching opens matches, and clearing restores what was open", async () => {
+    renderNav();
+    await userEvent.click(row(/^Jobs/));
+    await userEvent.click(search());
+    await userEvent.paste("getTaskForCustomID");
+    await waitFor(() => expect(rows()).toHaveLength(2));
+    await userEvent.clear(search());
+    await waitFor(() => expect(rows()).toHaveLength(59 + 1));
+    expect(row(/Get a job by id/)).toBeInTheDocument();
+  });
+
+  test("says so when nothing matches", async () => {
+    renderNav();
+    await userEvent.click(search());
+    await userEvent.paste("zebra");
+    expect(await screen.findByText(/No endpoints match/)).toBeInTheDocument();
+  });
+
+  test("marks the current endpoint and opens its group", () => {
+    location.pathname = "/endpoints/jobs/getJob";
+    renderNav();
+    const marked = document.querySelectorAll('[aria-current="page"]');
+    expect(marked).toHaveLength(1);
+    expect(row(/Get a job by id/)).toContainElement(marked[0] as HTMLElement);
+  });
+
+  test("works from the keyboard", async () => {
+    renderNav();
+    act(() => rows()[0].focus());
+    await userEvent.keyboard("{ArrowRight}");
+    expect(rows().length).toBeGreaterThan(59);
+    await userEvent.keyboard("{ArrowDown}");
+    expect(row(/Get access requests/)).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(router.push).toHaveBeenCalledWith("/endpoints/access-requests/getAccessRequests", undefined);
+  });
+});
+
+describe("ResizablePanel", () => {
+  const setup = () => {
+    const onChange = vi.fn();
+    render(
+      <ResizablePanel label="Resize navigation" width={320} min={240} max={560} onChange={onChange}>
+        x
+      </ResizablePanel>,
+    );
+    return { onChange, handle: screen.getByRole("separator", { name: "Resize navigation" }) };
+  };
+
+  test("arrow keys, Home and End change the width", async () => {
+    const { onChange, handle } = setup();
+    expect(handle).toHaveAttribute("aria-valuenow", "320");
+    act(() => handle.focus());
+    await userEvent.keyboard("{ArrowRight}{ArrowLeft}{Home}{End}");
+    expect(onChange.mock.calls.flat()).toEqual([336, 304, 240, 560]);
+  });
+
+  test("dragging changes the width by the distance moved", () => {
+    const { onChange, handle } = setup();
+    handle.setPointerCapture = () => {};
+    handle.hasPointerCapture = () => true;
+    fireEvent(handle, new MouseEvent("pointerdown", { clientX: 320, bubbles: true }));
+    fireEvent(handle, new MouseEvent("pointermove", { clientX: 400, bubbles: true }));
+    expect(onChange).toHaveBeenLastCalledWith(400);
+  });
+});

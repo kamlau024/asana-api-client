@@ -1,0 +1,8 @@
+src/generated
+spec
+package-lock.json
+.next
+docs
+.superpowers
+.remember
+AGENTS.md

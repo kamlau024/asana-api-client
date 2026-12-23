@@ -20,14 +20,11 @@ const op = (extra: Op = {}): Op => ({
 
 /** The body schemas of a single endpoint, keyed by field name. */
 function bodyOf(data: unknown, schemas = {}) {
-  const { endpoints } = transform(
-    spec({ "/things": { post: op({ requestBody: jsonBody(data) }) } }, schemas),
-  );
+  const { endpoints } = transform(spec({ "/things": { post: op({ requestBody: jsonBody(data) }) } }, schemas));
   return Object.fromEntries(endpoints[0].body.map((f) => [f.name, f]));
 }
 
-const field = (schema: unknown, name = "x") =>
-  bodyOf({ type: "object", properties: { [name]: schema } })[name]?.schema;
+const field = (schema: unknown, name = "x") => bodyOf({ type: "object", properties: { [name]: schema } })[name]?.schema;
 
 describe("schemas", () => {
   test("merges allOf properties and required lists through nested refs", () => {
@@ -73,12 +70,24 @@ describe("schemas", () => {
   });
 
   test.each([
-    [{ type: "string", format: "date", nullable: true }, { kind: "string", format: "date", nullable: true }],
-    [{ type: "integer", minimum: 1, maximum: 100 }, { kind: "number", integer: true, min: 1, max: 100 }],
+    [
+      { type: "string", format: "date", nullable: true },
+      { kind: "string", format: "date", nullable: true },
+    ],
+    [
+      { type: "integer", minimum: 1, maximum: 100 },
+      { kind: "number", integer: true, min: 1, max: 100 },
+    ],
     [{ type: "number" }, { kind: "number", integer: false }],
     [{ type: "boolean" }, { kind: "boolean" }],
-    [{ type: "string", enum: ["a", "b", null] }, { kind: "enum", options: ["a", "b"] }],
-    [{ type: "array", items: { type: "string" } }, { kind: "array", items: { kind: "string" } }],
+    [
+      { type: "string", enum: ["a", "b", null] },
+      { kind: "enum", options: ["a", "b"] },
+    ],
+    [
+      { type: "array", items: { type: "string" } },
+      { kind: "array", items: { kind: "string" } },
+    ],
     [{ type: "object", additionalProperties: { type: "string" } }, { kind: "map" }],
     [{ type: "object" }, { kind: "json" }],
   ])("maps %j", (raw, expected) => {
@@ -156,9 +165,7 @@ describe("endpoints", () => {
   });
 
   test("splits a summary into action and object", () => {
-    const { endpoints } = transform(
-      spec({ "/a": { post: op({ summary: "Removes a user from a team" }) } }),
-    );
+    const { endpoints } = transform(spec({ "/a": { post: op({ summary: "Removes a user from a team" }) } }));
     expect(endpoints[0]).toMatchObject({ action: "Remove", object: "user from a team" });
   });
 

@@ -6,7 +6,11 @@ const LONG_TEXT = new Set(["notes", "text", "description", "message"]);
 
 const isRaw = (v: unknown): v is Raw => typeof v === "object" && v !== null && !Array.isArray(v);
 const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 /** Converts a parsed OpenAPI document into the data the app renders. */
 export function transform(spec: unknown): { manifest: Manifest; endpoints: Endpoint[] } {

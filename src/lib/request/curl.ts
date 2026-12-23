@@ -7,7 +7,9 @@ export function toCurl(request: BuiltRequest, file?: { field: string; name: stri
   const lines = [`curl --request ${request.method} ${quote(request.url)}`];
   for (const [name, value] of request.headers) {
     lines.push(
-      name === "Authorization" ? `--header "Authorization: Bearer $ASANA_TOKEN"` : `--header ${quote(`${name}: ${value}`)}`,
+      name === "Authorization"
+        ? `--header "Authorization: Bearer $ASANA_TOKEN"`
+        : `--header ${quote(`${name}: ${value}`)}`,
     );
   }
   if (request.body !== undefined) lines.push(`--data-raw ${quote(request.body)}`);

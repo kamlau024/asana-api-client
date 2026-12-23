@@ -6,7 +6,12 @@ import { VerbChip } from "@/components/common/VerbChip";
 import { AppHeader } from "./AppHeader";
 import { Providers } from "./Providers";
 
-const renderHeader = () => render(<Providers><AppHeader navOpen onToggleNav={() => {}} /></Providers>);
+const renderHeader = () =>
+  render(
+    <Providers>
+      <AppHeader navOpen onToggleNav={() => {}} />
+    </Providers>,
+  );
 
 test("the header shows the app name with the version after it", () => {
   renderHeader();
@@ -33,7 +38,10 @@ test("the icon is an equilateral triangle", () => {
   const svg = readFileSync("src/app/icon.svg", "utf8");
   const shapes = svg.match(/<(polygon|path|circle|rect|ellipse)\b/g);
   expect(shapes).toEqual(["<polygon"]);
-  const points = svg.match(/points="([^"]+)"/)![1].split(/\s+/).map((p) => p.split(",").map(Number));
+  const points = svg
+    .match(/points="([^"]+)"/)![1]
+    .split(/\s+/)
+    .map((p) => p.split(",").map(Number));
   expect(points).toHaveLength(3);
   const sides = points.map(([x, y], i) => Math.hypot(x - points[(i + 1) % 3][0], y - points[(i + 1) % 3][1]));
   expect(Math.max(...sides) / Math.min(...sides)).toBeLessThan(1.005);

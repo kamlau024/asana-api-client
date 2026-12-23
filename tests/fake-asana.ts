@@ -27,7 +27,8 @@ function respond(req: RecordedRequest, res: ServerResponse) {
     setTimeout(() => json(res, 200, { data: { gid: "slow", name: "Slow task" } }), 1500).unref();
     return;
   }
-  if (req.headers.authorization === "Bearer invalid-token") return json(res, 401, { errors: [{ message: "Not Authorized" }] });
+  if (req.headers.authorization === "Bearer invalid-token")
+    return json(res, 401, { errors: [{ message: "Not Authorized" }] });
   if (path === "/users/me") return json(res, 200, { data: { gid: "7", name: "Ann Tester", resource_type: "user" } });
   if (path === "/projects") return json(res, 200, { data: projects, next_page: null });
   if (path === "/tasks/html") return res.writeHead(502, { "content-type": "text/html" }).end("<h1>Bad gateway</h1>");

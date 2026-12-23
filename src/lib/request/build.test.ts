@@ -14,12 +14,19 @@ describe("buildRequest", () => {
   });
 
   test.each([".", "..", "", " "])("refuses %j as a path value", (gid) => {
-    expect(() => buildRequest(get, { operationId: "x", path: { gid }, query: [] }, "tok", BASE)).toThrow(InvalidPathValue);
+    expect(() => buildRequest(get, { operationId: "x", path: { gid }, query: [] }, "tok", BASE)).toThrow(
+      InvalidPathValue,
+    );
   });
 
   test("sends only the headers the request needs", () => {
     const headers = (bodyKind: "none" | "json" | "multipart") =>
-      buildRequest(makeEndpoint({ bodyKind }), { operationId: "x", path: {}, query: [], body: { data: {} } }, "tok", BASE).headers;
+      buildRequest(
+        makeEndpoint({ bodyKind }),
+        { operationId: "x", path: {}, query: [], body: { data: {} } },
+        "tok",
+        BASE,
+      ).headers;
     const common = [
       ["Authorization", "Bearer tok"],
       ["Accept", "application/json"],

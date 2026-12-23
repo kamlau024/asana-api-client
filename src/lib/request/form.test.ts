@@ -3,9 +3,13 @@ import { makeEndpoint, text } from "../../../tests/endpoints";
 import type { Param } from "@/lib/spec/types";
 import { emptyForm, toRequestInput } from "./form";
 
-const param = (name: string, over: Partial<Param> = {}): Param => ({ ...text(name), in: "query", explode: true, ...over });
-const list = (explode: boolean) =>
-  param("fields", { explode, schema: { kind: "array", items: { kind: "string" } } });
+const param = (name: string, over: Partial<Param> = {}): Param => ({
+  ...text(name),
+  in: "query",
+  explode: true,
+  ...over,
+});
+const list = (explode: boolean) => param("fields", { explode, schema: { kind: "array", items: { kind: "string" } } });
 
 describe("toRequestInput", () => {
   test("keeps zero and false, and omits cleared query values", () => {
@@ -18,7 +22,10 @@ describe("toRequestInput", () => {
       ...emptyForm(),
       query: { limit: 0, completed: false, a: "", b: undefined, c: [] },
     });
-    expect(input.query).toEqual([["limit", "0"], ["completed", "false"]]);
+    expect(input.query).toEqual([
+      ["limit", "0"],
+      ["completed", "false"],
+    ]);
     expect(input).not.toHaveProperty("body");
   });
 
@@ -29,7 +36,10 @@ describe("toRequestInput", () => {
         query: { fields: ["name", "notes"] },
       }).input.query;
     expect(run(false)).toEqual([["fields", "name,notes"]]);
-    expect(run(true)).toEqual([["fields", "name"], ["fields", "notes"]]);
+    expect(run(true)).toEqual([
+      ["fields", "name"],
+      ["fields", "notes"],
+    ]);
   });
 
   test("wraps the body in data and prunes empty values at every depth", () => {

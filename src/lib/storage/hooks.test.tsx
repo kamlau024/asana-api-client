@@ -49,11 +49,14 @@ describe("useToken", () => {
 });
 
 describe("useNavState", () => {
-  test.each(["{broken", '"text"', "null", '{"width":"wide","openGroups":[1]}'])("falls back when storage holds %s", (raw) => {
-    localStorage.setItem(`${PREFIX}nav`, raw);
-    reread();
-    expect(renderHook(() => useNavState()).result.current[0]).toEqual(DEFAULT_NAV);
-  });
+  test.each(["{broken", '"text"', "null", '{"width":"wide","openGroups":[1]}'])(
+    "falls back when storage holds %s",
+    (raw) => {
+      localStorage.setItem(`${PREFIX}nav`, raw);
+      reread();
+      expect(renderHook(() => useNavState()).result.current[0]).toEqual(DEFAULT_NAV);
+    },
+  );
 
   test.each([
     [100, 240],

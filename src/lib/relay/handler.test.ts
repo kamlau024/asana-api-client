@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { startFakeAsana } from "../../../tests/fake-asana";
 import type { RequestInput } from "@/lib/request/build";
@@ -129,7 +128,7 @@ describe("when the relay refuses or fails", () => {
 
   test("nothing is sent to Asana when a request is refused", async () => {
     await failure(input(), { origin: "https://evil.test" });
-    await failure(input({ path: { task_gid: "../users" , extra: "x" } , operationId: "nope" }));
+    await failure(input({ path: { task_gid: "../users", extra: "x" }, operationId: "nope" }));
     expect(asana.requests).toEqual([]);
   });
 });

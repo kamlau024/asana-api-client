@@ -51,7 +51,11 @@ describe("toTables", () => {
     [7, "7"],
     [null, "null"],
   ])("still gives a row for %j", (value, shown) => {
-    expect(toTables(value).flatMap((t) => t.rows).map((r) => r.value)).toEqual([shown]);
+    expect(
+      toTables(value)
+        .flatMap((t) => t.rows)
+        .map((r) => r.value),
+    ).toEqual([shown]);
   });
 
   test("handles a list at the top level", () => {

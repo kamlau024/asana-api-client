@@ -2,7 +2,10 @@ import { execFileSync } from "node:child_process";
 import { describe, expect, test } from "vitest";
 import { toCurl } from "./curl";
 
-const headers: [string, string][] = [["Authorization", "Bearer secret-token"], ["Accept", "application/json"]];
+const headers: [string, string][] = [
+  ["Authorization", "Bearer secret-token"],
+  ["Accept", "application/json"],
+];
 
 /** Runs the command through a real shell with curl replaced by an argument printer. */
 function shellArgs(command: string): string[] {
@@ -16,9 +19,13 @@ describe("toCurl", () => {
     expect(command).not.toContain("secret-token");
     expect(command).toContain('"Authorization: Bearer $ASANA_TOKEN"');
     expect(shellArgs(command)).toEqual([
-      "--request", "GET", "https://x.test/a?b=1&c=2",
-      "--header", "Authorization: Bearer from-env",
-      "--header", "Accept: application/json",
+      "--request",
+      "GET",
+      "https://x.test/a?b=1&c=2",
+      "--header",
+      "Authorization: Bearer from-env",
+      "--header",
+      "Accept: application/json",
     ]);
   });
 

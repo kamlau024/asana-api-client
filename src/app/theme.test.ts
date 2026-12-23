@@ -5,7 +5,7 @@ const css = readFileSync("src/app/theme.css", "utf8");
 
 function tokens(selector: RegExp): Record<string, string> {
   const block = css.match(new RegExp(`${selector.source}\\s*\\{([^}]*)\\}`))![1];
-  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6});/g)].map((m) => [m[1], m[2]]));
+  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6});/g)].map((m) => [m[1], m[2].toUpperCase()]));
 }
 
 function luminance(hex: string) {
@@ -23,7 +23,10 @@ function contrast(a: string, b: string) {
 const light = tokens(/:root,\s*\.light/);
 const dark = { ...light, ...tokens(/\.dark/) };
 
-describe.each([["light", light], ["dark", dark]])("%s theme", (_, t) => {
+describe.each([
+  ["light", light],
+  ["dark", dark],
+])("%s theme", (_, t) => {
   test.each([
     ["foreground", "background"],
     ["foreground", "surface"],
@@ -54,9 +57,17 @@ describe.each([["light", light], ["dark", dark]])("%s theme", (_, t) => {
 
 test("uses Asana's brand colors", () => {
   expect(light).toMatchObject({
-    background: "#F3F3F3", surface: "#FFFFFF", foreground: "#0B0505", accent: "#0B0505", focus: "#0071FF",
-    "brand-coral": "#FF584A", "brand-pink": "#FFC9FF",
-    "verb-get": "#9EDCF2", "verb-post": "#9EF2A4", "verb-put": "#FFB469", "verb-delete": "#FFADCD",
+    background: "#F3F3F3",
+    surface: "#FFFFFF",
+    foreground: "#0B0505",
+    accent: "#0B0505",
+    focus: "#0071FF",
+    "brand-coral": "#FF584A",
+    "brand-pink": "#FFC9FF",
+    "verb-get": "#9EDCF2",
+    "verb-post": "#9EF2A4",
+    "verb-put": "#FFB469",
+    "verb-delete": "#FFADCD",
   });
   expect(dark).toMatchObject({ background: "#0B0505", foreground: "#FFFFFF", accent: "#FFFFFF" });
 });

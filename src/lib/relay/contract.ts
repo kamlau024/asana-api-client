@@ -18,8 +18,7 @@ export type Exchange = {
 
 /** `ok` means Asana answered, whatever its status. `ok: false` means this app failed. */
 export type RelayResult =
-  | { ok: true; exchange: Exchange }
-  | { ok: false; error: { kind: RelayErrorKind; message: string } };
+  { ok: true; exchange: Exchange } | { ok: false; error: { kind: RelayErrorKind; message: string } };
 
 export const TOKEN_HEADER = "X-Asana-Token";
 

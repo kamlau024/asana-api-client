@@ -14,7 +14,11 @@ const noop = () => () => {};
 
 /** False while rendering on the server and during hydration. */
 export function useReady(): boolean {
-  return useSyncExternalStore(noop, () => true, () => false);
+  return useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
 }
 
 const tokenStore = createStore<string | null>("localStorage", "token", null, (raw) =>
@@ -77,7 +81,12 @@ function parseForm(raw: unknown, endpoint: Endpoint): FormValues {
       pick(raw.path, names("path")).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
     ),
     query: Object.fromEntries(pick(raw.query, names("query"))) as Record<string, JsonValue>,
-    body: Object.fromEntries(pick(raw.body, endpoint.body.map((f) => f.name))) as Record<string, JsonValue>,
+    body: Object.fromEntries(
+      pick(
+        raw.body,
+        endpoint.body.map((f) => f.name),
+      ),
+    ) as Record<string, JsonValue>,
     bodyJson: typeof raw.bodyJson === "string" ? raw.bodyJson : null,
   };
 }

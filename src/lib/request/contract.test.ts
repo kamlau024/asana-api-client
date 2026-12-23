@@ -35,7 +35,9 @@ test("every endpoint makes a complete request from its required inputs", async (
       ...emptyForm(),
       path: Object.fromEntries(e.params.filter((p) => p.in === "path").map((p) => [p.name, "123"])),
       query: Object.fromEntries(
-        required(e.params).filter((p) => p.in === "query").map((p) => [p.name, sample(p.schema)]),
+        required(e.params)
+          .filter((p) => p.in === "query")
+          .map((p) => [p.name, sample(p.schema)]),
       ),
       body: Object.fromEntries(required(e.body).map((f) => [f.name, sample(f.schema)])),
     };
