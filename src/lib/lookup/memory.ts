@@ -68,6 +68,9 @@ export const choiceCache = {
   set(key: string, value: CachedChoices): void {
     cache.set(key, { value, until: Date.now() + LIFETIME_MS });
   },
+  delete(key: string): void {
+    cache.delete(key);
+  },
 };
 
 /** Forgets everything that came from the account in use. */
