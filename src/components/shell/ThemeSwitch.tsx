@@ -28,7 +28,7 @@ export function ThemeSwitch() {
       }}
     >
       {THEMES.map(({ id, label, icon: Icon }) => (
-        <ToggleButton key={id} id={id} isIconOnly aria-label={label}>
+        <ToggleButton key={id} id={id} isIconOnly aria-label={label} className="max-sm:w-7">
           <Icon />
         </ToggleButton>
       ))}

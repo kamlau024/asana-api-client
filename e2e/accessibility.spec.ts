@@ -1,0 +1,66 @@
+import AxeBuilder from "@axe-core/playwright";
+import type { Locator, Page } from "@playwright/test";
+import { expect, open, saveToken, test } from "./fixtures";
+
+async function seriousIssues(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations
+    .filter((v) => v.impact === "serious" || v.impact === "critical")
+    .map(
+      (v) =>
+        `${v.id}: ${v.nodes
+          .slice(0, 3)
+          .map((n) => `${n.target.join(" ")} ${n.failureSummary}`)
+          .join(" | ")}`,
+    );
+}
+
+const PAGES = ["/", "/settings", "/endpoints/projects/getProjects", "/endpoints/tasks/createTask"];
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(colorScheme, () => {
+    test.use({ colorScheme });
+
+    for (const path of PAGES) {
+      test(`${path} has no serious accessibility issues`, async ({ page }) => {
+        await open(page, path);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        expect(await seriousIssues(page)).toEqual([]);
+      });
+    }
+
+    test("the chosen option of a toggle stands out", async ({ page }) => {
+      await open(page, "/");
+      const group = page.getByRole("banner").getByRole("radiogroup");
+      const chosen = await luminance(group.getByRole("radio", { checked: true }));
+      const other = await luminance(group.getByRole("radio", { checked: false }).first());
+      const [light, dark] = [Math.max(chosen, other), Math.min(chosen, other)];
+      expect((light + 0.05) / (dark + 0.05)).toBeGreaterThanOrEqual(3);
+    });
+
+    test("results have no serious accessibility issues", async ({ page }) => {
+      await saveToken(page);
+      await open(page, "/endpoints/tasks/getTask");
+      await page.getByRole("textbox", { name: /task_gid/ }).fill("404");
+      await page.getByRole("button", { name: "Get a task" }).click();
+      await expect(page.getByRole("status")).toBeVisible();
+      expect(await seriousIssues(page)).toEqual([]);
+    });
+  });
+}
+
+/** Relative luminance of what is seen behind an element, with see-through layers painted in order. */
+const luminance = (element: Locator) =>
+  element.evaluate((node) => {
+    const context = document.createElement("canvas").getContext("2d")!;
+    const layers: string[] = [];
+    for (let e: Element | null = node; e; e = e.parentElement) layers.unshift(getComputedStyle(e).backgroundColor);
+    for (const color of layers) {
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+    }
+    const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  });

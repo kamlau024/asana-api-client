@@ -1,5 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, test } from "vitest";
 import { makeEndpoint, text } from "../../../tests/endpoints";
 import { loadEndpoint } from "@/lib/spec/load-endpoint";
@@ -100,4 +101,10 @@ test("Reset clears every input", async () => {
   await userEvent.type(box(/thing_gid/), "77");
   await userEvent.click(screen.getByRole("button", { name: "Reset inputs" }));
   expect(box(/thing_gid/)).toHaveValue("");
+});
+
+test("inputs wait until the page is live, so nothing typed early is lost", () => {
+  expect(renderToString(<EndpointView endpoint={thing} />)).toMatch(/<fieldset[^>]* disabled=""/);
+  render(<EndpointView endpoint={thing} />);
+  expect(box(/thing_gid/)).toBeEnabled();
 });

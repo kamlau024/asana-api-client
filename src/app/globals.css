@@ -21,4 +21,12 @@
     --button-bg-pressed: var(--button-bg-hover);
     --button-fg: var(--on-brand);
   }
+
+  /* HeroUI's own selected color is too close to the unselected one, above all in the dark theme. */
+  .toggle-button--default {
+    --toggle-button-bg-selected: var(--accent);
+    --toggle-button-bg-selected-hover: color-mix(in oklab, var(--accent) 85%, var(--accent-foreground));
+    --toggle-button-bg-selected-pressed: var(--toggle-button-bg-selected-hover);
+    --toggle-button-fg-selected: var(--accent-foreground);
+  }
 }

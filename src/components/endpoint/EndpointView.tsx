@@ -36,7 +36,8 @@ export function EndpointView({ endpoint }: { endpoint: Endpoint }) {
         <EndpointHeading endpoint={endpoint} />
         <TokenNotice />
         <div className="grid items-start gap-5 @4xl:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-4">
+          {/* Text typed before React takes over the page would be lost, so the inputs wait for it. */}
+          <fieldset disabled={!ready} className="flex min-w-0 flex-col gap-4">
             <EndpointForm
               // Some inputs keep unfinished text of their own. A new key makes them start again
               // when the inputs are reset, and when saved values load after the first render.
@@ -66,7 +67,7 @@ export function EndpointView({ endpoint }: { endpoint: Endpoint }) {
                 Reset inputs
               </Button>
             </div>
-          </div>
+          </fieldset>
           <div ref={results} className="flex min-w-0 scroll-mt-4 flex-col gap-4">
             {result && <ResultsPanel result={result} token={token} />}
             <Section title="curl" description="Reads your token from $ASANA_TOKEN, so it is safe to share.">
