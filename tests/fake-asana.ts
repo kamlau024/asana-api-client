@@ -21,6 +21,26 @@ const projects = Array.from({ length: 100 }, (_, i) => ({
   owner: { gid: "7", name: i === 99 ? "Zelda" : "Ann" },
 }));
 
+const workspaces = [
+  { gid: "1", name: "Acme" },
+  { gid: "2", name: "Home" },
+];
+const people = [
+  { gid: "7", name: "Ann Tester" },
+  { gid: "8", name: "Bob Builder" },
+];
+const sections = [
+  { gid: "2001", name: "To do" },
+  { gid: "2002", name: "In progress" },
+];
+
+function search(url: string) {
+  const { searchParams } = new URL(url, "http://localhost");
+  const found = { project: projects, user: people }[searchParams.get("resource_type") ?? ""] ?? [];
+  const text = (searchParams.get("query") ?? "").toLowerCase();
+  return found.filter((item) => item.name.toLowerCase().includes(text)).map(({ gid, name }) => ({ gid, name }));
+}
+
 function respond(req: RecordedRequest, res: ServerResponse) {
   const path = req.url.split("?")[0];
   if (path === "/slow/users/me" || path === "/tasks/slow") {
@@ -30,6 +50,9 @@ function respond(req: RecordedRequest, res: ServerResponse) {
   if (req.headers.authorization === "Bearer invalid-token")
     return json(res, 401, { errors: [{ message: "Not Authorized" }] });
   if (path === "/users/me") return json(res, 200, { data: { gid: "7", name: "Ann Tester", resource_type: "user" } });
+  if (path === "/workspaces") return json(res, 200, { data: workspaces, next_page: null });
+  if (path === "/workspaces/1/typeahead") return json(res, 200, { data: search(req.url) });
+  if (path === "/projects/1000/sections") return json(res, 200, { data: sections, next_page: null });
   if (path === "/projects") return json(res, 200, { data: projects, next_page: null });
   if (path === "/tasks/html") return res.writeHead(502, { "content-type": "text/html" }).end("<h1>Bad gateway</h1>");
   if (path === "/tasks/empty") return res.writeHead(200).end();

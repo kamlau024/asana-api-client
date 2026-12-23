@@ -1,4 +1,4 @@
-import { expect, open, saveToken, test } from "./fixtures";
+import { expect, idInput, open, saveToken, test } from "./fixtures";
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -49,6 +49,20 @@ test("results do not scroll the page sideways", async ({ page }) => {
   await open(page, "/endpoints/projects/getProjects");
   await page.getByRole("button", { name: "Get multiple projects" }).click();
   await expect(page.getByRole("status")).toBeInViewport();
+  expect(await sidewaysOverflow(page)).toBe(0);
+});
+
+test("an open picker fits a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await saveToken(page);
+  await open(page, "/endpoints/tasks/getTasks");
+  await idInput(page, "section").click();
+  await page.getByRole("button", { name: "Workspace: choose" }).click();
+  await page.getByRole("option", { name: /Acme/ }).click();
+  await expect(page.getByRole("button", { name: "Workspace: Acme" })).toBeVisible();
+  const panel = (await page.getByRole("dialog", { name: "Choose a section" }).boundingBox())!;
+  expect(panel.x).toBeGreaterThanOrEqual(0);
+  expect(panel.x + panel.width).toBeLessThanOrEqual(320);
   expect(await sidewaysOverflow(page)).toBe(0);
 });
 

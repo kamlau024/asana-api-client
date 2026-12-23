@@ -21,11 +21,7 @@ const parents = createStore<ParentValues>("sessionStorage", "lookup:parents", NO
   Object.fromEntries(Object.entries(textRecord(raw)).filter(([type]) => LOOKUP_TYPES.includes(type as LookupType))),
 );
 
-/** The name of an object chosen earlier in this tab. */
-export function useName(id: string): string | undefined {
-  return useNames()[id];
-}
-
+/** The names of objects chosen earlier in this tab, by ID. */
 export function useNames(): Record<string, string> {
   return useSyncExternalStore(names.subscribe, names.get, names.getServer);
 }

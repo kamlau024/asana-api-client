@@ -45,8 +45,10 @@ export function ReferenceListField({ field, value, onChange, reference, format }
           }}
           onRemove={(removed) => update(ids.filter((other) => other !== removed))}
         >
-          <PickerButton labelledBy={id}>
-            <span className="min-w-0 truncate text-field-placeholder">Add by name, or paste IDs</span>
+          <PickerButton labelledBy={`${id} ${id}-hint`}>
+            <span id={`${id}-hint`} className="min-w-0 truncate text-field-placeholder">
+              Add by name, or paste IDs
+            </span>
           </PickerButton>
         </Picker>
       </div>

@@ -11,11 +11,17 @@ A web app for exploring the [Asana REST API](https://developers.asana.com/refere
 
 - **Browse** every endpoint in a searchable tree, by name, path or verb.
 - **Fill in** each parameter with an input that suits its type: date pickers, searchable lists, on/off/not-set switches, nested groups, file uploads, or raw JSON for the whole body.
+- **Find IDs by name.** An input that needs the ID of a project, person, section or other object opens a picker that searches your Asana, so you never have to look an ID up on another page. You can still paste one.
 - **Send** the request and see the status code, response headers, request headers, request body and any error message from Asana.
 - **Read** the response as one table per object, with a filter that hides the rows that do not match.
 - **Copy** the same request as a `curl` command. It updates as you type.
 
 It works on phones and has light and dark themes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/picker-dark.png">
+  <img alt="The Section input with its picker open, listing the sections of a chosen project with their IDs" src=".github/images/picker-light.png">
+</picture>
 
 ## Get started
 
@@ -77,10 +83,11 @@ flowchart LR
 - Each request sends it through the app's server to Asana. The server does not save or log it.
 - Copied `curl` commands refer to `$ASANA_TOKEN` and never contain the token itself.
 
-There is no database. Inputs are kept in the browser tab's session storage.
+There is no database. Inputs, the names of objects you picked, and where you last searched are kept in the browser tab's session storage. The workspace you last searched in is kept in local storage. Changing or clearing the token removes the names and places.
 
 ## Limits
 
+- A few kinds of object, such as jobs, cannot be listed through Asana's API. Those inputs stay text boxes.
 - Uploads and responses can be up to 4 MB, because of [Vercel's limit on function payloads](https://vercel.com/docs/functions/limitations#request-body-size).
 - A request that takes longer than 60 seconds is stopped.
 

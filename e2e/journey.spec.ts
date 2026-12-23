@@ -1,4 +1,4 @@
-import { expect, open, saveToken, test } from "./fixtures";
+import { expect, idInput, open, pasteId, saveToken, test } from "./fixtures";
 
 test("save a token, find an endpoint, run it, filter the response and copy the curl command", async ({ page }) => {
   await open(page, "/");
@@ -10,10 +10,7 @@ test("save a token, find an endpoint, run it, filter the response and copy the c
   await page.getByRole("row", { name: /^Get multiple projects/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Get multiple projects" })).toBeVisible();
 
-  await page
-    .getByRole("textbox", { name: /workspace/ })
-    .first()
-    .fill("123");
+  await pasteId(page, "workspace", "123");
   await page.getByRole("button", { name: "Get multiple projects" }).click();
   await expect(page.getByRole("status")).toContainText("200 OK");
   await expect(page.getByText("x-asana-api-version")).toBeVisible();
@@ -50,7 +47,7 @@ test("creating sends the typed body", async ({ page }) => {
 test("deleting asks first", async ({ page }) => {
   await saveToken(page);
   await open(page, "/endpoints/tasks/deleteTask");
-  await page.getByRole("textbox", { name: /task_gid/ }).fill("555");
+  await pasteId(page, "task_gid", "555");
   await page.getByRole("button", { name: "Delete a task" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("555");
   await page.getByRole("button", { name: "Cancel" }).click();
@@ -78,7 +75,7 @@ test("uploading a file", async ({ page }) => {
 test("inputs survive a reload", async ({ page }) => {
   await saveToken(page);
   await open(page, "/endpoints/tasks/getTask");
-  await page.getByRole("textbox", { name: /task_gid/ }).fill("777");
+  await pasteId(page, "task_gid", "777");
   await page.reload();
-  await expect(page.getByRole("textbox", { name: /task_gid/ })).toHaveValue("777");
+  await expect(idInput(page, "task_gid")).toContainText("777");
 });

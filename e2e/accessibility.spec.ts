@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Locator, Page } from "@playwright/test";
-import { expect, open, saveToken, test } from "./fixtures";
+import { expect, idInput, open, pasteId, saveToken, test } from "./fixtures";
 
 async function seriousIssues(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -40,9 +40,19 @@ for (const colorScheme of ["light", "dark"] as const) {
     test("results have no serious accessibility issues", async ({ page }) => {
       await saveToken(page);
       await open(page, "/endpoints/tasks/getTask");
-      await page.getByRole("textbox", { name: /task_gid/ }).fill("404");
+      await pasteId(page, "task_gid", "404");
       await page.getByRole("button", { name: "Get a task" }).click();
       await expect(page.getByRole("status")).toBeVisible();
+      expect(await seriousIssues(page)).toEqual([]);
+    });
+
+    test("an open picker has no serious accessibility issues", async ({ page }) => {
+      await saveToken(page);
+      await open(page, "/endpoints/tasks/getTasks");
+      await idInput(page, "assignee").click();
+      await page.getByRole("button", { name: "Workspace: choose" }).click();
+      await page.getByRole("option", { name: /Acme/ }).click();
+      await expect(page.getByRole("option", { name: /Ann Tester/ })).toBeVisible();
       expect(await seriousIssues(page)).toEqual([]);
     });
   });

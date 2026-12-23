@@ -31,4 +31,19 @@ export async function open(page: Page, path: string) {
   await expect(page.getByRole("banner").getByRole("radio", { checked: true })).toBeVisible();
 }
 
+/** The button of an input that takes an ID, by the API's name for the input. */
+export const idInput = (page: Page, name: string) =>
+  page.getByRole("button", { name: new RegExp(`^[^:]* ${name} (Search by|[^S])`) });
+
+export async function pasteId(page: Page, name: string, id: string) {
+  await idInput(page, name).click();
+  await page
+    .getByRole("searchbox", { name: /^Search/ })
+    .last()
+    .fill(id);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(idInput(page, name)).toContainText(id);
+}
+
 export { expect };

@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { useToken } from "@/lib/storage/hooks";
-import { choiceCache, clearLookups, rememberNames, rememberParent, useName, useRememberedParents } from "./memory";
+import { choiceCache, clearLookups, rememberNames, rememberParent, useNames, useRememberedParents } from "./memory";
 
 const NAMES = "asana-api-client:v1:lookup:names";
 const TOKEN = "asana-api-client:v1:token";
@@ -12,7 +12,7 @@ beforeEach(() => {
   sessionStorage.clear();
 });
 
-const name = (id: string) => renderHook(() => useName(id)).result.current;
+const name = (id: string) => renderHook(() => useNames()).result.current[id];
 const parents = () => renderHook(() => useRememberedParents()).result.current;
 
 describe("names", () => {
@@ -28,8 +28,8 @@ describe("names", () => {
     sessionStorage.setItem(NAMES, '{"1":5,"2":"Done"}');
     vi.resetModules();
     const fresh = await import("./memory");
-    expect(renderHook(() => fresh.useName("1")).result.current).toBeUndefined();
-    expect(renderHook(() => fresh.useName("2")).result.current).toBe("Done");
+    expect(renderHook(() => fresh.useNames()).result.current["1"]).toBeUndefined();
+    expect(renderHook(() => fresh.useNames()).result.current["2"]).toBe("Done");
   });
 });
 

@@ -70,6 +70,11 @@ test("pasting adds several IDs, each only once", async () => {
   expect(screen.getByRole("dialog")).toBeInTheDocument();
 });
 
+test("the button is announced with the text it shows", () => {
+  setup(list);
+  expect(screen.getByRole("button", { name: "Things things Add by name, or paste IDs" })).toBeInTheDocument();
+});
+
 test("text saved by the first version loads as separate IDs", () => {
   setup(comma, "5, 6");
   expect(screen.getAllByRole("row").map((row) => row.textContent)).toEqual(["5", "6"]);
