@@ -23,6 +23,7 @@ if (typeof window !== "undefined") {
     disconnect() {}
   } as unknown as typeof IntersectionObserver;
   Element.prototype.scrollIntoView ??= () => {};
+  Element.prototype.getAnimations ??= () => [];
 }
 
 vi.mock("next/navigation", async () => (await import("./navigation")).navigationMock);

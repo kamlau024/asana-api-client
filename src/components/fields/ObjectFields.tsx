@@ -20,8 +20,9 @@ export function ObjectField(props: FieldProps & { fields: Field[] }) {
   const current = asObject(value);
   const id = `${fieldId(props)}-name`;
   const update = (name: string, next: JsonValue | undefined) => {
-    const { [name]: _, ...rest } = current;
-    const merged = next === undefined ? rest : { ...rest, [name]: next };
+    const merged = { ...current };
+    if (next === undefined) delete merged[name];
+    else merged[name] = next;
     onChange(Object.keys(merged).length ? merged : undefined);
   };
   return (
