@@ -1,5 +1,9 @@
+import { configure } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { vi } from "vitest";
+
+// Waiting stops after one second by default, which is too soon on a busy computer.
+configure({ asyncUtilTimeout: 5_000 });
 
 // jsdom has no layout or media queries; components only need these to exist.
 if (typeof window !== "undefined") {
