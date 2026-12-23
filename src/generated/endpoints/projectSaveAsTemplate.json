@@ -22,7 +22,12 @@
       "schema": {
         "kind": "string",
         "description": "Sets the team of the new project template. If the project exists in an organization, specify team and not workspace.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {
@@ -31,7 +36,12 @@
       "schema": {
         "kind": "string",
         "description": "Sets the workspace of the new project template. Only specify workspace if the project exists in a workspace.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -58,7 +68,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the project.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {

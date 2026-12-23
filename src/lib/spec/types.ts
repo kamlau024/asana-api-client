@@ -1,17 +1,19 @@
+import type { Reference } from "@/lib/lookup/types";
+
 export type Verb = "GET" | "POST" | "PUT" | "DELETE";
 
 type SchemaBase = { nullable?: boolean; description?: string; example?: unknown };
 
 export type FieldSchema = SchemaBase &
   (
-    | { kind: "string"; format?: "date" | "date-time" | "uri" | "binary"; multiline?: boolean }
+    | { kind: "string"; format?: "date" | "date-time" | "uri" | "binary"; multiline?: boolean; ref?: Reference }
     | { kind: "number"; integer: boolean; min?: number; max?: number }
     | { kind: "boolean" }
     | { kind: "enum"; options: string[] }
     | { kind: "array"; items: FieldSchema }
     | { kind: "object"; fields: Field[] }
     /** Free-form key/value pairs (`additionalProperties`). */
-    | { kind: "map" }
+    | { kind: "map"; keyRef?: Reference }
     /** An object whose shape the spec leaves undefined. */
     | { kind: "json" }
     | { kind: "oneOf"; variants: { label: string; schema: FieldSchema }[] }

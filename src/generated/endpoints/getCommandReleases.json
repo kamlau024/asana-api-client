@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to list releases for.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -43,7 +48,12 @@
       "schema": {
         "kind": "string",
         "description": "Only return releases linked to this teamspace.",
-        "example": "67890"
+        "example": "67890",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     },
     {

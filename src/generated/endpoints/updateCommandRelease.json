@@ -43,7 +43,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The release owner. This can either be the string \"me\", an email, or the gid of a user. `null` clears the owner.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -92,7 +97,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command release.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "release"
+          ]
+        }
       }
     },
     {

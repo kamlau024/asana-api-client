@@ -47,7 +47,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the timesheet approval status.",
-        "example": "917392"
+        "example": "917392",
+        "ref": {
+          "types": [
+            "timesheet_approval_status"
+          ]
+        }
       }
     },
     {

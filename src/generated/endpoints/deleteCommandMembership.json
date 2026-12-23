@@ -21,7 +21,14 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the membership.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "teamspace_membership",
+            "release_membership",
+            "ticket_membership"
+          ]
+        }
       }
     },
     {

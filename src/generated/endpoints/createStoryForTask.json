@@ -65,7 +65,12 @@
       "schema": {
         "kind": "string",
         "description": "The GID of the top-level comment envelope to reply to, exposed as `comment_gid` on story reads. This is not the story `gid`. Retrieve it with `GET /stories/{story_gid}?opt_fields=comment_gid`. The parent must belong to the task in the request URL and must not itself be a reply. Works with either `text` or `html_text`. Omit this input to create a top-level comment.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "story"
+          ]
+        }
       }
     }
   ],
@@ -83,7 +88,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

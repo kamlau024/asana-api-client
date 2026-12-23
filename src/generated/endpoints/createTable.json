@@ -22,7 +22,12 @@
       "schema": {
         "kind": "string",
         "description": "*Create-only*. The workspace or organization in which this table will be created. Once created, tables cannot be moved to a different workspace.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     }
   ],

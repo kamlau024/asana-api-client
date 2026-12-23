@@ -62,7 +62,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "user"
+            ]
+          }
         },
         "description": "An array of strings identifying users. These can either be the string \"me\", an email, or the gid of a user.",
         "example": [
@@ -86,7 +91,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace or organization.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

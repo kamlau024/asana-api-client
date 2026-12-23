@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace or organization.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -109,7 +114,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of team IDs.",
-        "example": "12345,67890"
+        "example": "12345,67890",
+        "ref": {
+          "types": [
+            "team"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -120,7 +131,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of user identifiers to filter on as project owners. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345,67890"
+        "example": "12345,67890",
+        "ref": {
+          "types": [
+            "user"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -131,7 +148,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of user identifiers to filter on as members. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345,67890"
+        "example": "12345,67890",
+        "ref": {
+          "types": [
+            "user"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -142,7 +165,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of user identifiers to exclude as members. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345,67890"
+        "example": "12345,67890",
+        "ref": {
+          "types": [
+            "user"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -153,7 +182,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of portfolio IDs to filter on.",
-        "example": "12345,67890"
+        "example": "12345,67890",
+        "ref": {
+          "types": [
+            "portfolio"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {

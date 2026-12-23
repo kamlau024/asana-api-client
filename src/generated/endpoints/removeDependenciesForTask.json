@@ -13,7 +13,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "task"
+            ]
+          }
         },
         "description": "An array of task gids that a task depends on."
       }
@@ -33,7 +38,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the user task list.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user_task_list"
+          ]
+        }
       }
     },
     {

@@ -57,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace or organization to filter projects on.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -68,7 +73,12 @@
       "schema": {
         "kind": "string",
         "description": "**Deprecated.** The team to filter projects on. Please use `GET /memberships` with `{ member: team, resource_subtype: project_membership }` instead.",
-        "example": "14916"
+        "example": "14916",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {
@@ -90,7 +100,12 @@
       "schema": {
         "kind": "string",
         "description": "Filter results by custom type. Provide a custom type GID to return only objects of that custom type (an unknown GID returns `400`). Provide an empty string to return only objects with no custom type assigned. If this parameter is omitted, results are not filtered by custom type.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_type"
+          ]
+        }
       }
     },
     {

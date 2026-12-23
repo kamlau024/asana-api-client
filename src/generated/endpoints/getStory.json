@@ -21,7 +21,14 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the story.",
-        "example": "35678"
+        "example": "35678",
+        "ref": {
+          "types": [
+            "story",
+            "goal_story",
+            "record_story"
+          ]
+        }
       }
     },
     {

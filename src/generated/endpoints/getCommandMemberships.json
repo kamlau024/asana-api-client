@@ -32,7 +32,14 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "teamspace",
+            "release",
+            "ticket"
+          ]
+        }
       }
     },
     {
@@ -43,7 +50,13 @@
       "schema": {
         "kind": "string",
         "description": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
-        "example": "67890"
+        "example": "67890",
+        "ref": {
+          "types": [
+            "user",
+            "team"
+          ]
+        }
       }
     },
     {

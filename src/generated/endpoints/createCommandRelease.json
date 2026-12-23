@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the workspace to create the release in.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -52,7 +57,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The release owner. This can either be the string \"me\", an email, or the gid of a user. Defaults to the user who creates the release. `null` creates the release without an owner.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -83,7 +93,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "teamspace"
+            ]
+          }
         },
         "description": "The gids of the teamspaces to link the release to. The user needs admin access to each one.",
         "example": [

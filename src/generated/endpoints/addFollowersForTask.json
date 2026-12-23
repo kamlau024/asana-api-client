@@ -13,7 +13,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "user"
+            ]
+          }
         },
         "description": "An array of strings identifying users. These can either be the string \"me\", an email, or the gid of a user.",
         "example": [
@@ -37,7 +42,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

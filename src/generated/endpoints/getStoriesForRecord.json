@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the record.",
-        "example": "7331"
+        "example": "7331",
+        "ref": {
+          "types": [
+            "record"
+          ]
+        }
       }
     },
     {

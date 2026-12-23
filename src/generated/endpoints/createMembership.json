@@ -22,7 +22,13 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the user or team.",
-        "example": 12345
+        "example": 12345,
+        "ref": {
+          "types": [
+            "user",
+            "team"
+          ]
+        }
       }
     },
     {
@@ -31,7 +37,18 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the `goal`, `project`, `portfolio`, `custom_type`, `custom_field`, `table`, or `record` to add the member to.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "goal",
+            "project",
+            "portfolio",
+            "custom_type",
+            "custom_field",
+            "table",
+            "record"
+          ]
+        }
       }
     },
     {

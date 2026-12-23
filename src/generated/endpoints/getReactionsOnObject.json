@@ -57,7 +57,17 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for object to fetch reactions from. Must be a GID for a status update or story.",
-        "example": "159874"
+        "example": "159874",
+        "ref": {
+          "types": [
+            "project_update",
+            "portfolio_update",
+            "goal_update",
+            "story",
+            "goal_story",
+            "record_story"
+          ]
+        }
       }
     },
     {

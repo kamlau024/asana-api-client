@@ -57,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "The project to filter task templates on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {

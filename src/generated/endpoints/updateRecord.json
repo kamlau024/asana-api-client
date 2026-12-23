@@ -36,7 +36,12 @@
       "required": false,
       "schema": {
         "kind": "map",
-        "description": "An object where each key is the GID of a custom field and its corresponding value is either an enum GID, string, number, or object (depending on the custom field type). See the [custom fields guide](/docs/custom-fields-guide) for details on creating and updating custom field values. Only fields already associated with the record's table (i.e. already present in the table's custom field settings) can be written this way; unlike tasks and projects, records do not support force-writing a value for a custom field that is not yet on the table."
+        "description": "An object where each key is the GID of a custom field and its corresponding value is either an enum GID, string, number, or object (depending on the custom field type). See the [custom fields guide](/docs/custom-fields-guide) for details on creating and updating custom field values. Only fields already associated with the record's table (i.e. already present in the table's custom field settings) can be written this way; unlike tasks and projects, records do not support force-writing a value for a custom field that is not yet on the table.",
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
+        }
       }
     }
   ],
@@ -54,7 +59,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the record.",
-        "example": "7331"
+        "example": "7331",
+        "ref": {
+          "types": [
+            "record"
+          ]
+        }
       }
     },
     {

@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the organization export.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "organization_export"
+          ]
+        }
       }
     },
     {

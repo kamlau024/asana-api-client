@@ -20,7 +20,12 @@
       "explode": true,
       "schema": {
         "kind": "string",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project_membership"
+          ]
+        }
       }
     },
     {

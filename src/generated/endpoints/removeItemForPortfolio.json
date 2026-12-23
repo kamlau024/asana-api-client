@@ -13,7 +13,14 @@
       "schema": {
         "kind": "string",
         "description": "The item to remove from the portfolio.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project",
+            "portfolio",
+            "goal"
+          ]
+        }
       }
     }
   ],
@@ -31,7 +38,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the portfolio.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "portfolio"
+          ]
+        }
       }
     },
     {

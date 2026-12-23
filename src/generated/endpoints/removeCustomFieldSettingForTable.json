@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The custom field to remove from this portfolio.",
-        "example": "14916"
+        "example": "14916",
+        "ref": {
+          "types": [
+            "custom_field"
+          ]
+        }
       }
     }
   ],
@@ -31,7 +36,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the table.",
-        "example": "1337"
+        "example": "1337",
+        "ref": {
+          "types": [
+            "table"
+          ]
+        }
       }
     },
     {

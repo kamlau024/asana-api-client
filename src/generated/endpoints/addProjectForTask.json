@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The project to add the task to.",
-        "example": "13579"
+        "example": "13579",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -23,7 +28,12 @@
         "kind": "string",
         "nullable": true,
         "description": "A task in the project to insert the task after, or `null` to insert at the beginning of the list. When used with `section`, `null` will insert at the beginning of the specified section, otherwise the task must be in the specified section.",
-        "example": "124816"
+        "example": "124816",
+        "ref": {
+          "types": [
+            "project_task"
+          ]
+        }
       }
     },
     {
@@ -33,7 +43,12 @@
         "kind": "string",
         "nullable": true,
         "description": "A task in the project to insert the task before, or `null` to insert at the end of the list. When used with `section`, `null` will insert at the end of the specified section, otherwise the task must be in the specified section.",
-        "example": "432134"
+        "example": "432134",
+        "ref": {
+          "types": [
+            "project_task"
+          ]
+        }
       }
     },
     {
@@ -43,7 +58,12 @@
         "kind": "string",
         "nullable": true,
         "description": "A section in the project to insert the task into. The task will be inserted at the bottom of the section unless combined with `insert_before: null` (end of section) or `insert_after: null` (beginning of section). Can also be combined with non-null `insert_before` or `insert_after` to position relative to a task within the section.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "section"
+          ]
+        }
       }
     }
   ],
@@ -61,7 +81,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

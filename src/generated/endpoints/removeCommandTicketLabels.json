@@ -13,7 +13,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "label"
+            ]
+          }
         },
         "description": "The gids of the labels.",
         "example": [
@@ -37,7 +42,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "ticket"
+          ]
+        }
       }
     },
     {
@@ -48,7 +58,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the team.",
-        "example": "159874"
+        "example": "159874",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {

@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command teamspace.",
-        "example": "67890"
+        "example": "67890",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     },
     {
@@ -71,7 +76,12 @@
       "schema": {
         "kind": "string",
         "description": "Only return tickets in this work stage, the gid of one of the teamspace's work stages.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "work_stage"
+          ]
+        }
       }
     },
     {
@@ -82,7 +92,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated gids of the teamspace's labels, up to 10. Only return tickets with at least one of these labels. An empty value returns tickets without labels.",
-        "example": "12345,67890"
+        "example": "12345,67890",
+        "ref": {
+          "types": [
+            "label"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -93,7 +109,12 @@
       "schema": {
         "kind": "string",
         "description": "Only return tickets assigned to this user. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "14641"
+        "example": "14641",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -104,7 +125,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated release gids, up to 10. Only return tickets in at least one of these releases. An empty value returns tickets in no release.",
-        "example": "987654,876543"
+        "example": "987654,876543",
+        "ref": {
+          "types": [
+            "release"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {

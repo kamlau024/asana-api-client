@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the job.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "job"
+          ]
+        }
       }
     },
     {

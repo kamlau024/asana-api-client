@@ -34,7 +34,14 @@
       "required": true,
       "schema": {
         "kind": "string",
-        "description": "Required identifier of the parent task, project, or project_brief, as a string."
+        "description": "Required identifier of the parent task, project, or project_brief, as a string.",
+        "ref": {
+          "types": [
+            "task",
+            "project",
+            "project_brief"
+          ]
+        }
       }
     },
     {

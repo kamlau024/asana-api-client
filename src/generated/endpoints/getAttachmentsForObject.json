@@ -57,7 +57,14 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the object to fetch attachments from. Must be a GID for a `project`, `project_brief`, or `task`.",
-        "example": "159874"
+        "example": "159874",
+        "ref": {
+          "types": [
+            "task",
+            "project",
+            "project_brief"
+          ]
+        }
       }
     },
     {

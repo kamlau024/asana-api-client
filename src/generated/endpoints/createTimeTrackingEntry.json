@@ -33,7 +33,12 @@
       "schema": {
         "kind": "string",
         "description": "*Optional*. The gid of the project which the time is attributable to.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -42,7 +47,12 @@
       "schema": {
         "kind": "string",
         "description": "*Optional*. The gid of the user this entry's logged time is attributed to. Defaults to the current user; can only be set to another user if you're their time reviewer or an admin. Reviewer-submitter relationships require the Timesheets and Budgets add-on.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -75,7 +85,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "time_tracking_category"
+            ]
+          }
         },
         "description": "*Optional*. The gids of time tracking categories to assign to this time tracking entry. Existing categories will be overridden. Currently limited to a maximum of 1 category. This field requires the Timesheets and Budgets add-on; including it without the add-on returns a `402 Payment Required` error.",
         "example": [
@@ -98,7 +113,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

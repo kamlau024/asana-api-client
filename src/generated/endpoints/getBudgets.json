@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the budget's parent object. This currently can only be a `project`.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     }
   ]

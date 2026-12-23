@@ -81,7 +81,12 @@
         "kind": "string",
         "nullable": true,
         "description": "*Conditional*. This property is only present when the `workspace` provided is an organization.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {
@@ -90,7 +95,12 @@
       "schema": {
         "kind": "string",
         "description": "The `gid` of a workspace.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -100,7 +110,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The `gid` of a time period.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "time_period"
+          ]
+        }
       }
     },
     {
@@ -110,7 +125,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The `gid` of a user.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -132,6 +152,11 @@
         "example": {
           "5678904321": "On Hold",
           "4578152156": "Not Started"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -144,6 +169,11 @@
         "example": {
           "5678904321": "<body><strong>Bold text</strong></body>",
           "4578152156": "<body><code>Code block</code></body>"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     }
@@ -162,7 +192,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the goal.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal"
+          ]
+        }
       }
     },
     {

@@ -332,7 +332,12 @@
       "schema": {
         "kind": "string",
         "description": "*Create-Only* The workspace to create a custom field in.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -350,7 +355,12 @@
         "kind": "array",
         "items": {
           "kind": "string",
-          "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user."
+          "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
+          "ref": {
+            "types": [
+              "user"
+            ]
+          }
         },
         "description": "*Conditional*. Only relevant for custom fields of type `people`. This array of user GIDs, emails, or the string \"me\", reflects the users to be written to a `people` custom field. Note that *write* operations will replace existing users (if any) in the custom field with the users specified in this array.",
         "example": [
@@ -365,7 +375,20 @@
         "kind": "array",
         "items": {
           "kind": "string",
-          "description": "The GID of an object."
+          "description": "The GID of an object.",
+          "ref": {
+            "types": [
+              "project",
+              "task",
+              "user",
+              "team",
+              "portfolio",
+              "goal",
+              "tag",
+              "custom_field",
+              "project_template"
+            ]
+          }
         },
         "description": "*Conditional*. Only relevant for custom fields of type `reference`. This array of GIDs reflects the objects to be written to a `reference` custom field. Note that *write* operations will replace existing objects (if any) in the custom field with the objects specified in this array.",
         "example": [
@@ -388,7 +411,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the custom field.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_field"
+          ]
+        }
       }
     },
     {

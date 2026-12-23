@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the table.",
-        "example": "1337"
+        "example": "1337",
+        "ref": {
+          "types": [
+            "table"
+          ]
+        }
       }
     },
     {

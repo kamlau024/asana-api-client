@@ -80,7 +80,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of one of the ticket's teamspace work stages.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "work_stage"
+          ]
+        }
       }
     },
     {
@@ -101,7 +106,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The user to assign the ticket to. This can either be the string \"me\", an email, or the gid of a user. `null` unassigns the ticket.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -111,7 +121,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The gid of the teamspace to put the ticket in, or `null` to take the ticket out of its teamspace. Moving a ticket to another teamspace sets its work stage to the new teamspace's unplanned stage for unplanned tickets, or to its not started stage otherwise. An explicit `work_stage` in the same request takes precedence. `null` needs the ticket to be in at least one release.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     }
   ],
@@ -129,7 +144,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "ticket"
+          ]
+        }
       }
     },
     {
@@ -140,7 +160,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

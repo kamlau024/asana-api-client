@@ -21,7 +21,14 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the attachment.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "task_attachment",
+            "project_attachment",
+            "brief_attachment"
+          ]
+        }
       }
     },
     {

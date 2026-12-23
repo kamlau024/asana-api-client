@@ -42,7 +42,12 @@
       "schema": {
         "kind": "string",
         "description": "The organization/workspace the team belongs to. This must be the same organization you are in and cannot be changed once set.",
-        "example": "123456789"
+        "example": "123456789",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

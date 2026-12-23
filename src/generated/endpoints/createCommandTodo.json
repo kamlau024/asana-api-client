@@ -22,7 +22,12 @@
       "schema": {
         "kind": "string",
         "description": "The user to assign the to-do to. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -31,7 +36,12 @@
       "schema": {
         "kind": "string",
         "description": "A to-do of the ticket to insert the new to-do before. Send `insert_before` or `insert_after`, not both. Without either, the to-do goes at the end of the ticket's to-dos.",
-        "example": "124816"
+        "example": "124816",
+        "ref": {
+          "types": [
+            "todo"
+          ]
+        }
       }
     },
     {
@@ -40,7 +50,12 @@
       "schema": {
         "kind": "string",
         "description": "A to-do of the ticket to insert the new to-do after. Send `insert_before` or `insert_after`, not both.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "todo"
+          ]
+        }
       }
     }
   ],
@@ -58,7 +73,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "ticket"
+          ]
+        }
       }
     },
     {
@@ -69,7 +89,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

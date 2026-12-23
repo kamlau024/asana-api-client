@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command to-do.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "todo"
+          ]
+        }
       }
     },
     {

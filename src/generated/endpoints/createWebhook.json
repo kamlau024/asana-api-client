@@ -13,7 +13,20 @@
       "schema": {
         "kind": "string",
         "description": "A resource ID to subscribe to. Many Asana resources are valid to create webhooks on, but higher-level resources require filters.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "project",
+            "task",
+            "user",
+            "team",
+            "portfolio",
+            "goal",
+            "tag",
+            "custom_field",
+            "project_template"
+          ]
+        }
       }
     },
     {

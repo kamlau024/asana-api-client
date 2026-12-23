@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace or organization ID to filter users on.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -32,7 +37,12 @@
       "schema": {
         "kind": "string",
         "description": "The team ID to filter users on.",
-        "example": "15627"
+        "example": "15627",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {

@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to list coding agents for.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

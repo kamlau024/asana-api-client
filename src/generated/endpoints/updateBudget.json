@@ -124,7 +124,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique ID of the parent object: project. Can only be set on create, immutable thereafter.",
-        "example": "181636"
+        "example": "181636",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     }
   ],
@@ -142,7 +147,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the budget.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "budget"
+          ]
+        }
       }
     },
     {

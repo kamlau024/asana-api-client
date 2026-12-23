@@ -121,6 +121,11 @@
         "example": {
           "5678904321": "On Hold",
           "4578152156": "Not Started"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -133,6 +138,11 @@
         "example": {
           "5678904321": "<body><strong>Bold text</strong></body>",
           "4578152156": "<body><code>Code block</code></body>"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -143,7 +153,12 @@
         "kind": "string",
         "nullable": true,
         "description": "*Conditional:* You can only set custom_type if portfolio `resource_subtype` is `custom`. GID or globally-unique identifier of a portfolio's custom type. The type must be valid for portfolios, and some Asana-created custom types cannot be assigned via the API; attempting either returns an error explaining which condition failed.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_type"
+          ]
+        }
       }
     }
   ],
@@ -161,7 +176,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the portfolio.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "portfolio"
+          ]
+        }
       }
     },
     {

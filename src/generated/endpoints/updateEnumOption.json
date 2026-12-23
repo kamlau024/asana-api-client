@@ -49,7 +49,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the enum option.",
-        "example": "124578"
+        "example": "124578",
+        "ref": {
+          "types": [
+            "enum_option"
+          ]
+        }
       }
     },
     {

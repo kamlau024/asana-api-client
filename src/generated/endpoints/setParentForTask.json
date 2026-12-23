@@ -14,7 +14,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The new parent of the task, or JSON `null` to remove the task's current parent. This property is required, including when its value is `null`.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {
@@ -24,7 +29,13 @@
         "kind": "string",
         "nullable": true,
         "description": "A subtask of the parent to insert the task after, or JSON `null` to insert at the beginning of the list. Cannot be provided together with `insert_before`, even when either value is `null`.",
-        "example": "124816"
+        "example": "124816",
+        "ref": {
+          "types": [
+            "subtask"
+          ],
+          "parentFrom": "parent"
+        }
       }
     },
     {
@@ -34,7 +45,13 @@
         "kind": "string",
         "nullable": true,
         "description": "A subtask of the parent to insert the task before, or JSON `null` to insert at the end of the list. Cannot be provided together with `insert_after`, even when either value is `null`.",
-        "example": "124816"
+        "example": "124816",
+        "ref": {
+          "types": [
+            "subtask"
+          ],
+          "parentFrom": "parent"
+        }
       }
     }
   ],
@@ -52,7 +69,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

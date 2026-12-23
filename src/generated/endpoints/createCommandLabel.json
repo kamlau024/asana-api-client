@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the teamspace to add the label to.",
-        "example": "67890"
+        "example": "67890",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     },
     {

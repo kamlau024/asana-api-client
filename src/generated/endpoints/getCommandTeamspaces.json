@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to list teamspaces for.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

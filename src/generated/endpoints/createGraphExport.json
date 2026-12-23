@@ -13,7 +13,15 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique ID of the parent object: goal, project, portfolio, or team.",
-        "example": "181636"
+        "example": "181636",
+        "ref": {
+          "types": [
+            "goal",
+            "project",
+            "portfolio",
+            "team"
+          ]
+        }
       }
     }
   ],

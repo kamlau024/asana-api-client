@@ -30,7 +30,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the teamspace to create the ticket in. Send `teamspace`, `releases` or both.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     },
     {
@@ -39,7 +44,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "release"
+            ]
+          }
         },
         "description": "The gids of the releases to add the ticket to. Required when `teamspace` isn't sent. A release that isn't linked to the ticket's teamspace yet gets linked.",
         "example": [
@@ -102,7 +112,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of one of the teamspace's work stages. If omitted, defaults to the teamspace's unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "work_stage"
+          ]
+        }
       }
     },
     {
@@ -122,7 +137,12 @@
       "schema": {
         "kind": "string",
         "description": "The user to assign the ticket to. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -131,7 +151,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "label"
+            ]
+          }
         },
         "description": "Gids of the teamspace's labels to put on the ticket. Needs a teamspace.",
         "example": [

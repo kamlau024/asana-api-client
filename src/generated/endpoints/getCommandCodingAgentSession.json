@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command coding agent session.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "coding_agent_session"
+          ]
+        }
       }
     },
     {

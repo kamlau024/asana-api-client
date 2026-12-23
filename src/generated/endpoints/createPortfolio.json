@@ -118,7 +118,12 @@
       "schema": {
         "kind": "string",
         "description": "*Create-only*. The workspace or organization that the portfolio belongs to.",
-        "example": "167589"
+        "example": "167589",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -128,7 +133,12 @@
         "kind": "string",
         "nullable": true,
         "description": "*Conditional:* You can only set custom_type if portfolio `resource_subtype` is `custom`. GID or globally-unique identifier of a portfolio's custom type. The type must be valid for portfolios, and some Asana-created custom types cannot be assigned via the API; attempting either returns an error explaining which condition failed.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_type"
+          ]
+        }
       }
     }
   ],

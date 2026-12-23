@@ -57,7 +57,14 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for object to fetch statuses from. Must be a GID for a project, portfolio, or goal.",
-        "example": "159874"
+        "example": "159874",
+        "ref": {
+          "types": [
+            "project",
+            "portfolio",
+            "goal"
+          ]
+        }
       }
     },
     {

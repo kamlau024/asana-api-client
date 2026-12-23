@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the project, used as a filter when retrieving custom types.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -32,7 +37,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to filter results on.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

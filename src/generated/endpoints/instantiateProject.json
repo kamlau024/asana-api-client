@@ -22,7 +22,12 @@
       "schema": {
         "kind": "string",
         "description": "*Optional*. Sets the team of the new project. If the project template exists in an _organization_, you may specify a value for `team`. If no value is provided then it defaults to the same team as the project template.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {
@@ -71,7 +76,12 @@
               "schema": {
                 "kind": "string",
                 "description": "Globally unique identifier of the date field in the project template. A value of `1` refers to the project start date, while `2` refers to the project due date.",
-                "example": "1"
+                "example": "1",
+                "ref": {
+                  "types": [
+                    "template_date"
+                  ]
+                }
               }
             },
             {
@@ -104,7 +114,12 @@
               "schema": {
                 "kind": "string",
                 "description": "Globally unique identifier of the template role in the project template.",
-                "example": "1"
+                "example": "1",
+                "ref": {
+                  "types": [
+                    "template_role"
+                  ]
+                }
               }
             },
             {
@@ -113,7 +128,12 @@
               "schema": {
                 "kind": "string",
                 "description": "A string identifying a user that should be assigned to the template role. This can either be the string \"me\", an email, or the gid of a user.",
-                "example": "123"
+                "example": "123",
+                "ref": {
+                  "types": [
+                    "user"
+                  ]
+                }
               }
             }
           ]
@@ -136,7 +156,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the project template.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project_template"
+          ]
+        }
       }
     },
     {

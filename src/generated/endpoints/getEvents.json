@@ -21,7 +21,14 @@
       "schema": {
         "kind": "string",
         "description": "A resource ID to subscribe to. The resource can be a task, project, or goal.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "task",
+            "project",
+            "goal"
+          ]
+        }
       }
     },
     {

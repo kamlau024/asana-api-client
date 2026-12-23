@@ -57,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "The assignee to filter tasks on.\n*Note: If you specify `assignee`, you must also specify the `workspace` to filter on.*",
-        "example": "14641"
+        "example": "14641",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -68,7 +73,12 @@
       "schema": {
         "kind": "string",
         "description": "The project to filter tasks on.\n*Note: `project` cannot be combined with `section`, `assignee` or `workspace`.*",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -79,7 +89,12 @@
       "schema": {
         "kind": "string",
         "description": "The section to filter tasks on.\n*Note: `section` cannot be combined with `project`, `assignee` or `workspace`.*",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "section"
+          ]
+        }
       }
     },
     {
@@ -90,7 +105,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to filter tasks on.\n*Note: If you specify `workspace`, you must also specify the `assignee` to filter on.*",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -125,7 +145,12 @@
       "schema": {
         "kind": "string",
         "description": "Filter results by custom type. Provide a custom type GID to return only objects of that custom type (an unknown GID returns `400`). Provide an empty string to return only objects with no custom type assigned. If this parameter is omitted, results are not filtered by custom type.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_type"
+          ]
+        }
       }
     },
     {

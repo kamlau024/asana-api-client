@@ -367,6 +367,11 @@
         "example": {
           "5678904321": "On Hold",
           "4578152156": "Not Started"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -379,6 +384,11 @@
         "example": {
           "5678904321": "<body><strong>Bold text</strong></body>",
           "4578152156": "<body><code>Code block</code></body>"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -388,7 +398,13 @@
       "schema": {
         "kind": "string",
         "description": "*Create-only*. Comma separated string of users. Followers are a subset of members who have opted in to receive \"tasks added\" notifications for a project.",
-        "example": "12345,23456"
+        "example": "12345,23456",
+        "ref": {
+          "types": [
+            "user"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -398,7 +414,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The current owner of the project, may be null.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -407,7 +428,12 @@
       "schema": {
         "kind": "string",
         "description": "*Deprecated:* Updating the team a project is shared with is deprecated. Use `POST /memberships` with `{ parent: project, member: team }` instead to manage team sharing.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {
@@ -417,7 +443,12 @@
         "kind": "string",
         "nullable": true,
         "description": "*Conditional:* You can only set custom_type if project `resource_subtype` is `custom`. GID or globally-unique identifier of a project's custom type. The type must be valid for projects, and some Asana-created custom types cannot be assigned via the API; attempting either returns an error explaining which condition failed.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_type"
+          ]
+        }
       }
     }
   ],
@@ -435,7 +466,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the project.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {

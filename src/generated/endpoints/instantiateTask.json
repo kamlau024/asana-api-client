@@ -31,7 +31,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the task template.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "task_template"
+          ]
+        }
       }
     },
     {

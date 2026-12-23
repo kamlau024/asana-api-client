@@ -181,7 +181,12 @@
         "kind": "string",
         "nullable": true,
         "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -191,7 +196,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The *assignee section* is a subdivision of a project that groups tasks together in the assignee's \"My tasks\" list. It can either be a header above a list of tasks in a list view or a column in a board view of \"My tasks.\"\nThe `assignee_section` property will be returned in the response only if the request was sent by the user who is the assignee of the task. Note that you can only write to `assignee_section` with the gid of an existing section visible in the user's \"My tasks\" list.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "my_tasks_section"
+          ]
+        }
       }
     },
     {
@@ -203,6 +213,11 @@
         "example": {
           "5678904321": "On Hold",
           "4578152156": "Not Started"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -213,7 +228,12 @@
         "kind": "string",
         "nullable": true,
         "description": "*Conditional:* You can only set custom_type if task `resource_subtype` is `custom`. GID or globally-unique identifier of a task's custom type. The type must be valid for tasks, and some Asana-created custom types cannot be assigned via the API; attempting either returns an error explaining which condition failed.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_type"
+          ]
+        }
       }
     },
     {
@@ -223,7 +243,12 @@
         "kind": "string",
         "nullable": true,
         "description": "*Conditional:* You can only set custom_type_status_option if task `resource_subtype` is `custom` GID or globally-unique identifier of a custom type's status option.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "status_option"
+          ]
+        }
       }
     },
     {
@@ -235,6 +260,11 @@
         "example": {
           "5678904321": "<body><strong>Bold text</strong></body>",
           "4578152156": "<body><code>Code block</code></body>"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -245,7 +275,12 @@
         "kind": "string",
         "nullable": true,
         "description": "Gid of a task. When creating a task, the new task becomes a subtask of this parent. To change or remove an existing task's parent, use [setParentForTask](/reference/setparentfortask): updateTask accepts only the task's current parent and returns `400 Bad Request` for any other value.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {
@@ -255,7 +290,12 @@
         "kind": "array",
         "items": {
           "kind": "string",
-          "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user."
+          "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
+          "ref": {
+            "types": [
+              "user"
+            ]
+          }
         },
         "description": "*Create-Only* An array of strings identifying users. These can either be the string \"me\", an email, or the gid of a user. In order to change followers on an existing task use `addFollowers` and `removeFollowers`.",
         "example": [
@@ -270,7 +310,12 @@
         "kind": "array",
         "items": {
           "kind": "string",
-          "description": "Gid of a project."
+          "description": "Gid of a project.",
+          "ref": {
+            "types": [
+              "project"
+            ]
+          }
         },
         "description": "*Create-Only* Array of project gids. In order to change projects on an existing task use `addProject` and `removeProject`.",
         "example": [
@@ -285,7 +330,12 @@
         "kind": "array",
         "items": {
           "kind": "string",
-          "description": "Gid of a tag."
+          "description": "Gid of a tag.",
+          "ref": {
+            "types": [
+              "tag"
+            ]
+          }
         },
         "description": "*Create-Only* Array of tag gids. In order to change tags on an existing task use `addTag` and `removeTag`.",
         "example": [
@@ -299,7 +349,12 @@
       "schema": {
         "kind": "string",
         "description": "Gid of a workspace.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     }
   ],

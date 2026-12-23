@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the OOO entry.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "ooo_entry"
+          ]
+        }
       }
     },
     {

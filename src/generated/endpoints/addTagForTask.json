@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The tag's gid to add to the task.",
-        "example": "13579"
+        "example": "13579",
+        "ref": {
+          "types": [
+            "tag"
+          ]
+        }
       }
     }
   ],
@@ -31,7 +36,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

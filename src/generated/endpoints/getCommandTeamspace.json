@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command teamspace.",
-        "example": "67890"
+        "example": "67890",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     },
     {

@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The project to remove the task from.",
-        "example": "13579"
+        "example": "13579",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     }
   ],
@@ -31,7 +36,12 @@
       "schema": {
         "kind": "string",
         "description": "The task to operate on.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {

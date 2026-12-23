@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command label.",
-        "example": "13579"
+        "example": "13579",
+        "ref": {
+          "types": [
+            "label"
+          ]
+        }
       }
     },
     {
@@ -32,7 +37,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the teamspace the label belongs to.",
-        "example": "67890"
+        "example": "67890",
+        "ref": {
+          "types": [
+            "teamspace"
+          ]
+        }
       }
     },
     {

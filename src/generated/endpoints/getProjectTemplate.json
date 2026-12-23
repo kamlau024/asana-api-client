@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the project template.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "project_template"
+          ]
+        }
       }
     },
     {

@@ -23,7 +23,12 @@
         "kind": "string",
         "nullable": true,
         "description": "The user to assign the to-do to. This can either be the string \"me\", an email, or the gid of a user. `null` unassigns the to-do.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -50,7 +55,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command to-do.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "todo"
+          ]
+        }
       }
     },
     {

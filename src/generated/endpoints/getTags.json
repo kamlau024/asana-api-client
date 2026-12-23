@@ -57,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to filter tags on.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

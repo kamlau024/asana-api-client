@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for supporting portfolio.",
-        "example": "159874"
+        "example": "159874",
+        "ref": {
+          "types": [
+            "portfolio"
+          ]
+        }
       }
     },
     {
@@ -43,7 +48,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for supporting project.",
-        "example": "512241"
+        "example": "512241",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -54,7 +64,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for supporting task.",
-        "example": "78424"
+        "example": "78424",
+        "ref": {
+          "types": [
+            "task"
+          ]
+        }
       }
     },
     {
@@ -76,7 +91,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the team.",
-        "example": "31326"
+        "example": "31326",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {
@@ -87,7 +107,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace.",
-        "example": "31326"
+        "example": "31326",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -98,7 +123,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "time_period"
+            ]
+          }
         },
         "description": "Globally unique identifiers for the time periods."
       }

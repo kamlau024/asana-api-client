@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for `project`.",
-        "example": "159874"
+        "example": "159874",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -43,7 +48,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for `user` or `placeholder`.",
-        "example": "1061493"
+        "example": "1061493",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {

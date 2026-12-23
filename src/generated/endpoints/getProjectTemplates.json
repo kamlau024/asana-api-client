@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to filter results on.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -43,7 +48,12 @@
       "schema": {
         "kind": "string",
         "description": "The team to filter projects on.",
-        "example": "14916"
+        "example": "14916",
+        "ref": {
+          "types": [
+            "team"
+          ]
+        }
       }
     },
     {

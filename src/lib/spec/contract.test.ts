@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
+import { isNotReference } from "../../../scripts/lib/references";
 import { allEndpoints, findEndpoint, manifest } from "./load";
 import { loadEndpoint } from "./load-endpoint";
+import type { FieldSchema } from "./types";
 
 describe("generated Asana data", () => {
   test("covers every endpoint and group in the snapshot, with unique ids", () => {
@@ -30,6 +32,32 @@ describe("generated Asana data", () => {
     const upload = await loadEndpoint("createAttachmentForObject");
     expect(upload.bodyKind).toBe("multipart");
     expect(upload.body.find((f) => f.name === "file")?.schema).toMatchObject({ kind: "string", format: "binary" });
+  });
+
+  test("every input that looks like an ID is classified", async () => {
+    const missed: string[] = [];
+    const visit = (id: string, path: string, schema: FieldSchema, inherited = "") => {
+      const name = path.split(".").pop()!;
+      const description = schema.description ?? inherited;
+      switch (schema.kind) {
+        case "object":
+          return schema.fields.forEach((f) => visit(id, `${path}.${f.name}`, f.schema));
+        case "array":
+          return visit(id, path, schema.items, description);
+        case "oneOf":
+          return schema.variants.forEach((v) => visit(id, path, v.schema));
+        case "string": {
+          const looksLikeId =
+            /gid|\bids?\b|globally unique/i.test(`${name} ${description}`) || /\d{4}/.test(String(schema.example ?? ""));
+          if (!schema.format && looksLikeId && !schema.ref && !isNotReference(id, path)) missed.push(`${id}: ${path}`);
+        }
+      }
+    };
+    for (const { id } of allEndpoints) {
+      const { params, body } = await loadEndpoint(id);
+      for (const field of [...params, ...body]) visit(id, field.name, field.schema);
+    }
+    expect(missed).toEqual([]);
   });
 
   test("unknown ids are not found", () => {

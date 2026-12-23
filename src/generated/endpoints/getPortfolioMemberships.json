@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "The portfolio to filter results on.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "portfolio"
+          ]
+        }
       }
     },
     {
@@ -32,7 +37,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to filter results on.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -43,7 +53,12 @@
       "schema": {
         "kind": "string",
         "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "me"
+        "example": "me",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {

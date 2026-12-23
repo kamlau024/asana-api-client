@@ -32,7 +32,12 @@
       "required": true,
       "schema": {
         "kind": "string",
-        "description": "Globally unique identifier for the user who is out of office."
+        "description": "Globally unique identifier for the user who is out of office.",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -41,7 +46,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace.",
-        "example": "98765"
+        "example": "98765",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     }
   ],

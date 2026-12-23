@@ -31,7 +31,18 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the membership.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal_membership",
+            "project_membership",
+            "portfolio_membership",
+            "custom_type_membership",
+            "custom_field_membership",
+            "table_membership",
+            "record_membership"
+          ]
+        }
       }
     },
     {

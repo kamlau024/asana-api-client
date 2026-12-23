@@ -21,7 +21,14 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the status update.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "project_update",
+            "portfolio_update",
+            "goal_update"
+          ]
+        }
       }
     },
     {

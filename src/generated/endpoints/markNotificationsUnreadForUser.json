@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "GID of the workspace used to route the request.",
-        "example": "31326"
+        "example": "31326",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -23,7 +28,12 @@
         "kind": "array",
         "items": {
           "kind": "string",
-          "description": "The `gid` of a notification."
+          "description": "The `gid` of a notification.",
+          "ref": {
+            "types": [
+              "notification"
+            ]
+          }
         },
         "description": "The notifications to update. Between 1 and 50 GIDs may be supplied, and duplicate GIDs are ignored.",
         "example": [
@@ -47,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "me"
+        "example": "me",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {

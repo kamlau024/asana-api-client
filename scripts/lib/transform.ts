@@ -1,4 +1,5 @@
 import type { Endpoint, EndpointSummary, Field, FieldSchema, Manifest, Param, Verb } from "../../src/lib/spec/types";
+import { tagReferences } from "./references";
 
 type Raw = Record<string, unknown>;
 const VERBS = ["get", "post", "put", "delete"] as const;
@@ -25,6 +26,7 @@ export function transform(spec: unknown): { manifest: Manifest; endpoints: Endpo
     }
   }
   labelDuplicates(endpoints);
+  endpoints.forEach(tagReferences);
   return { manifest: buildManifest(endpoints), endpoints };
 }
 

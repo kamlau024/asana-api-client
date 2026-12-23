@@ -32,7 +32,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the project to filter allocations by.",
-        "example": "77688"
+        "example": "77688",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -43,7 +48,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the user or placeholder the allocation is assigned to.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -54,7 +64,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace.",
-        "example": "98765"
+        "example": "98765",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

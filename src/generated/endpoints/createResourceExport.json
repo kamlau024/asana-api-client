@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "Gid of a workspace.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -46,7 +51,12 @@
                       "kind": "array",
                       "items": {
                         "kind": "string",
-                        "example": "12345"
+                        "example": "12345",
+                        "ref": {
+                          "types": [
+                            "user"
+                          ]
+                        }
                       },
                       "description": "Filter by the users who assigned the resource. This array accepts a list of user GIDs. This is only applicable to tasks."
                     }
@@ -58,7 +68,12 @@
                       "kind": "array",
                       "items": {
                         "kind": "string",
-                        "example": "12345"
+                        "example": "12345",
+                        "ref": {
+                          "types": [
+                            "user"
+                          ]
+                        }
                       },
                       "description": "Filter by the users who are assigned to the resource. This array accepts a list of user GIDs. This is only applicable to tasks."
                     }
@@ -70,7 +85,12 @@
                       "kind": "array",
                       "items": {
                         "kind": "string",
-                        "example": "12345"
+                        "example": "12345",
+                        "ref": {
+                          "types": [
+                            "user"
+                          ]
+                        }
                       },
                       "description": "Filter by the users who commented on the resource. This array accepts a list of user GIDs."
                     }
@@ -102,7 +122,12 @@
                       "kind": "array",
                       "items": {
                         "kind": "string",
-                        "example": "12345"
+                        "example": "12345",
+                        "ref": {
+                          "types": [
+                            "user"
+                          ]
+                        }
                       },
                       "description": "Filter by the users who created the resource. This array accepts a list of user GIDs."
                     }
@@ -114,7 +139,12 @@
                       "kind": "array",
                       "items": {
                         "kind": "string",
-                        "example": "12345"
+                        "example": "12345",
+                        "ref": {
+                          "types": [
+                            "user"
+                          ]
+                        }
                       },
                       "description": "Filter by the users who are following the resource. This array accepts a list of user GIDs."
                     }
@@ -126,7 +156,12 @@
                       "kind": "array",
                       "items": {
                         "kind": "string",
-                        "example": "12345"
+                        "example": "12345",
+                        "ref": {
+                          "types": [
+                            "user"
+                          ]
+                        }
                       },
                       "description": "Filter by the users who liked the resource. This array accepts a list of user GIDs."
                     }

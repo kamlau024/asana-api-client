@@ -13,7 +13,15 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the supporting resource to add to the parent goal. Must be the gid of a goal, project, task, or portfolio.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal",
+            "project",
+            "task",
+            "portfolio"
+          ]
+        }
       }
     },
     {
@@ -22,7 +30,12 @@
       "schema": {
         "kind": "string",
         "description": "An id of a subgoal of this parent goal. The new subgoal will be added before the one specified here. `insert_before` and `insert_after` parameters cannot both be specified. Currently only supported when adding a subgoal.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "subgoal"
+          ]
+        }
       }
     },
     {
@@ -31,7 +44,12 @@
       "schema": {
         "kind": "string",
         "description": "An id of a subgoal of this parent goal. The new subgoal will be added after the one specified here. `insert_before` and `insert_after` parameters cannot both be specified. Currently only supported when adding a subgoal.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "subgoal"
+          ]
+        }
       }
     },
     {
@@ -59,7 +77,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the goal.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal"
+          ]
+        }
       }
     },
     {

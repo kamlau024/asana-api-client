@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace or organization.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -69,7 +74,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of team IDs",
-        "example": "12345,23456,34567"
+        "example": "12345,23456,34567",
+        "ref": {
+          "types": [
+            "team"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -80,7 +91,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of user identifiers. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345,23456,34567"
+        "example": "12345,23456,34567",
+        "ref": {
+          "types": [
+            "user"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -91,7 +108,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of user identifiers. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "12345,23456,34567"
+        "example": "12345,23456,34567",
+        "ref": {
+          "types": [
+            "user"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -102,7 +125,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of table IDs",
-        "example": "12345,23456,34567"
+        "example": "12345,23456,34567",
+        "ref": {
+          "types": [
+            "table"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -113,7 +142,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of table IDs",
-        "example": "12345,23456,34567"
+        "example": "12345,23456,34567",
+        "ref": {
+          "types": [
+            "table"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {
@@ -124,7 +159,13 @@
       "schema": {
         "kind": "string",
         "description": "Comma-separated list of table IDs",
-        "example": "12345,23456,34567"
+        "example": "12345,23456,34567",
+        "ref": {
+          "types": [
+            "table"
+          ],
+          "commaSeparated": true
+        }
       }
     },
     {

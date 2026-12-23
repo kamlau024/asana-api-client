@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "The globally unique identifier for the section.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "section"
+          ]
+        }
       }
     },
     {

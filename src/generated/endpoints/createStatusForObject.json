@@ -60,7 +60,14 @@
       "required": true,
       "schema": {
         "kind": "string",
-        "description": "The id of parent to send this status update to. This can be a project, goal or portfolio."
+        "description": "The id of parent to send this status update to. This can be a project, goal or portfolio.",
+        "ref": {
+          "types": [
+            "project",
+            "portfolio",
+            "goal"
+          ]
+        }
       }
     }
   ],

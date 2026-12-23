@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the allocation.",
-        "example": "77688"
+        "example": "77688",
+        "ref": {
+          "types": [
+            "allocation"
+          ]
+        }
       }
     },
     {

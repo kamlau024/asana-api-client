@@ -13,7 +13,12 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the workspace to create the teamspace in.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

@@ -13,7 +13,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "teamspace"
+            ]
+          }
         },
         "description": "The gids of the teamspaces. The user needs edit access to each one.",
         "example": [
@@ -37,7 +42,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the Command release.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "release"
+          ]
+        }
       }
     },
     {

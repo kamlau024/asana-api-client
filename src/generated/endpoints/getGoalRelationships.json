@@ -57,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the supported goal in the goal relationship.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal"
+          ]
+        }
       }
     },
     {

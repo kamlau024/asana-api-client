@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "The project status update to get.",
-        "example": "321654"
+        "example": "321654",
+        "ref": {
+          "types": [
+            "project_status"
+          ]
+        }
       }
     },
     {

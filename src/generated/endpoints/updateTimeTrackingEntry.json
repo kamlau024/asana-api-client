@@ -33,7 +33,12 @@
       "schema": {
         "kind": "string",
         "description": "*Optional*. The gid of the project which the time is attributable to.",
-        "example": "987654"
+        "example": "987654",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     },
     {
@@ -42,7 +47,12 @@
       "schema": {
         "kind": "string",
         "description": "*Optional*. The gid of the user which the time is attributed to.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -75,7 +85,12 @@
       "schema": {
         "kind": "array",
         "items": {
-          "kind": "string"
+          "kind": "string",
+          "ref": {
+            "types": [
+              "time_tracking_category"
+            ]
+          }
         },
         "description": "*Optional*. The gids of time tracking categories to assign to this time tracking entry. Existing categories will be overridden. Currently limited to a maximum of 1 category. This field requires the Timesheets and Budgets add-on; including it without the add-on returns a `402 Payment Required` error.",
         "example": [
@@ -98,7 +113,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the time tracking entry.",
-        "example": "917392"
+        "example": "917392",
+        "ref": {
+          "types": [
+            "time_tracking_entry"
+          ]
+        }
       }
     },
     {

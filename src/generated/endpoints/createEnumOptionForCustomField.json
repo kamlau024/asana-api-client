@@ -40,7 +40,12 @@
       "schema": {
         "kind": "string",
         "description": "An existing enum option within this custom field before which the new enum option should be inserted. Cannot be provided together with insert_after.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "enum_option"
+          ]
+        }
       }
     },
     {
@@ -49,7 +54,12 @@
       "schema": {
         "kind": "string",
         "description": "An existing enum option within this custom field after which the new enum option should be inserted. Cannot be provided together with insert_before.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "enum_option"
+          ]
+        }
       }
     }
   ],
@@ -67,7 +77,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the custom field.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "custom_field"
+          ]
+        }
       }
     },
     {

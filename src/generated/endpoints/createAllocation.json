@@ -65,7 +65,12 @@
       "required": true,
       "schema": {
         "kind": "string",
-        "description": "Globally unique identifier for the user or placeholder assigned to the allocation."
+        "description": "Globally unique identifier for the user or placeholder assigned to the allocation.",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -73,7 +78,12 @@
       "required": true,
       "schema": {
         "kind": "string",
-        "description": "Globally unique identifier for the project the allocation is on."
+        "description": "Globally unique identifier for the project the allocation is on.",
+        "ref": {
+          "types": [
+            "project"
+          ]
+        }
       }
     }
   ],

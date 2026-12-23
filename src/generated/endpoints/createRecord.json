@@ -22,7 +22,12 @@
       "schema": {
         "kind": "string",
         "description": "The table in which this record will be created.",
-        "example": "1337"
+        "example": "1337",
+        "ref": {
+          "types": [
+            "table"
+          ]
+        }
       }
     },
     {
@@ -34,6 +39,11 @@
         "example": {
           "5678904321": "On Hold",
           "4578152156": "Not Started"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },

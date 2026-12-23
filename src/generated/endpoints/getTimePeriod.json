@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the time period.",
-        "example": "917392"
+        "example": "917392",
+        "ref": {
+          "types": [
+            "time_period"
+          ]
+        }
       }
     },
     {

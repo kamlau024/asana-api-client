@@ -18,7 +18,12 @@
             "schema": {
               "kind": "string",
               "description": "The custom field to associate with this container.",
-              "example": "14916"
+              "example": "14916",
+              "ref": {
+                "types": [
+                  "custom_field"
+                ]
+              }
             }
           },
           {
@@ -351,7 +356,12 @@
                   "schema": {
                     "kind": "string",
                     "description": "*Create-Only* The workspace to create a custom field in.",
-                    "example": "1331"
+                    "example": "1331",
+                    "ref": {
+                      "types": [
+                        "workspace"
+                      ]
+                    }
                   }
                 },
                 {
@@ -369,7 +379,12 @@
                     "kind": "array",
                     "items": {
                       "kind": "string",
-                      "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user."
+                      "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
+                      "ref": {
+                        "types": [
+                          "user"
+                        ]
+                      }
                     },
                     "description": "*Conditional*. Only relevant for custom fields of type `people`. This array of user GIDs, emails, or the string \"me\", reflects the users to be written to a `people` custom field. Note that *write* operations will replace existing users (if any) in the custom field with the users specified in this array.",
                     "example": [
@@ -384,7 +399,20 @@
                     "kind": "array",
                     "items": {
                       "kind": "string",
-                      "description": "The GID of an object."
+                      "description": "The GID of an object.",
+                      "ref": {
+                        "types": [
+                          "project",
+                          "task",
+                          "user",
+                          "team",
+                          "portfolio",
+                          "goal",
+                          "tag",
+                          "custom_field",
+                          "project_template"
+                        ]
+                      }
                     },
                     "description": "*Conditional*. Only relevant for custom fields of type `reference`. This array of GIDs reflects the objects to be written to a `reference` custom field. Note that *write* operations will replace existing objects (if any) in the custom field with the objects specified in this array.",
                     "example": [
@@ -432,7 +460,12 @@
       "schema": {
         "kind": "string",
         "description": "A gid of a Custom Field Setting on this container, before which the new Custom Field Setting will be added.  `insert_before` and `insert_after` parameters cannot both be specified.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "goal_field_setting"
+          ]
+        }
       }
     },
     {
@@ -441,7 +474,12 @@
       "schema": {
         "kind": "string",
         "description": "A gid of a Custom Field Setting on this container, after which the new Custom Field Setting will be added.  `insert_before` and `insert_after` parameters cannot both be specified.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "goal_field_setting"
+          ]
+        }
       }
     }
   ],
@@ -459,7 +497,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the goal.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal"
+          ]
+        }
       }
     },
     {

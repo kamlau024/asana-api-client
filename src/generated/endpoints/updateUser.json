@@ -25,6 +25,11 @@
         "example": {
           "5678904321": "On Hold",
           "4578152156": "Not Started"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     },
@@ -37,6 +42,11 @@
         "example": {
           "5678904321": "<body><strong>Bold text</strong></body>",
           "4578152156": "<body><code>Code block</code></body>"
+        },
+        "keyRef": {
+          "types": [
+            "custom_field"
+          ]
         }
       }
     }
@@ -55,7 +65,12 @@
       "schema": {
         "kind": "string",
         "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
-        "example": "me"
+        "example": "me",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -77,7 +92,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to filter results on.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

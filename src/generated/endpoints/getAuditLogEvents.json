@@ -21,7 +21,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace or organization.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -80,7 +85,12 @@
       "explode": true,
       "schema": {
         "kind": "string",
-        "description": "Filter to events triggered by the actor with this ID."
+        "description": "Filter to events triggered by the actor with this ID.",
+        "ref": {
+          "types": [
+            "user"
+          ]
+        }
       }
     },
     {
@@ -90,7 +100,20 @@
       "explode": true,
       "schema": {
         "kind": "string",
-        "description": "Filter to events with this resource ID."
+        "description": "Filter to events with this resource ID.",
+        "ref": {
+          "types": [
+            "project",
+            "task",
+            "user",
+            "team",
+            "portfolio",
+            "goal",
+            "tag",
+            "custom_field",
+            "project_template"
+          ]
+        }
       }
     },
     {

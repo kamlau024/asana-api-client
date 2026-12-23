@@ -20,7 +20,12 @@
       "explode": true,
       "schema": {
         "kind": "string",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "workspace_membership"
+          ]
+        }
       }
     },
     {

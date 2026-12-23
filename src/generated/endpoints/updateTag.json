@@ -71,7 +71,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the tag.",
-        "example": "11235"
+        "example": "11235",
+        "ref": {
+          "types": [
+            "tag"
+          ]
+        }
       }
     },
     {

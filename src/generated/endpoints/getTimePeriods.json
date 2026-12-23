@@ -81,7 +81,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the workspace.",
-        "example": "31326"
+        "example": "31326",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {

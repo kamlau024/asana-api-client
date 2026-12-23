@@ -13,7 +13,15 @@
       "schema": {
         "kind": "string",
         "description": "The gid of the supporting resource to remove from the parent goal. Must be the gid of a goal, project, task, or portfolio.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal",
+            "project",
+            "task",
+            "portfolio"
+          ]
+        }
       }
     }
   ],
@@ -31,7 +39,12 @@
       "schema": {
         "kind": "string",
         "description": "Globally unique identifier for the goal.",
-        "example": "12345"
+        "example": "12345",
+        "ref": {
+          "types": [
+            "goal"
+          ]
+        }
       }
     },
     {

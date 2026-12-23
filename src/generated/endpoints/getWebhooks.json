@@ -57,7 +57,12 @@
       "schema": {
         "kind": "string",
         "description": "The workspace to query for webhooks in.",
-        "example": "1331"
+        "example": "1331",
+        "ref": {
+          "types": [
+            "workspace"
+          ]
+        }
       }
     },
     {
@@ -68,7 +73,20 @@
       "schema": {
         "kind": "string",
         "description": "Only return webhooks for the given resource.",
-        "example": "51648"
+        "example": "51648",
+        "ref": {
+          "types": [
+            "project",
+            "task",
+            "user",
+            "team",
+            "portfolio",
+            "goal",
+            "tag",
+            "custom_field",
+            "project_template"
+          ]
+        }
       }
     },
     {
