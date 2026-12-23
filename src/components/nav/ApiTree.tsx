@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { Button, Tree, TreeItem, TreeItemContent } from "react-aria-components";
 import { EndpointIcon, GroupIcon } from "@/components/common/ApiIcon";
 import { VerbChip } from "@/components/common/VerbChip";
@@ -69,16 +70,29 @@ function EndpointItem({ endpoint, isCurrent, onNavigate }: ItemProps) {
       className={`${ROW} border-l-3 pl-6 ${isCurrent ? "border-brand-coral bg-surface-tertiary font-medium" : "border-transparent"}`}
     >
       <TreeItemContent>
-        <span
-          aria-current={isCurrent ? "page" : undefined}
-          title={`${endpoint.verb} ${endpoint.path}`}
-          className="flex min-w-0 flex-1 items-center gap-2"
-        >
-          <EndpointIcon endpoint={endpoint} className="size-4 shrink-0 text-muted" />
-          <span className="min-w-0 flex-1 truncate">{endpoint.label}</span>
-          <VerbChip verb={endpoint.verb} />
-        </span>
+        <EndpointLabel endpoint={endpoint} isCurrent={isCurrent} />
       </TreeItemContent>
     </TreeItem>
+  );
+}
+
+/** Separate from the item because React Aria renders items off-screen first, where scrolling has no effect. */
+function EndpointLabel({ endpoint, isCurrent }: Omit<ItemProps, "onNavigate">) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    // "nearest" leaves the list alone if the item is already in view.
+    if (isCurrent) ref.current?.scrollIntoView({ block: "nearest" });
+  }, [isCurrent]);
+  return (
+    <span
+      ref={ref}
+      aria-current={isCurrent ? "page" : undefined}
+      title={`${endpoint.verb} ${endpoint.path}`}
+      className="flex min-w-0 flex-1 items-center gap-2"
+    >
+      <EndpointIcon endpoint={endpoint} className="size-4 shrink-0 text-muted" />
+      <span className="min-w-0 flex-1 truncate">{endpoint.label}</span>
+      <VerbChip verb={endpoint.verb} />
+    </span>
   );
 }

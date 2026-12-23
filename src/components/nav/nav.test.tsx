@@ -76,6 +76,14 @@ describe("ApiNav", () => {
     expect(row(/Get a job by id/)).toContainElement(marked[0] as HTMLElement);
   });
 
+  test("scrolls the current endpoint into view when the page opens", () => {
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    location.pathname = "/endpoints/workspaces/getWorkspaces";
+    renderNav();
+    expect(scroll.mock.contexts).toEqual([document.querySelector('[aria-current="page"]')]);
+    scroll.mockRestore();
+  });
+
   test("works from the keyboard", async () => {
     renderNav();
     act(() => rows()[0].focus());
