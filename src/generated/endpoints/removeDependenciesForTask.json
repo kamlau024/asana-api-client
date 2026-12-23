@@ -1,0 +1,51 @@
+{
+  "id": "removeDependenciesForTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Unlink dependencies from a task",
+  "verb": "POST",
+  "path": "/tasks/{task_gid}/removeDependencies",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "dependencies",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string"
+        },
+        "description": "An array of task gids that a task depends on."
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Unlink dependencies from a task",
+  "action": "Unlink",
+  "object": "dependencies from a task",
+  "description": "<b>Required scope: </b><code>tasks:write</code>\n\nUnlinks a set of dependencies from this task.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "updateTimeTrackingCategory",
+  "group": "Time tracking categories",
+  "groupSlug": "time-tracking-categories",
+  "label": "Update a time tracking category",
+  "verb": "PUT",
+  "path": "/time_tracking_categories/{time_tracking_category_gid}",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the time tracking category (e.g., 'Development', 'Meetings').",
+        "example": "Development"
+      }
+    },
+    {
+      "name": "color",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "none",
+          "red",
+          "orange",
+          "yellow-orange",
+          "yellow",
+          "yellow-green",
+          "green",
+          "blue-green",
+          "aqua",
+          "blue",
+          "indigo",
+          "purple",
+          "magenta",
+          "hot-pink",
+          "pink",
+          "cool-gray"
+        ],
+        "description": "The color associated with this category for display purposes.",
+        "example": "blue"
+      }
+    },
+    {
+      "name": "is_archived",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Optional*. Whether the category is archived. Archived categories cannot be assigned to new time entries but remain visible on existing entries.",
+        "example": false
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Update a time tracking category",
+  "action": "Update",
+  "object": "time tracking category",
+  "description": "<b>Required scope: </b><code>time_tracking_categories:write</code>\n\nUpdates the properties of a time tracking category. Only the fields provided in the\n`data` block will be updated; any unspecified fields will remain unchanged.\n\nReturns the complete updated time tracking category record.",
+  "params": [
+    {
+      "name": "time_tracking_category_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the time tracking category.",
+        "example": "917392"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "color",
+            "is_archived",
+            "name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "createGoalMetric",
+  "group": "Goals",
+  "groupSlug": "goals",
+  "label": "Create a goal metric",
+  "verb": "POST",
+  "path": "/goals/{goal_gid}/setMetric",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "precision",
+      "required": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "description": "The number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
+        "example": 2
+      }
+    },
+    {
+      "name": "unit",
+      "required": true,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "none",
+          "currency",
+          "percentage"
+        ],
+        "description": "A supported unit of measure for the goal metric, or none."
+      }
+    },
+    {
+      "name": "currency_code",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "*Conditional*. ISO 4217 currency code to format this goal metric. Required when `unit` is `currency`. This will be null if the `unit` is not `currency`.",
+        "example": "EUR"
+      }
+    },
+    {
+      "name": "initial_number_value",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": false,
+        "description": "*Conditional*. This number is the start value of a goal metric of type number. Required when setting a metric whose `progress_source` is `manual` (the default) or `external`, and must be omitted for other progress sources.",
+        "example": 5.2
+      }
+    },
+    {
+      "name": "target_number_value",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": false,
+        "description": "*Conditional*. This number is the end value of a goal metric of type number. This number cannot equal `initial_number_value`. Required when setting a metric whose `progress_source` is `manual` (the default) or `external`, and must be omitted for other progress sources.",
+        "example": 10.2
+      }
+    },
+    {
+      "name": "current_number_value",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": false,
+        "description": "*Conditional*. This number is the current value of a goal metric of type number. When setting a metric, it must be omitted unless `progress_source` is `manual` (the default) or `external`.",
+        "example": 8.12
+      }
+    },
+    {
+      "name": "progress_source",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "manual",
+          "subgoal_progress",
+          "project_task_completion",
+          "project_milestone_completion",
+          "task_completion",
+          "external"
+        ],
+        "description": "This field defines how the progress value of a goal metric is being calculated. A goal's progress can be provided manually by the user, calculated automatically from contributing subgoals, projects, or tasks, or managed by an integration with an external data source, such as Salesforce.",
+        "example": "manual"
+      }
+    },
+    {
+      "name": "is_custom_weight",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Conditional*. Only relevant if `metric.progress_source` is one of `subgoal_progress`, `project_task_completion`, `project_milestone_completion`, or `task_completion`. If true, we use the supporting object's custom weight to calculate the goal's progress. If false, we treat all supporting objects as equally weighted",
+        "example": false
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a goal metric",
+  "action": "Create",
+  "object": "goal metric",
+  "description": "Creates and adds a goal metric to a specified goal. Note that this replaces an existing goal metric if one already exists.",
+  "params": [
+    {
+      "name": "goal_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the goal.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "current_status_update",
+            "current_status_update.resource_subtype",
+            "current_status_update.title",
+            "custom_field_settings",
+            "custom_field_settings.custom_field",
+            "custom_field_settings.custom_field.asana_created_field",
+            "custom_field_settings.custom_field.created_by",
+            "custom_field_settings.custom_field.created_by.name",
+            "custom_field_settings.custom_field.currency_code",
+            "custom_field_settings.custom_field.custom_label",
+            "custom_field_settings.custom_field.custom_label_position",
+            "custom_field_settings.custom_field.date_value",
+            "custom_field_settings.custom_field.date_value.date",
+            "custom_field_settings.custom_field.date_value.date_time",
+            "custom_field_settings.custom_field.default_access_level",
+            "custom_field_settings.custom_field.description",
+            "custom_field_settings.custom_field.display_value",
+            "custom_field_settings.custom_field.enabled",
+            "custom_field_settings.custom_field.enum_options",
+            "custom_field_settings.custom_field.enum_options.color",
+            "custom_field_settings.custom_field.enum_options.enabled",
+            "custom_field_settings.custom_field.enum_options.name",
+            "custom_field_settings.custom_field.enum_value",
+            "custom_field_settings.custom_field.enum_value.color",
+            "custom_field_settings.custom_field.enum_value.enabled",
+            "custom_field_settings.custom_field.enum_value.name",
+            "custom_field_settings.custom_field.format",
+            "custom_field_settings.custom_field.has_notifications_enabled",
+            "custom_field_settings.custom_field.html_text_value",
+            "custom_field_settings.custom_field.id_prefix",
+            "custom_field_settings.custom_field.input_restrictions",
+            "custom_field_settings.custom_field.is_formula_field",
+            "custom_field_settings.custom_field.is_global_to_workspace",
+            "custom_field_settings.custom_field.is_lookup_field",
+            "custom_field_settings.custom_field.is_value_read_only",
+            "custom_field_settings.custom_field.multi_enum_values",
+            "custom_field_settings.custom_field.multi_enum_values.color",
+            "custom_field_settings.custom_field.multi_enum_values.enabled",
+            "custom_field_settings.custom_field.multi_enum_values.name",
+            "custom_field_settings.custom_field.name",
+            "custom_field_settings.custom_field.number_value",
+            "custom_field_settings.custom_field.people_value",
+            "custom_field_settings.custom_field.people_value.name",
+            "custom_field_settings.custom_field.precision",
+            "custom_field_settings.custom_field.privacy_setting",
+            "custom_field_settings.custom_field.reference_value",
+            "custom_field_settings.custom_field.reference_value.name",
+            "custom_field_settings.custom_field.representation_type",
+            "custom_field_settings.custom_field.resource_subtype",
+            "custom_field_settings.custom_field.text_value",
+            "custom_field_settings.custom_field.type",
+            "custom_field_settings.is_important",
+            "custom_field_settings.parent",
+            "custom_field_settings.parent.name",
+            "custom_field_settings.parent.resource_subtype",
+            "custom_field_settings.project",
+            "custom_field_settings.project.name",
+            "custom_field_settings.project.resource_subtype",
+            "custom_fields",
+            "custom_fields.date_value",
+            "custom_fields.date_value.date",
+            "custom_fields.date_value.date_time",
+            "custom_fields.display_value",
+            "custom_fields.enabled",
+            "custom_fields.enum_options",
+            "custom_fields.enum_options.color",
+            "custom_fields.enum_options.enabled",
+            "custom_fields.enum_options.name",
+            "custom_fields.enum_value",
+            "custom_fields.enum_value.color",
+            "custom_fields.enum_value.enabled",
+            "custom_fields.enum_value.name",
+            "custom_fields.id_prefix",
+            "custom_fields.input_restrictions",
+            "custom_fields.is_formula_field",
+            "custom_fields.is_lookup_field",
+            "custom_fields.multi_enum_values",
+            "custom_fields.multi_enum_values.color",
+            "custom_fields.multi_enum_values.enabled",
+            "custom_fields.multi_enum_values.name",
+            "custom_fields.name",
+            "custom_fields.number_value",
+            "custom_fields.representation_type",
+            "custom_fields.text_value",
+            "custom_fields.type",
+            "default_access_level",
+            "due_on",
+            "followers",
+            "followers.name",
+            "html_notes",
+            "is_workspace_level",
+            "liked",
+            "likes",
+            "likes.user",
+            "likes.user.name",
+            "metric",
+            "metric.can_manage",
+            "metric.currency_code",
+            "metric.current_display_value",
+            "metric.current_number_value",
+            "metric.initial_number_value",
+            "metric.is_custom_weight",
+            "metric.precision",
+            "metric.progress_source",
+            "metric.resource_subtype",
+            "metric.target_number_value",
+            "metric.unit",
+            "name",
+            "notes",
+            "num_likes",
+            "owner",
+            "owner.name",
+            "privacy_setting",
+            "start_on",
+            "status",
+            "team",
+            "team.name",
+            "time_period",
+            "time_period.display_name",
+            "time_period.end_on",
+            "time_period.period",
+            "time_period.start_on",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

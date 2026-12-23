@@ -1,0 +1,49 @@
+{
+  "id": "addTagForTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Add a tag to a task",
+  "verb": "POST",
+  "path": "/tasks/{task_gid}/addTag",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "tag",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The tag's gid to add to the task.",
+        "example": "13579"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Add a tag to a task",
+  "action": "Add",
+  "object": "tag to a task",
+  "description": "<b>Required scope: </b><code>tasks:write</code>\n\nAdds a tag to a task. Returns an empty data block.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

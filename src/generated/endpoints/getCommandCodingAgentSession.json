@@ -1,0 +1,65 @@
+{
+  "id": "getCommandCodingAgentSession",
+  "group": "Command Coding Agent Sessions",
+  "groupSlug": "command-coding-agent-sessions",
+  "label": "Get a coding agent session",
+  "verb": "GET",
+  "path": "/command/coding_agent_sessions/{session_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get a coding agent session",
+  "action": "Get",
+  "object": "coding agent session",
+  "description": "<b>Required scope: </b><code>command_coding_agent_sessions:read</code>\n\nReturns the full record for a single coding agent session. Its status moves from `launching` to `active`, then to `completed` or `failed`. The gid of anything that isn't a coding agent session on a ticket or to-do returns 404.",
+  "params": [
+    {
+      "name": "session_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the Command coding agent session.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "coding_agent",
+            "coding_agent.name",
+            "created_at",
+            "created_by",
+            "created_by.name",
+            "external_url",
+            "fail_reason",
+            "status",
+            "target",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

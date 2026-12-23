@@ -1,0 +1,111 @@
+{
+  "id": "createAttachmentForObject",
+  "group": "Attachments",
+  "groupSlug": "attachments",
+  "label": "Upload an attachment",
+  "verb": "POST",
+  "path": "/attachments",
+  "bodyKind": "multipart",
+  "body": [
+    {
+      "name": "resource_subtype",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "asana",
+          "external"
+        ],
+        "description": "The type of the attachment. Must be one of the given values. If not specified, a file attachment of type `asana` will be assumed. Note that if the value of `resource_subtype` is `external`, a `parent`, `name`, and `url` must also be provided.",
+        "example": "external"
+      }
+    },
+    {
+      "name": "file",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "format": "binary",
+        "description": "Required for `asana` attachments."
+      }
+    },
+    {
+      "name": "parent",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "Required identifier of the parent task, project, or project_brief, as a string."
+      }
+    },
+    {
+      "name": "url",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The URL of the external resource being attached. Required for attachments of type `external`."
+      }
+    },
+    {
+      "name": "name",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the external resource being attached. Required for attachments of type `external`."
+      }
+    },
+    {
+      "name": "connect_to_app",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Optional*. Only relevant for external attachments with a parent task.\nA boolean indicating whether the current app should be connected with\nthe attachment for the purposes of showing an app components widget.\nRequires the app to have been added to a project the parent task is in.\nThis property can only be set if an OAuth token is used to authenticate the request.\n\nCriteria for displaying app widget:\n1. An OAuth token must be used to authenticate the request\n2. The app needs to have its `widget_metadata_url` configured in the developer console\n3. The task the attachment is being attached to must be in a project with the app installed"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Upload an attachment",
+  "action": "Upload",
+  "object": "attachment",
+  "description": "<b>Required scope: </b><code>attachments:write</code>\n\nUpload an attachment.\n\nThis method uploads an attachment on an object and returns the compact\nrecord for the created attachment object. This is possible by either:\n\n- Providing the URL of the external resource being attached, or\n- Downloading the file content first and then uploading it as any other attachment. Note that it is not possible to attach\nfiles from third party services such as Dropbox, Box, Vimeo & Google Drive via the API\n\nThe 100MB size limit on attachments in Asana is enforced on this endpoint.\n\nThis endpoint expects a multipart/form-data encoded request containing the full contents of the file to be uploaded.\n\nRequests made should follow the HTTP/1.1 specification that line\nterminators are of the form `CRLF` or `\\r\\n` outlined\n[here](http://www.w3.org/Protocols/HTTP/1.1/draft-ietf-http-v11-spec-01#Basic-Rules) in order for the server to reliably and properly handle the request.\n\nFor file names that contain non-ASCII characters, the file name should be URL-encoded. For example, a file named `résumé.pdf` should be encoded as\n`r%C3%A9sum%C3%A9.pdf` and the `filename` parameter in the `Content-Disposition` header should be set to the encoded file name.\n\nBelow is an example of a cURL request with the `Content-Disposition` header:\n\n```\nexport ASANA_PAT=\"<YOUR_ASANA_PERSONAL_ACCESS_TOKEN>\"\nexport PARENT_ID=\"<PARENT_GID>\"\nexport ENCODED_NAME=\"r%C3%A9sum%C3%A9.pdf\"\ncurl --location 'https://app.asana.com/api/1.0/attachments' \\\n  --header 'Content-Type: multipart/form-data' \\\n  --header 'Accept: application/json' \\\n  --header \"Authorization: Bearer $ASANA_PAT\" \\\n  --form \"parent=$PARENT_ID\" \\\n  --form \"file=@/Users/exampleUser/Downloads/résumé.pdf;headers=\\\"Content-Disposition: form-data; name=\"file\"; filename=\"$ENCODED_NAME.pdf\"; filename*=UTF-8''$ENCODED_NAME.pdf\\\"\"\n```",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "connected_to_app",
+            "created_at",
+            "download_url",
+            "host",
+            "name",
+            "parent",
+            "parent.created_by",
+            "parent.name",
+            "parent.resource_subtype",
+            "permanent_url",
+            "resource_subtype",
+            "size",
+            "view_url"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "updateMembership",
+  "group": "Memberships",
+  "groupSlug": "memberships",
+  "label": "Update a membership",
+  "verb": "PUT",
+  "path": "/memberships/{membership_gid}",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "access_level",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Sets the access level for the member. Goals can have access levels `viewer`, `commenter`, `editor` or `admin`. Projects can have access levels `admin`, `editor` or `commenter`. Portfolios can have access levels `admin`, `editor` or `viewer`. Custom Fields can have access levels `admin`, `editor` or `user`. Tables accept `admin`, `editor`, or `viewer` on creation. Records accept `admin`, `editor`, `commenter`, or `viewer`.",
+        "example": "editor"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Update a membership",
+  "action": "Update",
+  "object": "membership",
+  "description": "An existing membership can be updated by making a `PUT` request on the membership. Only the fields provided in the `data` block will be updated;\nany unspecified fields will remain unchanged. Memberships on `goals`, `projects`, `portfolios`, `custom_types`, `custom_fields`, `tables`, and `records` can be updated.\nReturns the full record of the updated membership.",
+  "params": [
+    {
+      "name": "membership_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the membership.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

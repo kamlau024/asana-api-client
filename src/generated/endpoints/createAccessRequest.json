@@ -1,0 +1,37 @@
+{
+  "id": "createAccessRequest",
+  "group": "Access requests",
+  "groupSlug": "access-requests",
+  "label": "Create an access request",
+  "verb": "POST",
+  "path": "/access_requests",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "target",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The access requestable object that the user is requesting access to. This is the gid of the target. Supports projects and portfolios.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "message",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "nullable": true,
+        "description": "The optional message to include with the access request. This can be used to provide context or additional information about the request.",
+        "example": "I'm looking to request access to this item."
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create an access request",
+  "action": "Create",
+  "object": "access request",
+  "description": "Submits a new access request for a private object. Currently supports projects and portfolios.",
+  "params": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "deleteCommandLabel",
+  "group": "Command Labels",
+  "groupSlug": "command-labels",
+  "label": "Delete a label",
+  "verb": "DELETE",
+  "path": "/command/labels/{label_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a label",
+  "action": "Delete",
+  "object": "label",
+  "description": "<b>Required scope: </b><code>command_labels:delete</code>\n\nRemoves a label from a teamspace's labels. Tickets that have the label stop showing it. The user needs edit access to the teamspace's Labels field. A gid that isn't one of the teamspace's labels returns 404. Returns an empty data record.",
+  "params": [
+    {
+      "name": "label_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the Command label.",
+        "example": "13579"
+      }
+    },
+    {
+      "name": "teamspace",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of the teamspace the label belongs to.",
+        "example": "67890"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

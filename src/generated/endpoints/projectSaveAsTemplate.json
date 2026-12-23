@@ -1,0 +1,116 @@
+{
+  "id": "projectSaveAsTemplate",
+  "group": "Projects",
+  "groupSlug": "projects",
+  "label": "Create a project template from a project",
+  "verb": "POST",
+  "path": "/projects/{project_gid}/saveAsTemplate",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the new project template.",
+        "example": "New Project Template"
+      }
+    },
+    {
+      "name": "team",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Sets the team of the new project template. If the project exists in an organization, specify team and not workspace.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "workspace",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Sets the workspace of the new project template. Only specify workspace if the project exists in a workspace.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "public",
+      "required": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Sets the project template to public to its team.",
+        "example": true
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a project template from a project",
+  "action": "Create",
+  "object": "project template from a project",
+  "description": "Creates and returns a job that will asynchronously handle the project template creation.",
+  "params": [
+    {
+      "name": "project_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the project.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "dates_rollup_progress",
+            "dates_rollup_progress.total_tasks",
+            "dates_rollup_progress.updated_tasks",
+            "new_graph_export",
+            "new_graph_export.completed_at",
+            "new_graph_export.created_at",
+            "new_graph_export.download_url",
+            "new_portfolio",
+            "new_portfolio.name",
+            "new_portfolio.resource_subtype",
+            "new_project",
+            "new_project.name",
+            "new_project.resource_subtype",
+            "new_project_template",
+            "new_project_template.name",
+            "new_resource_export",
+            "new_resource_export.completed_at",
+            "new_resource_export.created_at",
+            "new_resource_export.download_url",
+            "new_task",
+            "new_task.created_by",
+            "new_task.name",
+            "new_task.resource_subtype",
+            "resource_subtype",
+            "status"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

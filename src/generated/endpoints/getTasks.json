@@ -1,0 +1,264 @@
+{
+  "id": "getTasks",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Get multiple tasks",
+  "verb": "GET",
+  "path": "/tasks",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get multiple tasks",
+  "action": "Get",
+  "object": "multiple tasks",
+  "description": "<b>Required scope: </b><code>tasks:read</code>\n\nReturns the compact task records for some filtered set of tasks.\n\nSpecify exactly one of these filters:\n\n- `project`: tasks in the project.\n- `section`: tasks in the section.\n- `assignee` and `workspace` together: tasks assigned to the user in the\n  workspace.\n\nThese filters cannot be combined. For example, a request with\n`project`, `assignee` and `workspace` returns `400 Bad Request`. The\n`completed_since`, `modified_since` and `custom_type` parameters can be\nadded to any of these filters.\n\nTo list the tasks for a tag or a user task list, use\n[Get tasks from a tag](/reference/gettasksfortag) or\n[Get tasks from a user task list](/reference/gettasksforusertasklist).\n\nTo combine conditions, such as tasks assigned to a user within a\nproject, use\n[workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    },
+    {
+      "name": "assignee",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The assignee to filter tasks on.\n*Note: If you specify `assignee`, you must also specify the `workspace` to filter on.*",
+        "example": "14641"
+      }
+    },
+    {
+      "name": "project",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The project to filter tasks on.\n*Note: `project` cannot be combined with `section`, `assignee` or `workspace`.*",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "section",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The section to filter tasks on.\n*Note: `section` cannot be combined with `project`, `assignee` or `workspace`.*",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "workspace",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The workspace to filter tasks on.\n*Note: If you specify `workspace`, you must also specify the `assignee` to filter on.*",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "completed_since",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "format": "date-time",
+        "example": "2012-02-22T02:06:58.158Z",
+        "description": "Only return tasks that are either incomplete or that have been completed since this time."
+      }
+    },
+    {
+      "name": "modified_since",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "format": "date-time",
+        "description": "Only return tasks that have been modified since the given time.\n\n*Note: A task is considered “modified” if any of its properties\nchange, or associations between it and other objects are modified\n(e.g.  a task being added to a project). A task is not considered\nmodified just because another object it is associated with (e.g. a\nsubtask) is modified. Actions that count as modifying the task\ninclude assigning, renaming, completing, and adding stories.*",
+        "example": "2012-02-22T02:06:58.158Z"
+      }
+    },
+    {
+      "name": "custom_type",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Filter results by custom type. Provide a custom type GID to return only objects of that custom type (an unknown GID returns `400`). Provide an empty string to return only objects with no custom type assigned. If this parameter is omitted, results are not filtered by custom type.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "actual_time_minutes",
+            "approval_status",
+            "assigned_by",
+            "assigned_by.name",
+            "assignee",
+            "assignee.name",
+            "assignee_section",
+            "assignee_section.name",
+            "assignee_status",
+            "completed",
+            "completed_at",
+            "completed_by",
+            "completed_by.name",
+            "created_at",
+            "created_by",
+            "custom_fields",
+            "custom_fields.asana_created_field",
+            "custom_fields.created_by",
+            "custom_fields.created_by.name",
+            "custom_fields.currency_code",
+            "custom_fields.custom_label",
+            "custom_fields.custom_label_position",
+            "custom_fields.date_value",
+            "custom_fields.date_value.date",
+            "custom_fields.date_value.date_time",
+            "custom_fields.default_access_level",
+            "custom_fields.description",
+            "custom_fields.display_value",
+            "custom_fields.enabled",
+            "custom_fields.enum_options",
+            "custom_fields.enum_options.color",
+            "custom_fields.enum_options.enabled",
+            "custom_fields.enum_options.name",
+            "custom_fields.enum_value",
+            "custom_fields.enum_value.color",
+            "custom_fields.enum_value.enabled",
+            "custom_fields.enum_value.name",
+            "custom_fields.format",
+            "custom_fields.has_notifications_enabled",
+            "custom_fields.html_text_value",
+            "custom_fields.id_prefix",
+            "custom_fields.input_restrictions",
+            "custom_fields.is_formula_field",
+            "custom_fields.is_global_to_workspace",
+            "custom_fields.is_lookup_field",
+            "custom_fields.is_value_read_only",
+            "custom_fields.multi_enum_values",
+            "custom_fields.multi_enum_values.color",
+            "custom_fields.multi_enum_values.enabled",
+            "custom_fields.multi_enum_values.name",
+            "custom_fields.name",
+            "custom_fields.number_value",
+            "custom_fields.people_value",
+            "custom_fields.people_value.name",
+            "custom_fields.precision",
+            "custom_fields.privacy_setting",
+            "custom_fields.reference_value",
+            "custom_fields.reference_value.name",
+            "custom_fields.representation_type",
+            "custom_fields.resource_subtype",
+            "custom_fields.text_value",
+            "custom_fields.type",
+            "custom_type",
+            "custom_type.asana_created_type_identifier",
+            "custom_type.name",
+            "custom_type_status_option",
+            "custom_type_status_option.name",
+            "dependencies",
+            "dependents",
+            "due_at",
+            "due_on",
+            "effective_memberships",
+            "external",
+            "external.data",
+            "followers",
+            "followers.name",
+            "has_subtasks_date_mismatch",
+            "hearted",
+            "hearts",
+            "hearts.user",
+            "hearts.user.name",
+            "html_notes",
+            "is_rendered_as_separator",
+            "liked",
+            "likes",
+            "likes.user",
+            "likes.user.name",
+            "memberships",
+            "memberships.project",
+            "memberships.project.name",
+            "memberships.project.resource_subtype",
+            "memberships.section",
+            "memberships.section.name",
+            "modified_at",
+            "name",
+            "notes",
+            "num_hearts",
+            "num_likes",
+            "num_subtasks",
+            "offset",
+            "parent",
+            "parent.created_by",
+            "parent.name",
+            "parent.resource_subtype",
+            "path",
+            "permalink_url",
+            "projects",
+            "projects.name",
+            "projects.resource_subtype",
+            "resource_subtype",
+            "start_at",
+            "start_on",
+            "tags",
+            "tags.name",
+            "uri",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "deleteCommandMembership",
+  "group": "Command Memberships",
+  "groupSlug": "command-memberships",
+  "label": "Delete a Command membership",
+  "verb": "DELETE",
+  "path": "/command/memberships/{membership_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a Command membership",
+  "action": "Delete",
+  "object": "Command membership",
+  "description": "<b>Required scope: </b><code>command_tickets:write</code>\n\n<b>Required scope: </b><code>command_releases:write</code>\n\n<b>Required scope: </b><code>command_teamspaces:write</code>\n\nRemoves a member from a Command teamspace, release or ticket. Removing a ticket member also removes them as a follower. The gid of anything that isn't such a membership returns 404. Removing the last admin returns 403 `last_admin_required`. Requires sharing permission on the parent and the write scope for the parent's type. Returns an empty data record.",
+  "params": [
+    {
+      "name": "membership_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the membership.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

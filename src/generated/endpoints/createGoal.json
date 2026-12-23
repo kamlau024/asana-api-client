@@ -1,0 +1,288 @@
+{
+  "id": "createGoal",
+  "group": "Goals",
+  "groupSlug": "goals",
+  "label": "Create a goal",
+  "verb": "POST",
+  "path": "/goals",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the goal.",
+        "example": "Grow web traffic by 30%"
+      }
+    },
+    {
+      "name": "html_notes",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The notes of the goal with formatting as HTML. See [rich text](/docs/rich-text).",
+        "example": "<body>Start building brand awareness.</body>"
+      }
+    },
+    {
+      "name": "notes",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "Free-form textual information associated with the goal (i.e. its description).",
+        "example": "Start building brand awareness."
+      }
+    },
+    {
+      "name": "due_on",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The localized day on which this goal is due. This takes a date with format `YYYY-MM-DD`.",
+        "example": "2019-09-15"
+      }
+    },
+    {
+      "name": "start_on",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The day on which work for this goal begins, or null if the goal has no start date. This takes a date with `YYYY-MM-DD` format, and cannot be set unless there is an accompanying due date.",
+        "example": "2019-09-14"
+      }
+    },
+    {
+      "name": "is_workspace_level",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Conditional*. This property is only present when the `workspace` provided is an organization. Whether the goal belongs to the `workspace` (and is listed as part of the workspace’s goals) or not. If it isn’t a workspace-level goal, it is a team-level goal, and is associated with the goal’s team.",
+        "example": true
+      }
+    },
+    {
+      "name": "liked",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "True if the goal is liked by the authorized user, false if not.",
+        "example": false
+      }
+    },
+    {
+      "name": "team",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "*Conditional*. This property is only present when the `workspace` provided is an organization.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "workspace",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The `gid` of a workspace.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "time_period",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The `gid` of a time period.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "owner",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The `gid` of a user.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "followers",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string",
+          "description": "The `gid` of a user."
+        },
+        "example": [
+          "12345"
+        ]
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a goal",
+  "action": "Create",
+  "object": "goal",
+  "description": "Creates a new goal in a workspace or team.\n\nYou must specify `workspace`, `team` or both. If you specify both, the\nteam must belong to the workspace. A request with neither returns\n`400 Bad Request`. You must also specify a `time_period`.\n\nReturns the full record of the newly created goal.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "current_status_update",
+            "current_status_update.resource_subtype",
+            "current_status_update.title",
+            "custom_field_settings",
+            "custom_field_settings.custom_field",
+            "custom_field_settings.custom_field.asana_created_field",
+            "custom_field_settings.custom_field.created_by",
+            "custom_field_settings.custom_field.created_by.name",
+            "custom_field_settings.custom_field.currency_code",
+            "custom_field_settings.custom_field.custom_label",
+            "custom_field_settings.custom_field.custom_label_position",
+            "custom_field_settings.custom_field.date_value",
+            "custom_field_settings.custom_field.date_value.date",
+            "custom_field_settings.custom_field.date_value.date_time",
+            "custom_field_settings.custom_field.default_access_level",
+            "custom_field_settings.custom_field.description",
+            "custom_field_settings.custom_field.display_value",
+            "custom_field_settings.custom_field.enabled",
+            "custom_field_settings.custom_field.enum_options",
+            "custom_field_settings.custom_field.enum_options.color",
+            "custom_field_settings.custom_field.enum_options.enabled",
+            "custom_field_settings.custom_field.enum_options.name",
+            "custom_field_settings.custom_field.enum_value",
+            "custom_field_settings.custom_field.enum_value.color",
+            "custom_field_settings.custom_field.enum_value.enabled",
+            "custom_field_settings.custom_field.enum_value.name",
+            "custom_field_settings.custom_field.format",
+            "custom_field_settings.custom_field.has_notifications_enabled",
+            "custom_field_settings.custom_field.html_text_value",
+            "custom_field_settings.custom_field.id_prefix",
+            "custom_field_settings.custom_field.input_restrictions",
+            "custom_field_settings.custom_field.is_formula_field",
+            "custom_field_settings.custom_field.is_global_to_workspace",
+            "custom_field_settings.custom_field.is_lookup_field",
+            "custom_field_settings.custom_field.is_value_read_only",
+            "custom_field_settings.custom_field.multi_enum_values",
+            "custom_field_settings.custom_field.multi_enum_values.color",
+            "custom_field_settings.custom_field.multi_enum_values.enabled",
+            "custom_field_settings.custom_field.multi_enum_values.name",
+            "custom_field_settings.custom_field.name",
+            "custom_field_settings.custom_field.number_value",
+            "custom_field_settings.custom_field.people_value",
+            "custom_field_settings.custom_field.people_value.name",
+            "custom_field_settings.custom_field.precision",
+            "custom_field_settings.custom_field.privacy_setting",
+            "custom_field_settings.custom_field.reference_value",
+            "custom_field_settings.custom_field.reference_value.name",
+            "custom_field_settings.custom_field.representation_type",
+            "custom_field_settings.custom_field.resource_subtype",
+            "custom_field_settings.custom_field.text_value",
+            "custom_field_settings.custom_field.type",
+            "custom_field_settings.is_important",
+            "custom_field_settings.parent",
+            "custom_field_settings.parent.name",
+            "custom_field_settings.parent.resource_subtype",
+            "custom_field_settings.project",
+            "custom_field_settings.project.name",
+            "custom_field_settings.project.resource_subtype",
+            "custom_fields",
+            "custom_fields.date_value",
+            "custom_fields.date_value.date",
+            "custom_fields.date_value.date_time",
+            "custom_fields.display_value",
+            "custom_fields.enabled",
+            "custom_fields.enum_options",
+            "custom_fields.enum_options.color",
+            "custom_fields.enum_options.enabled",
+            "custom_fields.enum_options.name",
+            "custom_fields.enum_value",
+            "custom_fields.enum_value.color",
+            "custom_fields.enum_value.enabled",
+            "custom_fields.enum_value.name",
+            "custom_fields.id_prefix",
+            "custom_fields.input_restrictions",
+            "custom_fields.is_formula_field",
+            "custom_fields.is_lookup_field",
+            "custom_fields.multi_enum_values",
+            "custom_fields.multi_enum_values.color",
+            "custom_fields.multi_enum_values.enabled",
+            "custom_fields.multi_enum_values.name",
+            "custom_fields.name",
+            "custom_fields.number_value",
+            "custom_fields.representation_type",
+            "custom_fields.text_value",
+            "custom_fields.type",
+            "default_access_level",
+            "due_on",
+            "followers",
+            "followers.name",
+            "html_notes",
+            "is_workspace_level",
+            "liked",
+            "likes",
+            "likes.user",
+            "likes.user.name",
+            "metric",
+            "metric.can_manage",
+            "metric.currency_code",
+            "metric.current_display_value",
+            "metric.current_number_value",
+            "metric.initial_number_value",
+            "metric.is_custom_weight",
+            "metric.precision",
+            "metric.progress_source",
+            "metric.resource_subtype",
+            "metric.target_number_value",
+            "metric.unit",
+            "name",
+            "notes",
+            "num_likes",
+            "owner",
+            "owner.name",
+            "privacy_setting",
+            "start_on",
+            "status",
+            "team",
+            "team.name",
+            "time_period",
+            "time_period.display_name",
+            "time_period.end_on",
+            "time_period.period",
+            "time_period.start_on",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

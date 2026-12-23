@@ -1,0 +1,225 @@
+{
+  "id": "updateCommandTicket",
+  "group": "Command Tickets",
+  "groupSlug": "command-tickets",
+  "label": "Update a ticket",
+  "verb": "PUT",
+  "path": "/command/tickets/{ticket_gid}",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "silent",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "Suppresses ticket assignment and reassignment system stories and resulting notifications."
+      }
+    },
+    {
+      "name": "name",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the ticket.",
+        "example": "Add the to-do endpoints"
+      }
+    },
+    {
+      "name": "description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The ticket's description as plain text. Send `description` or `html_description`, not both.",
+        "example": "Return the full ticket object."
+      }
+    },
+    {
+      "name": "html_description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The ticket's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        "example": "<body>Return the full ticket object.</body>"
+      }
+    },
+    {
+      "name": "type",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "feature",
+          "bug",
+          "chore"
+        ],
+        "description": "The ticket's type.",
+        "example": "bug"
+      }
+    },
+    {
+      "name": "size",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "s",
+          "m",
+          "l",
+          "xl"
+        ],
+        "nullable": true,
+        "description": "The ticket's size. `null` clears it. Needs the workspace's Size field.",
+        "example": "m"
+      }
+    },
+    {
+      "name": "work_stage",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of one of the ticket's teamspace work stages.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "due_on",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "format": "date",
+        "nullable": true,
+        "description": "The day the ticket is due, in `YYYY-MM-DD` format. `null` clears it. Setting it clears any due time, and clears the start date when it isn't before the new due date.",
+        "example": "2026-11-13"
+      }
+    },
+    {
+      "name": "assignee",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The user to assign the ticket to. This can either be the string \"me\", an email, or the gid of a user. `null` unassigns the ticket.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "teamspace",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The gid of the teamspace to put the ticket in, or `null` to take the ticket out of its teamspace. Moving a ticket to another teamspace sets its work stage to the new teamspace's unplanned stage for unplanned tickets, or to its not started stage otherwise. An explicit `work_stage` in the same request takes precedence. `null` needs the ticket to be in at least one release.",
+        "example": "12345"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Update a ticket",
+  "action": "Update",
+  "object": "ticket",
+  "description": "<b>Required scope: </b><code>command_tickets:write</code>\n\nUpdates the fields sent; fields left out keep their values. The gid of a task that isn't a ticket returns 404. Returns the full record of the updated ticket.",
+  "params": [
+    {
+      "name": "ticket_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "workspace",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "assignee",
+            "assignee.name",
+            "code_changes",
+            "code_changes.author",
+            "code_changes.author.username",
+            "code_changes.coding_agent_session",
+            "code_changes.coding_agent_session.status",
+            "code_changes.created_at",
+            "code_changes.merged_at",
+            "code_changes.number",
+            "code_changes.provider",
+            "code_changes.repository",
+            "code_changes.repository.name",
+            "code_changes.repository.url",
+            "code_changes.state",
+            "code_changes.title",
+            "code_changes.url",
+            "coding_agent_sessions",
+            "coding_agent_sessions.status",
+            "completed_at",
+            "created_at",
+            "delegated_coding_agents",
+            "delegated_coding_agents.name",
+            "dependencies",
+            "dependents",
+            "description",
+            "due_on",
+            "html_description",
+            "is_completed",
+            "labels",
+            "labels.color",
+            "labels.name",
+            "modified_at",
+            "name",
+            "permalink_url",
+            "predicted_completion_on",
+            "predicted_start_on",
+            "releases",
+            "releases.name",
+            "short_id",
+            "size",
+            "teamspace",
+            "teamspace.is_archived",
+            "teamspace.name",
+            "todos",
+            "todos.name",
+            "type",
+            "work_stage",
+            "work_stage.category",
+            "work_stage.name",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

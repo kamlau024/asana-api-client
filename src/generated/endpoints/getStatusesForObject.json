@@ -1,0 +1,123 @@
+{
+  "id": "getStatusesForObject",
+  "group": "Status updates",
+  "groupSlug": "status-updates",
+  "label": "Get status updates from an object",
+  "verb": "GET",
+  "path": "/status_updates",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get status updates from an object",
+  "action": "Get",
+  "object": "status updates from an object",
+  "description": "Returns the compact status update records for all updates on the object. When requested, `html_text` includes tables and their cell contents as HTML.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    },
+    {
+      "name": "parent",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for object to fetch statuses from. Must be a GID for a project, portfolio, or goal.",
+        "example": "159874"
+      }
+    },
+    {
+      "name": "created_since",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "format": "date-time",
+        "description": "Only return statuses that have been created since the given time.",
+        "example": "2012-02-22T02:06:58.158Z"
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "author",
+            "author.name",
+            "created_at",
+            "created_by",
+            "created_by.name",
+            "hearted",
+            "hearts",
+            "hearts.user",
+            "hearts.user.name",
+            "html_text",
+            "liked",
+            "likes",
+            "likes.user",
+            "likes.user.name",
+            "modified_at",
+            "num_hearts",
+            "num_likes",
+            "offset",
+            "parent",
+            "parent.name",
+            "parent.resource_subtype",
+            "path",
+            "reaction_summary",
+            "reaction_summary.count",
+            "reaction_summary.emoji_base",
+            "reaction_summary.reacted",
+            "reaction_summary.variant",
+            "resource_subtype",
+            "status_type",
+            "text",
+            "title",
+            "uri"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

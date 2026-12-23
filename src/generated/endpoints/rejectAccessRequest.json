@@ -1,0 +1,28 @@
+{
+  "id": "rejectAccessRequest",
+  "group": "Access requests",
+  "groupSlug": "access-requests",
+  "label": "Reject an access request",
+  "verb": "POST",
+  "path": "/access_requests/{access_request_gid}/reject",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Reject an access request",
+  "action": "Reject",
+  "object": "access request",
+  "description": "Rejects an access request for a target object.",
+  "params": [
+    {
+      "name": "access_request_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the access request.",
+        "example": "12345"
+      }
+    }
+  ]
+}

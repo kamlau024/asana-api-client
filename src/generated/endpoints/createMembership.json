@@ -1,0 +1,65 @@
+{
+  "id": "createMembership",
+  "group": "Memberships",
+  "groupSlug": "memberships",
+  "label": "Create a membership",
+  "verb": "POST",
+  "path": "/memberships",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "access_level",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Sets the access level for the member. Goals can have access levels `viewer`, `commenter`, `editor` or `admin`. Projects can have access levels `admin`, `editor` or `commenter`. Portfolios can have access levels `admin`, `editor` or `viewer`. Custom Fields can have access levels `admin`, `editor` or `user`. Tables accept `admin`, `editor`, or `viewer` on creation. Records accept `admin`, `editor`, `commenter`, or `viewer`.",
+        "example": "editor"
+      }
+    },
+    {
+      "name": "member",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of the user or team.",
+        "example": 12345
+      }
+    },
+    {
+      "name": "parent",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of the `goal`, `project`, `portfolio`, `custom_type`, `custom_field`, `table`, or `record` to add the member to.",
+        "example": "987654"
+      }
+    },
+    {
+      "name": "role",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "*Deprecated: new integrations should use access_level* The role given to the member. Optional argument, will default to `commenter` for goals and the default project role for projects. Can be `editor` or `commenter` for goals. Can be `admin`,`editor` or `commenter` for projects.",
+        "example": "editor"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a membership",
+  "action": "Create",
+  "object": "membership",
+  "description": "Creates a new membership in a `goal`, `project`, `portfolio`, `custom_type`, `custom_field`, `table`, or `record`, where members can be Teams or Users.\n\nReturns the full record of the newly created membership.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

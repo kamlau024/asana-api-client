@@ -1,0 +1,3468 @@
+{
+  "groups": [
+    {
+      "name": "Access requests",
+      "slug": "access-requests",
+      "endpoints": [
+        {
+          "id": "getAccessRequests",
+          "group": "Access requests",
+          "groupSlug": "access-requests",
+          "label": "Get access requests",
+          "verb": "GET",
+          "path": "/access_requests",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createAccessRequest",
+          "group": "Access requests",
+          "groupSlug": "access-requests",
+          "label": "Create an access request",
+          "verb": "POST",
+          "path": "/access_requests",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "approveAccessRequest",
+          "group": "Access requests",
+          "groupSlug": "access-requests",
+          "label": "Approve an access request",
+          "verb": "POST",
+          "path": "/access_requests/{access_request_gid}/approve",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "rejectAccessRequest",
+          "group": "Access requests",
+          "groupSlug": "access-requests",
+          "label": "Reject an access request",
+          "verb": "POST",
+          "path": "/access_requests/{access_request_gid}/reject",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "slug": "agents",
+      "endpoints": [
+        {
+          "id": "getAgentsForWorkspace",
+          "group": "Agents",
+          "groupSlug": "agents",
+          "label": "Get a list of agents in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/agents",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getAgent",
+          "group": "Agents",
+          "groupSlug": "agents",
+          "label": "Get an agent",
+          "verb": "GET",
+          "path": "/agents/{agent_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "AI Studio usage API",
+      "slug": "ai-studio-usage-api",
+      "endpoints": [
+        {
+          "id": "getAiStudioRuns",
+          "group": "AI Studio usage API",
+          "groupSlug": "ai-studio-usage-api",
+          "label": "Get AI Studio credit utilization",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/ai_studio/runs",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getAiStudioSeats",
+          "group": "AI Studio usage API",
+          "groupSlug": "ai-studio-usage-api",
+          "label": "Get AI Studio seats",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/ai_studio/seats",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Allocations",
+      "slug": "allocations",
+      "endpoints": [
+        {
+          "id": "getAllocation",
+          "group": "Allocations",
+          "groupSlug": "allocations",
+          "label": "Get an allocation",
+          "verb": "GET",
+          "path": "/allocations/{allocation_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateAllocation",
+          "group": "Allocations",
+          "groupSlug": "allocations",
+          "label": "Update an allocation",
+          "verb": "PUT",
+          "path": "/allocations/{allocation_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteAllocation",
+          "group": "Allocations",
+          "groupSlug": "allocations",
+          "label": "Delete an allocation",
+          "verb": "DELETE",
+          "path": "/allocations/{allocation_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getAllocations",
+          "group": "Allocations",
+          "groupSlug": "allocations",
+          "label": "Get multiple allocations",
+          "verb": "GET",
+          "path": "/allocations",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createAllocation",
+          "group": "Allocations",
+          "groupSlug": "allocations",
+          "label": "Create an allocation",
+          "verb": "POST",
+          "path": "/allocations",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Attachments",
+      "slug": "attachments",
+      "endpoints": [
+        {
+          "id": "getAttachment",
+          "group": "Attachments",
+          "groupSlug": "attachments",
+          "label": "Get an attachment",
+          "verb": "GET",
+          "path": "/attachments/{attachment_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "deleteAttachment",
+          "group": "Attachments",
+          "groupSlug": "attachments",
+          "label": "Delete an attachment",
+          "verb": "DELETE",
+          "path": "/attachments/{attachment_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getAttachmentsForObject",
+          "group": "Attachments",
+          "groupSlug": "attachments",
+          "label": "Get attachments from an object",
+          "verb": "GET",
+          "path": "/attachments",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createAttachmentForObject",
+          "group": "Attachments",
+          "groupSlug": "attachments",
+          "label": "Upload an attachment",
+          "verb": "POST",
+          "path": "/attachments",
+          "bodyKind": "multipart",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Audit log API",
+      "slug": "audit-log-api",
+      "endpoints": [
+        {
+          "id": "getAuditLogEvents",
+          "group": "Audit log API",
+          "groupSlug": "audit-log-api",
+          "label": "Get audit log events",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/audit_log_events",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Batch API",
+      "slug": "batch-api",
+      "endpoints": [
+        {
+          "id": "createBatchRequest",
+          "group": "Batch API",
+          "groupSlug": "batch-api",
+          "label": "Submit parallel requests",
+          "verb": "POST",
+          "path": "/batch",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "slug": "budgets",
+      "endpoints": [
+        {
+          "id": "getBudgets",
+          "group": "Budgets",
+          "groupSlug": "budgets",
+          "label": "Get all budgets",
+          "verb": "GET",
+          "path": "/budgets",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createBudget",
+          "group": "Budgets",
+          "groupSlug": "budgets",
+          "label": "Create a budget",
+          "verb": "POST",
+          "path": "/budgets",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getBudget",
+          "group": "Budgets",
+          "groupSlug": "budgets",
+          "label": "Get a budget",
+          "verb": "GET",
+          "path": "/budgets/{budget_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateBudget",
+          "group": "Budgets",
+          "groupSlug": "budgets",
+          "label": "Update a budget",
+          "verb": "PUT",
+          "path": "/budgets/{budget_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteBudget",
+          "group": "Budgets",
+          "groupSlug": "budgets",
+          "label": "Delete a budget",
+          "verb": "DELETE",
+          "path": "/budgets/{budget_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command Coding Agent Sessions",
+      "slug": "command-coding-agent-sessions",
+      "endpoints": [
+        {
+          "id": "createCommandCodingAgentSession",
+          "group": "Command Coding Agent Sessions",
+          "groupSlug": "command-coding-agent-sessions",
+          "label": "Start a coding agent session",
+          "verb": "POST",
+          "path": "/command/coding_agent_sessions",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandCodingAgentSession",
+          "group": "Command Coding Agent Sessions",
+          "groupSlug": "command-coding-agent-sessions",
+          "label": "Get a coding agent session",
+          "verb": "GET",
+          "path": "/command/coding_agent_sessions/{session_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandCodingAgents",
+          "group": "Command Coding Agent Sessions",
+          "groupSlug": "command-coding-agent-sessions",
+          "label": "Get coding agents in a workspace",
+          "verb": "GET",
+          "path": "/command/coding_agents",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command Labels",
+      "slug": "command-labels",
+      "endpoints": [
+        {
+          "id": "createCommandLabel",
+          "group": "Command Labels",
+          "groupSlug": "command-labels",
+          "label": "Create a label",
+          "verb": "POST",
+          "path": "/command/labels",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCommandLabel",
+          "group": "Command Labels",
+          "groupSlug": "command-labels",
+          "label": "Delete a label",
+          "verb": "DELETE",
+          "path": "/command/labels/{label_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command Memberships",
+      "slug": "command-memberships",
+      "endpoints": [
+        {
+          "id": "getCommandMemberships",
+          "group": "Command Memberships",
+          "groupSlug": "command-memberships",
+          "label": "Get memberships on a Command object",
+          "verb": "GET",
+          "path": "/command/memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createCommandMembership",
+          "group": "Command Memberships",
+          "groupSlug": "command-memberships",
+          "label": "Add a member to a Command object",
+          "verb": "POST",
+          "path": "/command/memberships",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandMembership",
+          "group": "Command Memberships",
+          "groupSlug": "command-memberships",
+          "label": "Get a Command membership",
+          "verb": "GET",
+          "path": "/command/memberships/{membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateCommandMembership",
+          "group": "Command Memberships",
+          "groupSlug": "command-memberships",
+          "label": "Update a Command membership",
+          "verb": "PUT",
+          "path": "/command/memberships/{membership_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCommandMembership",
+          "group": "Command Memberships",
+          "groupSlug": "command-memberships",
+          "label": "Delete a Command membership",
+          "verb": "DELETE",
+          "path": "/command/memberships/{membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command Releases",
+      "slug": "command-releases",
+      "endpoints": [
+        {
+          "id": "getCommandReleases",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Get releases in a workspace",
+          "verb": "GET",
+          "path": "/command/releases",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createCommandRelease",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Create a release",
+          "verb": "POST",
+          "path": "/command/releases",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandRelease",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Get a release",
+          "verb": "GET",
+          "path": "/command/releases/{release_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateCommandRelease",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Update a release",
+          "verb": "PUT",
+          "path": "/command/releases/{release_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCommandRelease",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Delete a release",
+          "verb": "DELETE",
+          "path": "/command/releases/{release_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandReleaseTickets",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Get tickets in a release",
+          "verb": "GET",
+          "path": "/command/releases/{release_gid}/tickets",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addCommandReleaseTickets",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Add tickets to a release",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/tickets/add",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCommandReleaseTickets",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Remove tickets from a release",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/tickets/remove",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addCommandReleaseTeamspaces",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Link a release to teamspaces",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/teamspaces/add",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCommandReleaseTeamspaces",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Unlink a release from teamspaces",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/teamspaces/remove",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addCommandReleaseDependencies",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Add dependencies to a release",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/dependencies/add",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCommandReleaseDependencies",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Remove dependencies from a release",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/dependencies/remove",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addCommandReleaseDependents",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Add dependents to a release",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/dependents/add",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCommandReleaseDependents",
+          "group": "Command Releases",
+          "groupSlug": "command-releases",
+          "label": "Remove dependents from a release",
+          "verb": "POST",
+          "path": "/command/releases/{release_gid}/dependents/remove",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command Teamspaces",
+      "slug": "command-teamspaces",
+      "endpoints": [
+        {
+          "id": "getCommandTeamspaces",
+          "group": "Command Teamspaces",
+          "groupSlug": "command-teamspaces",
+          "label": "Get teamspaces in a workspace",
+          "verb": "GET",
+          "path": "/command/teamspaces",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createCommandTeamspace",
+          "group": "Command Teamspaces",
+          "groupSlug": "command-teamspaces",
+          "label": "Create a teamspace",
+          "verb": "POST",
+          "path": "/command/teamspaces",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandTeamspace",
+          "group": "Command Teamspaces",
+          "groupSlug": "command-teamspaces",
+          "label": "Get a teamspace",
+          "verb": "GET",
+          "path": "/command/teamspaces/{teamspace_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateCommandTeamspace",
+          "group": "Command Teamspaces",
+          "groupSlug": "command-teamspaces",
+          "label": "Update a teamspace",
+          "verb": "PUT",
+          "path": "/command/teamspaces/{teamspace_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCommandTeamspace",
+          "group": "Command Teamspaces",
+          "groupSlug": "command-teamspaces",
+          "label": "Delete a teamspace",
+          "verb": "DELETE",
+          "path": "/command/teamspaces/{teamspace_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandTeamspaceTickets",
+          "group": "Command Teamspaces",
+          "groupSlug": "command-teamspaces",
+          "label": "Get tickets in a teamspace",
+          "verb": "GET",
+          "path": "/command/teamspaces/{teamspace_gid}/tickets",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command Tickets",
+      "slug": "command-tickets",
+      "endpoints": [
+        {
+          "id": "createCommandTicket",
+          "group": "Command Tickets",
+          "groupSlug": "command-tickets",
+          "label": "Create a ticket",
+          "verb": "POST",
+          "path": "/command/tickets",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCommandTicket",
+          "group": "Command Tickets",
+          "groupSlug": "command-tickets",
+          "label": "Get a ticket",
+          "verb": "GET",
+          "path": "/command/tickets/{ticket_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateCommandTicket",
+          "group": "Command Tickets",
+          "groupSlug": "command-tickets",
+          "label": "Update a ticket",
+          "verb": "PUT",
+          "path": "/command/tickets/{ticket_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCommandTicket",
+          "group": "Command Tickets",
+          "groupSlug": "command-tickets",
+          "label": "Delete a ticket",
+          "verb": "DELETE",
+          "path": "/command/tickets/{ticket_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addCommandTicketLabels",
+          "group": "Command Tickets",
+          "groupSlug": "command-tickets",
+          "label": "Add labels to a ticket",
+          "verb": "POST",
+          "path": "/command/tickets/{ticket_gid}/labels/add",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCommandTicketLabels",
+          "group": "Command Tickets",
+          "groupSlug": "command-tickets",
+          "label": "Remove labels from a ticket",
+          "verb": "POST",
+          "path": "/command/tickets/{ticket_gid}/labels/remove",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Command To-dos",
+      "slug": "command-to-dos",
+      "endpoints": [
+        {
+          "id": "getCommandTodo",
+          "group": "Command To-dos",
+          "groupSlug": "command-to-dos",
+          "label": "Get a to-do",
+          "verb": "GET",
+          "path": "/command/todos/{todo_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateCommandTodo",
+          "group": "Command To-dos",
+          "groupSlug": "command-to-dos",
+          "label": "Update a to-do",
+          "verb": "PUT",
+          "path": "/command/todos/{todo_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCommandTodo",
+          "group": "Command To-dos",
+          "groupSlug": "command-to-dos",
+          "label": "Delete a to-do",
+          "verb": "DELETE",
+          "path": "/command/todos/{todo_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createCommandTodo",
+          "group": "Command To-dos",
+          "groupSlug": "command-to-dos",
+          "label": "Create a to-do",
+          "verb": "POST",
+          "path": "/command/tickets/{ticket_gid}/todos",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Custom field settings",
+      "slug": "custom-field-settings",
+      "endpoints": [
+        {
+          "id": "getCustomFieldSettingsForProject",
+          "group": "Custom field settings",
+          "groupSlug": "custom-field-settings",
+          "label": "Get a project's custom fields",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/custom_field_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomFieldSettingsForPortfolio",
+          "group": "Custom field settings",
+          "groupSlug": "custom-field-settings",
+          "label": "Get a portfolio's custom fields",
+          "verb": "GET",
+          "path": "/portfolios/{portfolio_gid}/custom_field_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomFieldSettingsForGoal",
+          "group": "Custom field settings",
+          "groupSlug": "custom-field-settings",
+          "label": "Get a goal's custom fields",
+          "verb": "GET",
+          "path": "/goals/{goal_gid}/custom_field_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomFieldSettingsForTeam",
+          "group": "Custom field settings",
+          "groupSlug": "custom-field-settings",
+          "label": "Get a team's custom fields",
+          "verb": "GET",
+          "path": "/teams/{team_gid}/custom_field_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Custom fields",
+      "slug": "custom-fields",
+      "endpoints": [
+        {
+          "id": "createCustomField",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Create a custom field",
+          "verb": "POST",
+          "path": "/custom_fields",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomField",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Get a custom field",
+          "verb": "GET",
+          "path": "/custom_fields/{custom_field_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateCustomField",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Update a custom field",
+          "verb": "PUT",
+          "path": "/custom_fields/{custom_field_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteCustomField",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Delete a custom field",
+          "verb": "DELETE",
+          "path": "/custom_fields/{custom_field_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomFieldsForWorkspace",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Get a workspace's custom fields",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/custom_fields",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createEnumOptionForCustomField",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Create an enum option",
+          "verb": "POST",
+          "path": "/custom_fields/{custom_field_gid}/enum_options",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "insertEnumOptionForCustomField",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Reorder a custom field's enum",
+          "verb": "POST",
+          "path": "/custom_fields/{custom_field_gid}/enum_options/insert",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "updateEnumOption",
+          "group": "Custom fields",
+          "groupSlug": "custom-fields",
+          "label": "Update an enum option",
+          "verb": "PUT",
+          "path": "/enum_options/{enum_option_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Custom types",
+      "slug": "custom-types",
+      "endpoints": [
+        {
+          "id": "getCustomTypes",
+          "group": "Custom types",
+          "groupSlug": "custom-types",
+          "label": "Get all custom types associated with an object",
+          "verb": "GET",
+          "path": "/custom_types",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomType",
+          "group": "Custom types",
+          "groupSlug": "custom-types",
+          "label": "Get a custom type",
+          "verb": "GET",
+          "path": "/custom_types/{custom_type_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "slug": "events",
+      "endpoints": [
+        {
+          "id": "getEvents",
+          "group": "Events",
+          "groupSlug": "events",
+          "label": "Get events on a resource",
+          "verb": "GET",
+          "path": "/events",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Exports",
+      "slug": "exports",
+      "endpoints": [
+        {
+          "id": "createGraphExport",
+          "group": "Exports",
+          "groupSlug": "exports",
+          "label": "Initiate a graph export",
+          "verb": "POST",
+          "path": "/exports/graph",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "createResourceExport",
+          "group": "Exports",
+          "groupSlug": "exports",
+          "label": "Initiate a resource export",
+          "verb": "POST",
+          "path": "/exports/resource",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Goal relationships",
+      "slug": "goal-relationships",
+      "endpoints": [
+        {
+          "id": "getGoalRelationship",
+          "group": "Goal relationships",
+          "groupSlug": "goal-relationships",
+          "label": "Get a goal relationship",
+          "verb": "GET",
+          "path": "/goal_relationships/{goal_relationship_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateGoalRelationship",
+          "group": "Goal relationships",
+          "groupSlug": "goal-relationships",
+          "label": "Update a goal relationship",
+          "verb": "PUT",
+          "path": "/goal_relationships/{goal_relationship_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getGoalRelationships",
+          "group": "Goal relationships",
+          "groupSlug": "goal-relationships",
+          "label": "Get goal relationships",
+          "verb": "GET",
+          "path": "/goal_relationships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addSupportingRelationship",
+          "group": "Goal relationships",
+          "groupSlug": "goal-relationships",
+          "label": "Add a supporting goal relationship",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/addSupportingRelationship",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeSupportingRelationship",
+          "group": "Goal relationships",
+          "groupSlug": "goal-relationships",
+          "label": "Removes a supporting goal relationship",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/removeSupportingRelationship",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Goals",
+      "slug": "goals",
+      "endpoints": [
+        {
+          "id": "getGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Get a goal",
+          "verb": "GET",
+          "path": "/goals/{goal_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Update a goal",
+          "verb": "PUT",
+          "path": "/goals/{goal_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Delete a goal",
+          "verb": "DELETE",
+          "path": "/goals/{goal_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getGoals",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Get goals",
+          "verb": "GET",
+          "path": "/goals",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Create a goal",
+          "verb": "POST",
+          "path": "/goals",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "createGoalMetric",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Create a goal metric",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/setMetric",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "updateGoalMetric",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Update a goal metric",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/setMetricCurrentValue",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addFollowers",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Add a collaborator to a goal",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/addFollowers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeFollowers",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Remove a collaborator from a goal",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/removeFollowers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getParentGoalsForGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Get parent goals from a goal",
+          "verb": "GET",
+          "path": "/goals/{goal_gid}/parentGoals",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addCustomFieldSettingForGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Add a custom field to a goal",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/addCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCustomFieldSettingForGoal",
+          "group": "Goals",
+          "groupSlug": "goals",
+          "label": "Remove a custom field from a goal",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/removeCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "slug": "jobs",
+      "endpoints": [
+        {
+          "id": "getJob",
+          "group": "Jobs",
+          "groupSlug": "jobs",
+          "label": "Get a job by id",
+          "verb": "GET",
+          "path": "/jobs/{job_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Memberships",
+      "slug": "memberships",
+      "endpoints": [
+        {
+          "id": "getMemberships",
+          "group": "Memberships",
+          "groupSlug": "memberships",
+          "label": "Get multiple memberships",
+          "verb": "GET",
+          "path": "/memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createMembership",
+          "group": "Memberships",
+          "groupSlug": "memberships",
+          "label": "Create a membership",
+          "verb": "POST",
+          "path": "/memberships",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getMembership",
+          "group": "Memberships",
+          "groupSlug": "memberships",
+          "label": "Get a membership",
+          "verb": "GET",
+          "path": "/memberships/{membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateMembership",
+          "group": "Memberships",
+          "groupSlug": "memberships",
+          "label": "Update a membership",
+          "verb": "PUT",
+          "path": "/memberships/{membership_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteMembership",
+          "group": "Memberships",
+          "groupSlug": "memberships",
+          "label": "Delete a membership",
+          "verb": "DELETE",
+          "path": "/memberships/{membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "slug": "notifications",
+      "endpoints": [
+        {
+          "id": "getNotificationsForUser",
+          "group": "Notifications",
+          "groupSlug": "notifications",
+          "label": "Get notifications for a user",
+          "verb": "GET",
+          "path": "/users/{user_gid}/notifications",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "markNotificationsReadForUser",
+          "group": "Notifications",
+          "groupSlug": "notifications",
+          "label": "Mark notifications as read",
+          "verb": "POST",
+          "path": "/users/{user_gid}/notifications/markRead",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "markNotificationsUnreadForUser",
+          "group": "Notifications",
+          "groupSlug": "notifications",
+          "label": "Mark notifications as unread",
+          "verb": "POST",
+          "path": "/users/{user_gid}/notifications/markUnread",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Ooo entries",
+      "slug": "ooo-entries",
+      "endpoints": [
+        {
+          "id": "getOooEntry",
+          "group": "Ooo entries",
+          "groupSlug": "ooo-entries",
+          "label": "Get an OOO entry",
+          "verb": "GET",
+          "path": "/ooo_entries/{ooo_entry_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateOooEntry",
+          "group": "Ooo entries",
+          "groupSlug": "ooo-entries",
+          "label": "Update an OOO entry",
+          "verb": "PUT",
+          "path": "/ooo_entries/{ooo_entry_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteOooEntry",
+          "group": "Ooo entries",
+          "groupSlug": "ooo-entries",
+          "label": "Delete an OOO entry",
+          "verb": "DELETE",
+          "path": "/ooo_entries/{ooo_entry_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getOooEntries",
+          "group": "Ooo entries",
+          "groupSlug": "ooo-entries",
+          "label": "Get OOO entries for a user",
+          "verb": "GET",
+          "path": "/ooo_entries",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createOooEntry",
+          "group": "Ooo entries",
+          "groupSlug": "ooo-entries",
+          "label": "Create an OOO entry",
+          "verb": "POST",
+          "path": "/ooo_entries",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Organization exports",
+      "slug": "organization-exports",
+      "endpoints": [
+        {
+          "id": "createOrganizationExport",
+          "group": "Organization exports",
+          "groupSlug": "organization-exports",
+          "label": "Create an organization export request",
+          "verb": "POST",
+          "path": "/organization_exports",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getOrganizationExport",
+          "group": "Organization exports",
+          "groupSlug": "organization-exports",
+          "label": "Get details on an org export request",
+          "verb": "GET",
+          "path": "/organization_exports/{organization_export_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Portfolio memberships",
+      "slug": "portfolio-memberships",
+      "endpoints": [
+        {
+          "id": "getPortfolioMemberships",
+          "group": "Portfolio memberships",
+          "groupSlug": "portfolio-memberships",
+          "label": "Get multiple portfolio memberships",
+          "verb": "GET",
+          "path": "/portfolio_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getPortfolioMembership",
+          "group": "Portfolio memberships",
+          "groupSlug": "portfolio-memberships",
+          "label": "Get a portfolio membership",
+          "verb": "GET",
+          "path": "/portfolio_memberships/{portfolio_membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getPortfolioMembershipsForPortfolio",
+          "group": "Portfolio memberships",
+          "groupSlug": "portfolio-memberships",
+          "label": "Get memberships from a portfolio",
+          "verb": "GET",
+          "path": "/portfolios/{portfolio_gid}/portfolio_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Portfolios",
+      "slug": "portfolios",
+      "endpoints": [
+        {
+          "id": "getPortfolios",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Get multiple portfolios",
+          "verb": "GET",
+          "path": "/portfolios",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Create a portfolio",
+          "verb": "POST",
+          "path": "/portfolios",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Get a portfolio",
+          "verb": "GET",
+          "path": "/portfolios/{portfolio_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updatePortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Update a portfolio",
+          "verb": "PUT",
+          "path": "/portfolios/{portfolio_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deletePortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Delete a portfolio",
+          "verb": "DELETE",
+          "path": "/portfolios/{portfolio_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getItemsForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Get portfolio items",
+          "verb": "GET",
+          "path": "/portfolios/{portfolio_gid}/items",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addItemForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Add a portfolio item",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/addItem",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeItemForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Remove a portfolio item",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/removeItem",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addCustomFieldSettingForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Add a custom field to a portfolio",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/addCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCustomFieldSettingForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Remove a custom field from a portfolio",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/removeCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addMembersForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Add users to a portfolio",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/addMembers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeMembersForPortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Remove users from a portfolio",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/removeMembers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "duplicatePortfolio",
+          "group": "Portfolios",
+          "groupSlug": "portfolios",
+          "label": "Duplicate a portfolio",
+          "verb": "POST",
+          "path": "/portfolios/{portfolio_gid}/duplicate",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Project briefs",
+      "slug": "project-briefs",
+      "endpoints": [
+        {
+          "id": "getProjectBrief",
+          "group": "Project briefs",
+          "groupSlug": "project-briefs",
+          "label": "Get a project brief",
+          "verb": "GET",
+          "path": "/project_briefs/{project_brief_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateProjectBrief",
+          "group": "Project briefs",
+          "groupSlug": "project-briefs",
+          "label": "Update a project brief",
+          "verb": "PUT",
+          "path": "/project_briefs/{project_brief_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteProjectBrief",
+          "group": "Project briefs",
+          "groupSlug": "project-briefs",
+          "label": "Delete a project brief",
+          "verb": "DELETE",
+          "path": "/project_briefs/{project_brief_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createProjectBrief",
+          "group": "Project briefs",
+          "groupSlug": "project-briefs",
+          "label": "Create a project brief",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/project_briefs",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Project memberships",
+      "slug": "project-memberships",
+      "endpoints": [
+        {
+          "id": "getProjectMembership",
+          "group": "Project memberships",
+          "groupSlug": "project-memberships",
+          "label": "Get a project membership",
+          "verb": "GET",
+          "path": "/project_memberships/{project_membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectMembershipsForProject",
+          "group": "Project memberships",
+          "groupSlug": "project-memberships",
+          "label": "Get memberships from a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/project_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Project portfolio settings",
+      "slug": "project-portfolio-settings",
+      "endpoints": [
+        {
+          "id": "getProjectPortfolioSetting",
+          "group": "Project portfolio settings",
+          "groupSlug": "project-portfolio-settings",
+          "label": "Get a project portfolio setting",
+          "verb": "GET",
+          "path": "/project_portfolio_settings/{project_portfolio_setting_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateProjectPortfolioSetting",
+          "group": "Project portfolio settings",
+          "groupSlug": "project-portfolio-settings",
+          "label": "Update a project portfolio setting",
+          "verb": "PUT",
+          "path": "/project_portfolio_settings/{project_portfolio_setting_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectPortfolioSettingsForProject",
+          "group": "Project portfolio settings",
+          "groupSlug": "project-portfolio-settings",
+          "label": "Get project portfolio settings for a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/project_portfolio_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectPortfolioSettingsForPortfolio",
+          "group": "Project portfolio settings",
+          "groupSlug": "project-portfolio-settings",
+          "label": "Get project portfolio settings for a portfolio",
+          "verb": "GET",
+          "path": "/portfolios/{portfolio_gid}/project_portfolio_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Project statuses",
+      "slug": "project-statuses",
+      "endpoints": [
+        {
+          "id": "getProjectStatus",
+          "group": "Project statuses",
+          "groupSlug": "project-statuses",
+          "label": "Get a project status",
+          "verb": "GET",
+          "path": "/project_statuses/{project_status_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "deleteProjectStatus",
+          "group": "Project statuses",
+          "groupSlug": "project-statuses",
+          "label": "Delete a project status",
+          "verb": "DELETE",
+          "path": "/project_statuses/{project_status_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectStatusesForProject",
+          "group": "Project statuses",
+          "groupSlug": "project-statuses",
+          "label": "Get statuses from a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/project_statuses",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createProjectStatusForProject",
+          "group": "Project statuses",
+          "groupSlug": "project-statuses",
+          "label": "Create a project status",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/project_statuses",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Project templates",
+      "slug": "project-templates",
+      "endpoints": [
+        {
+          "id": "getProjectTemplate",
+          "group": "Project templates",
+          "groupSlug": "project-templates",
+          "label": "Get a project template",
+          "verb": "GET",
+          "path": "/project_templates/{project_template_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "deleteProjectTemplate",
+          "group": "Project templates",
+          "groupSlug": "project-templates",
+          "label": "Delete a project template",
+          "verb": "DELETE",
+          "path": "/project_templates/{project_template_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectTemplates",
+          "group": "Project templates",
+          "groupSlug": "project-templates",
+          "label": "Get multiple project templates",
+          "verb": "GET",
+          "path": "/project_templates",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectTemplatesForTeam",
+          "group": "Project templates",
+          "groupSlug": "project-templates",
+          "label": "Get a team's project templates",
+          "verb": "GET",
+          "path": "/teams/{team_gid}/project_templates",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "instantiateProject",
+          "group": "Project templates",
+          "groupSlug": "project-templates",
+          "label": "Instantiate a project from a project template",
+          "verb": "POST",
+          "path": "/project_templates/{project_template_gid}/instantiateProject",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "slug": "projects",
+      "endpoints": [
+        {
+          "id": "getProjects",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Get multiple projects",
+          "verb": "GET",
+          "path": "/projects",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Create a project",
+          "verb": "POST",
+          "path": "/projects",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Get a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Update a project",
+          "verb": "PUT",
+          "path": "/projects/{project_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Delete a project",
+          "verb": "DELETE",
+          "path": "/projects/{project_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "duplicateProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Duplicate a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/duplicate",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectsForTask",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Get projects a task is in",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/projects",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectsForTeam",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Get a team's projects",
+          "verb": "GET",
+          "path": "/teams/{team_gid}/projects",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createProjectForTeam",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Create a project in a team",
+          "verb": "POST",
+          "path": "/teams/{team_gid}/projects",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getProjectsForWorkspace",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Get all projects in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/projects",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createProjectForWorkspace",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Create a project in a workspace",
+          "verb": "POST",
+          "path": "/workspaces/{workspace_gid}/projects",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "searchProjectsForWorkspace",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Search projects in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/projects/search",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addCustomFieldSettingForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Add a custom field to a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/addCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCustomFieldSettingForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Remove a custom field from a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/removeCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTaskCountsForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Get task count of a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/task_counts",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addMembersForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Add users to a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/addMembers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeMembersForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Remove users from a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/removeMembers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addFollowersForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Add followers to a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/addFollowers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeFollowersForProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Remove followers from a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/removeFollowers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "projectSaveAsTemplate",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Create a project template from a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/saveAsTemplate",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "rollupProject",
+          "group": "Projects",
+          "groupSlug": "projects",
+          "label": "Roll up subtask dates for a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/rollup",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Rates",
+      "slug": "rates",
+      "endpoints": [
+        {
+          "id": "getRates",
+          "group": "Rates",
+          "groupSlug": "rates",
+          "label": "Get multiple rates",
+          "verb": "GET",
+          "path": "/rates",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createRate",
+          "group": "Rates",
+          "groupSlug": "rates",
+          "label": "Create a rate",
+          "verb": "POST",
+          "path": "/rates",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getRate",
+          "group": "Rates",
+          "groupSlug": "rates",
+          "label": "Get a rate",
+          "verb": "GET",
+          "path": "/rates/{rate_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateRate",
+          "group": "Rates",
+          "groupSlug": "rates",
+          "label": "Update a rate",
+          "verb": "PUT",
+          "path": "/rates/{rate_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteRate",
+          "group": "Rates",
+          "groupSlug": "rates",
+          "label": "Delete a rate",
+          "verb": "DELETE",
+          "path": "/rates/{rate_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Reactions",
+      "slug": "reactions",
+      "endpoints": [
+        {
+          "id": "getReactionsOnObject",
+          "group": "Reactions",
+          "groupSlug": "reactions",
+          "label": "Get reactions with an emoji base on an object.",
+          "verb": "GET",
+          "path": "/reactions",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Records",
+      "slug": "records",
+      "endpoints": [
+        {
+          "id": "getRecordsForTable",
+          "group": "Records",
+          "groupSlug": "records",
+          "label": "Get records in a table",
+          "verb": "GET",
+          "path": "/tables/{table_gid}/records",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "searchRecordsForWorkspace",
+          "group": "Records",
+          "groupSlug": "records",
+          "label": "Search records in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/records/search",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createRecord",
+          "group": "Records",
+          "groupSlug": "records",
+          "label": "Create a record",
+          "verb": "POST",
+          "path": "/records",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getRecord",
+          "group": "Records",
+          "groupSlug": "records",
+          "label": "Get a record",
+          "verb": "GET",
+          "path": "/records/{record_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateRecord",
+          "group": "Records",
+          "groupSlug": "records",
+          "label": "Update a record",
+          "verb": "PUT",
+          "path": "/records/{record_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteRecord",
+          "group": "Records",
+          "groupSlug": "records",
+          "label": "Delete a record",
+          "verb": "DELETE",
+          "path": "/records/{record_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "slug": "roles",
+      "endpoints": [
+        {
+          "id": "getRoles",
+          "group": "Roles",
+          "groupSlug": "roles",
+          "label": "Get multiple roles",
+          "verb": "GET",
+          "path": "/roles",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createRole",
+          "group": "Roles",
+          "groupSlug": "roles",
+          "label": "Create a role",
+          "verb": "POST",
+          "path": "/roles",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getRole",
+          "group": "Roles",
+          "groupSlug": "roles",
+          "label": "Get a role",
+          "verb": "GET",
+          "path": "/roles/{role_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateRole",
+          "group": "Roles",
+          "groupSlug": "roles",
+          "label": "Update a role",
+          "verb": "PUT",
+          "path": "/roles/{role_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteRole",
+          "group": "Roles",
+          "groupSlug": "roles",
+          "label": "Delete a role",
+          "verb": "DELETE",
+          "path": "/roles/{role_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Rules",
+      "slug": "rules",
+      "endpoints": [
+        {
+          "id": "triggerRule",
+          "group": "Rules",
+          "groupSlug": "rules",
+          "label": "Trigger a rule",
+          "verb": "POST",
+          "path": "/rule_triggers/{rule_trigger_gid}/run",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Sections",
+      "slug": "sections",
+      "endpoints": [
+        {
+          "id": "getSection",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Get a section",
+          "verb": "GET",
+          "path": "/sections/{section_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateSection",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Update a section",
+          "verb": "PUT",
+          "path": "/sections/{section_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteSection",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Delete a section",
+          "verb": "DELETE",
+          "path": "/sections/{section_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getSectionsForProject",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Get sections in a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/sections",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createSectionForProject",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Create a section in a project",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/sections",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addTaskForSection",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Add task to section",
+          "verb": "POST",
+          "path": "/sections/{section_gid}/addTask",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "insertSectionForProject",
+          "group": "Sections",
+          "groupSlug": "sections",
+          "label": "Move or Insert sections",
+          "verb": "POST",
+          "path": "/projects/{project_gid}/sections/insert",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Status updates",
+      "slug": "status-updates",
+      "endpoints": [
+        {
+          "id": "getStatus",
+          "group": "Status updates",
+          "groupSlug": "status-updates",
+          "label": "Get a status update",
+          "verb": "GET",
+          "path": "/status_updates/{status_update_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "deleteStatus",
+          "group": "Status updates",
+          "groupSlug": "status-updates",
+          "label": "Delete a status update",
+          "verb": "DELETE",
+          "path": "/status_updates/{status_update_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getStatusesForObject",
+          "group": "Status updates",
+          "groupSlug": "status-updates",
+          "label": "Get status updates from an object",
+          "verb": "GET",
+          "path": "/status_updates",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createStatusForObject",
+          "group": "Status updates",
+          "groupSlug": "status-updates",
+          "label": "Create a status update",
+          "verb": "POST",
+          "path": "/status_updates",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Stories",
+      "slug": "stories",
+      "endpoints": [
+        {
+          "id": "getStory",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Get a story",
+          "verb": "GET",
+          "path": "/stories/{story_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateStory",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Update a story",
+          "verb": "PUT",
+          "path": "/stories/{story_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteStory",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Delete a story",
+          "verb": "DELETE",
+          "path": "/stories/{story_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getStoriesForTask",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Get stories from a task",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/stories",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createStoryForTask",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Create a story on a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/stories",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getStoriesForRecord",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Get stories from a record",
+          "verb": "GET",
+          "path": "/records/{record_gid}/stories",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createStoryForRecord",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Create a story on a record",
+          "verb": "POST",
+          "path": "/records/{record_gid}/stories",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getStoriesForGoal",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Get stories from a goal",
+          "verb": "GET",
+          "path": "/goals/{goal_gid}/stories",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createStoryForGoal",
+          "group": "Stories",
+          "groupSlug": "stories",
+          "label": "Create a story on a goal",
+          "verb": "POST",
+          "path": "/goals/{goal_gid}/stories",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Tables",
+      "slug": "tables",
+      "endpoints": [
+        {
+          "id": "getTablesForWorkspace",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Get tables in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/tables",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Create a table",
+          "verb": "POST",
+          "path": "/tables",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Get a table",
+          "verb": "GET",
+          "path": "/tables/{table_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Update a table",
+          "verb": "PUT",
+          "path": "/tables/{table_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Delete a table",
+          "verb": "DELETE",
+          "path": "/tables/{table_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addCustomFieldSettingForTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Add a custom field to a table",
+          "verb": "POST",
+          "path": "/tables/{table_gid}/addCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeCustomFieldSettingForTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Remove a custom field from a table",
+          "verb": "POST",
+          "path": "/tables/{table_gid}/removeCustomFieldSetting",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getCustomFieldSettingsForTableLegacy",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Get a table's custom field settings (/tables/{table_gid}/getCustomFieldSettings)",
+          "verb": "GET",
+          "path": "/tables/{table_gid}/getCustomFieldSettings",
+          "bodyKind": "none",
+          "deprecated": true
+        },
+        {
+          "id": "getCustomFieldSettingsForTable",
+          "group": "Tables",
+          "groupSlug": "tables",
+          "label": "Get a table's custom field settings (/tables/{table_gid}/custom_field_settings)",
+          "verb": "GET",
+          "path": "/tables/{table_gid}/custom_field_settings",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "slug": "tags",
+      "endpoints": [
+        {
+          "id": "getTags",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Get multiple tags",
+          "verb": "GET",
+          "path": "/tags",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTag",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Create a tag",
+          "verb": "POST",
+          "path": "/tags",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTag",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Get a tag",
+          "verb": "GET",
+          "path": "/tags/{tag_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTag",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Update a tag",
+          "verb": "PUT",
+          "path": "/tags/{tag_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteTag",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Delete a tag",
+          "verb": "DELETE",
+          "path": "/tags/{tag_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTagsForTask",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Get a task's tags",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/tags",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTagsForWorkspace",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Get tags in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/tags",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTagForWorkspace",
+          "group": "Tags",
+          "groupSlug": "tags",
+          "label": "Create a tag in a workspace",
+          "verb": "POST",
+          "path": "/workspaces/{workspace_gid}/tags",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Task templates",
+      "slug": "task-templates",
+      "endpoints": [
+        {
+          "id": "getTaskTemplates",
+          "group": "Task templates",
+          "groupSlug": "task-templates",
+          "label": "Get multiple task templates",
+          "verb": "GET",
+          "path": "/task_templates",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTaskTemplate",
+          "group": "Task templates",
+          "groupSlug": "task-templates",
+          "label": "Get a task template",
+          "verb": "GET",
+          "path": "/task_templates/{task_template_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "deleteTaskTemplate",
+          "group": "Task templates",
+          "groupSlug": "task-templates",
+          "label": "Delete a task template",
+          "verb": "DELETE",
+          "path": "/task_templates/{task_template_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "instantiateTask",
+          "group": "Task templates",
+          "groupSlug": "task-templates",
+          "label": "Instantiate a task from a task template",
+          "verb": "POST",
+          "path": "/task_templates/{task_template_gid}/instantiateTask",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "slug": "tasks",
+      "endpoints": [
+        {
+          "id": "getTasks",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get multiple tasks",
+          "verb": "GET",
+          "path": "/tasks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Create a task",
+          "verb": "POST",
+          "path": "/tasks",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get a task",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Update a task",
+          "verb": "PUT",
+          "path": "/tasks/{task_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Delete a task",
+          "verb": "DELETE",
+          "path": "/tasks/{task_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "duplicateTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Duplicate a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/duplicate",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTasksForProject",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get tasks from a project",
+          "verb": "GET",
+          "path": "/projects/{project_gid}/tasks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTasksForSection",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get tasks from a section",
+          "verb": "GET",
+          "path": "/sections/{section_gid}/tasks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTasksForTag",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get tasks from a tag",
+          "verb": "GET",
+          "path": "/tags/{tag_gid}/tasks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTasksForUserTaskList",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get tasks from a user task list",
+          "verb": "GET",
+          "path": "/user_task_lists/{user_task_list_gid}/tasks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getSubtasksForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get subtasks from a task",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/subtasks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createSubtaskForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Create a subtask",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/subtasks",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "setParentForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Set the parent of a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/setParent",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getDependenciesForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get dependencies from a task",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/dependencies",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addDependenciesForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Set dependencies for a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/addDependencies",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeDependenciesForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Unlink dependencies from a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/removeDependencies",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getDependentsForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get dependents from a task",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/dependents",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addDependentsForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Set dependents for a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/addDependents",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeDependentsForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Unlink dependents from a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/removeDependents",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addProjectForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Add a project to a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/addProject",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeProjectForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Remove a project from a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/removeProject",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addTagForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Add a tag to a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/addTag",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeTagForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Remove a tag from a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/removeTag",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addFollowersForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Add followers to a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/addFollowers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeFollowerForTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Remove followers from a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/removeFollowers",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "rollupTask",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Roll up subtask dates for a task",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/rollup",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTaskForCustomID",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Get a task for a given custom ID",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/tasks/custom_id/{custom_id}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "searchTasksForWorkspace",
+          "group": "Tasks",
+          "groupSlug": "tasks",
+          "label": "Search tasks in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/tasks/search",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Team memberships",
+      "slug": "team-memberships",
+      "endpoints": [
+        {
+          "id": "getTeamMembership",
+          "group": "Team memberships",
+          "groupSlug": "team-memberships",
+          "label": "Get a team membership",
+          "verb": "GET",
+          "path": "/team_memberships/{team_membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTeamMemberships",
+          "group": "Team memberships",
+          "groupSlug": "team-memberships",
+          "label": "Get team memberships",
+          "verb": "GET",
+          "path": "/team_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTeamMembershipsForTeam",
+          "group": "Team memberships",
+          "groupSlug": "team-memberships",
+          "label": "Get memberships from a team",
+          "verb": "GET",
+          "path": "/teams/{team_gid}/team_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTeamMembershipsForUser",
+          "group": "Team memberships",
+          "groupSlug": "team-memberships",
+          "label": "Get memberships from a user",
+          "verb": "GET",
+          "path": "/users/{user_gid}/team_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "slug": "teams",
+      "endpoints": [
+        {
+          "id": "createTeam",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Create a team",
+          "verb": "POST",
+          "path": "/teams",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTeam",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Get a team",
+          "verb": "GET",
+          "path": "/teams/{team_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTeam",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Update a team",
+          "verb": "PUT",
+          "path": "/teams/{team_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTeamsForWorkspace",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Get teams in a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/teams",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTeamsForUser",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Get teams for a user",
+          "verb": "GET",
+          "path": "/users/{user_gid}/teams",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "addUserForTeam",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Add a user to a team",
+          "verb": "POST",
+          "path": "/teams/{team_gid}/addUser",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeUserForTeam",
+          "group": "Teams",
+          "groupSlug": "teams",
+          "label": "Remove a user from a team",
+          "verb": "POST",
+          "path": "/teams/{team_gid}/removeUser",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Time periods",
+      "slug": "time-periods",
+      "endpoints": [
+        {
+          "id": "getTimePeriod",
+          "group": "Time periods",
+          "groupSlug": "time-periods",
+          "label": "Get a time period",
+          "verb": "GET",
+          "path": "/time_periods/{time_period_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTimePeriods",
+          "group": "Time periods",
+          "groupSlug": "time-periods",
+          "label": "Get time periods",
+          "verb": "GET",
+          "path": "/time_periods",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Time tracking categories",
+      "slug": "time-tracking-categories",
+      "endpoints": [
+        {
+          "id": "getTimeTrackingCategory",
+          "group": "Time tracking categories",
+          "groupSlug": "time-tracking-categories",
+          "label": "Get a time tracking category",
+          "verb": "GET",
+          "path": "/time_tracking_categories/{time_tracking_category_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTimeTrackingCategory",
+          "group": "Time tracking categories",
+          "groupSlug": "time-tracking-categories",
+          "label": "Update a time tracking category",
+          "verb": "PUT",
+          "path": "/time_tracking_categories/{time_tracking_category_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteTimeTrackingCategory",
+          "group": "Time tracking categories",
+          "groupSlug": "time-tracking-categories",
+          "label": "Delete a time tracking category",
+          "verb": "DELETE",
+          "path": "/time_tracking_categories/{time_tracking_category_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTimeTrackingEntriesForTimeTrackingCategory",
+          "group": "Time tracking categories",
+          "groupSlug": "time-tracking-categories",
+          "label": "Get time tracking entries for a time tracking category",
+          "verb": "GET",
+          "path": "/time_tracking_categories/{time_tracking_category_gid}/time_tracking_entries",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTimeTrackingCategories",
+          "group": "Time tracking categories",
+          "groupSlug": "time-tracking-categories",
+          "label": "Get time tracking categories for a workspace",
+          "verb": "GET",
+          "path": "/time_tracking_categories",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTimeTrackingCategory",
+          "group": "Time tracking categories",
+          "groupSlug": "time-tracking-categories",
+          "label": "Create a time tracking category",
+          "verb": "POST",
+          "path": "/time_tracking_categories",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Time tracking entries",
+      "slug": "time-tracking-entries",
+      "endpoints": [
+        {
+          "id": "getTimeTrackingEntriesForTask",
+          "group": "Time tracking entries",
+          "groupSlug": "time-tracking-entries",
+          "label": "Get time tracking entries for a task",
+          "verb": "GET",
+          "path": "/tasks/{task_gid}/time_tracking_entries",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTimeTrackingEntry",
+          "group": "Time tracking entries",
+          "groupSlug": "time-tracking-entries",
+          "label": "Create a time tracking entry",
+          "verb": "POST",
+          "path": "/tasks/{task_gid}/time_tracking_entries",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTimeTrackingEntry",
+          "group": "Time tracking entries",
+          "groupSlug": "time-tracking-entries",
+          "label": "Get a time tracking entry",
+          "verb": "GET",
+          "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTimeTrackingEntry",
+          "group": "Time tracking entries",
+          "groupSlug": "time-tracking-entries",
+          "label": "Update a time tracking entry",
+          "verb": "PUT",
+          "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteTimeTrackingEntry",
+          "group": "Time tracking entries",
+          "groupSlug": "time-tracking-entries",
+          "label": "Delete a time tracking entry",
+          "verb": "DELETE",
+          "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getTimeTrackingEntries",
+          "group": "Time tracking entries",
+          "groupSlug": "time-tracking-entries",
+          "label": "Get multiple time tracking entries",
+          "verb": "GET",
+          "path": "/time_tracking_entries",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Timesheet approval statuses",
+      "slug": "timesheet-approval-statuses",
+      "endpoints": [
+        {
+          "id": "getTimesheetApprovalStatus",
+          "group": "Timesheet approval statuses",
+          "groupSlug": "timesheet-approval-statuses",
+          "label": "Get a timesheet approval status",
+          "verb": "GET",
+          "path": "/timesheet_approval_statuses/{timesheet_approval_status_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateTimesheetApprovalStatus",
+          "group": "Timesheet approval statuses",
+          "groupSlug": "timesheet-approval-statuses",
+          "label": "Update a timesheet approval status",
+          "verb": "PUT",
+          "path": "/timesheet_approval_statuses/{timesheet_approval_status_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getTimesheetApprovalStatuses",
+          "group": "Timesheet approval statuses",
+          "groupSlug": "timesheet-approval-statuses",
+          "label": "Get multiple timesheet approval statuses",
+          "verb": "GET",
+          "path": "/timesheet_approval_statuses",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createTimesheetApprovalStatus",
+          "group": "Timesheet approval statuses",
+          "groupSlug": "timesheet-approval-statuses",
+          "label": "Create a timesheet approval status",
+          "verb": "POST",
+          "path": "/timesheet_approval_statuses",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Typeahead",
+      "slug": "typeahead",
+      "endpoints": [
+        {
+          "id": "typeaheadForWorkspace",
+          "group": "Typeahead",
+          "groupSlug": "typeahead",
+          "label": "Get objects via typeahead",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/typeahead",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "User task lists",
+      "slug": "user-task-lists",
+      "endpoints": [
+        {
+          "id": "getUserTaskList",
+          "group": "User task lists",
+          "groupSlug": "user-task-lists",
+          "label": "Get a user task list",
+          "verb": "GET",
+          "path": "/user_task_lists/{user_task_list_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getUserTaskListForUser",
+          "group": "User task lists",
+          "groupSlug": "user-task-lists",
+          "label": "Get a user's task list",
+          "verb": "GET",
+          "path": "/users/{user_gid}/user_task_list",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "slug": "users",
+      "endpoints": [
+        {
+          "id": "getUsers",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Get multiple users",
+          "verb": "GET",
+          "path": "/users",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getUser",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Get a user",
+          "verb": "GET",
+          "path": "/users/{user_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateUser",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Update a user",
+          "verb": "PUT",
+          "path": "/users/{user_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getFavoritesForUser",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Get a user's favorites",
+          "verb": "GET",
+          "path": "/users/{user_gid}/favorites",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getUsersForTeam",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Get users in a team",
+          "verb": "GET",
+          "path": "/teams/{team_gid}/users",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getUsersForWorkspace",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Get users in a workspace or organization",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/users",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getUserForWorkspace",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Get a user in a workspace or organization",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/users/{user_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateUserForWorkspace",
+          "group": "Users",
+          "groupSlug": "users",
+          "label": "Update a user in a workspace or organization",
+          "verb": "PUT",
+          "path": "/workspaces/{workspace_gid}/users/{user_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "slug": "webhooks",
+      "endpoints": [
+        {
+          "id": "getWebhooks",
+          "group": "Webhooks",
+          "groupSlug": "webhooks",
+          "label": "Get multiple webhooks",
+          "verb": "GET",
+          "path": "/webhooks",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "createWebhook",
+          "group": "Webhooks",
+          "groupSlug": "webhooks",
+          "label": "Establish a webhook",
+          "verb": "POST",
+          "path": "/webhooks",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getWebhook",
+          "group": "Webhooks",
+          "groupSlug": "webhooks",
+          "label": "Get a webhook",
+          "verb": "GET",
+          "path": "/webhooks/{webhook_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateWebhook",
+          "group": "Webhooks",
+          "groupSlug": "webhooks",
+          "label": "Update a webhook",
+          "verb": "PUT",
+          "path": "/webhooks/{webhook_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "deleteWebhook",
+          "group": "Webhooks",
+          "groupSlug": "webhooks",
+          "label": "Delete a webhook",
+          "verb": "DELETE",
+          "path": "/webhooks/{webhook_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Workspace memberships",
+      "slug": "workspace-memberships",
+      "endpoints": [
+        {
+          "id": "getWorkspaceMembership",
+          "group": "Workspace memberships",
+          "groupSlug": "workspace-memberships",
+          "label": "Get a workspace membership",
+          "verb": "GET",
+          "path": "/workspace_memberships/{workspace_membership_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getWorkspaceMembershipsForUser",
+          "group": "Workspace memberships",
+          "groupSlug": "workspace-memberships",
+          "label": "Get workspace memberships for a user",
+          "verb": "GET",
+          "path": "/users/{user_gid}/workspace_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getWorkspaceMembershipsForWorkspace",
+          "group": "Workspace memberships",
+          "groupSlug": "workspace-memberships",
+          "label": "Get the workspace memberships for a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/workspace_memberships",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    },
+    {
+      "name": "Workspaces",
+      "slug": "workspaces",
+      "endpoints": [
+        {
+          "id": "getWorkspaces",
+          "group": "Workspaces",
+          "groupSlug": "workspaces",
+          "label": "Get multiple workspaces",
+          "verb": "GET",
+          "path": "/workspaces",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "getWorkspace",
+          "group": "Workspaces",
+          "groupSlug": "workspaces",
+          "label": "Get a workspace",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}",
+          "bodyKind": "none",
+          "deprecated": false
+        },
+        {
+          "id": "updateWorkspace",
+          "group": "Workspaces",
+          "groupSlug": "workspaces",
+          "label": "Update a workspace",
+          "verb": "PUT",
+          "path": "/workspaces/{workspace_gid}",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "addUserForWorkspace",
+          "group": "Workspaces",
+          "groupSlug": "workspaces",
+          "label": "Add a user to a workspace or organization",
+          "verb": "POST",
+          "path": "/workspaces/{workspace_gid}/addUser",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "removeUserForWorkspace",
+          "group": "Workspaces",
+          "groupSlug": "workspaces",
+          "label": "Remove a user from a workspace or organization",
+          "verb": "POST",
+          "path": "/workspaces/{workspace_gid}/removeUser",
+          "bodyKind": "json",
+          "deprecated": false
+        },
+        {
+          "id": "getWorkspaceEvents",
+          "group": "Workspaces",
+          "groupSlug": "workspaces",
+          "label": "Get workspace events",
+          "verb": "GET",
+          "path": "/workspaces/{workspace_gid}/events",
+          "bodyKind": "none",
+          "deprecated": false
+        }
+      ]
+    }
+  ]
+}

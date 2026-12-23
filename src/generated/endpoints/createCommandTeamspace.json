@@ -1,0 +1,134 @@
+{
+  "id": "createCommandTeamspace",
+  "group": "Command Teamspaces",
+  "groupSlug": "command-teamspaces",
+  "label": "Create a teamspace",
+  "verb": "POST",
+  "path": "/command/teamspaces",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "workspace",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of the workspace to create the teamspace in.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "name",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the teamspace, 1 to 200 characters.",
+        "example": "Platform"
+      }
+    },
+    {
+      "name": "description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The teamspace's description as plain text. Send `description` or `html_description`, not both.",
+        "example": "Everything the platform team is working on."
+      }
+    },
+    {
+      "name": "html_description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        "example": "<body>Everything the platform team is working on.</body>"
+      }
+    },
+    {
+      "name": "ticket_prefix",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The prefix of the ticket IDs in this teamspace, 1 to 20 letters or digits, unused in the workspace. It's stored in upper case. Defaults to a prefix derived from `name`.",
+        "example": "CODE"
+      }
+    },
+    {
+      "name": "cycle_length_weeks",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "description": "The length of each cycle in weeks, 1 to 12. Defaults to 1.",
+        "example": 2
+      }
+    },
+    {
+      "name": "cycle_start_on",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "format": "date",
+        "description": "The start date of one cycle; all other cycles line up with it. Defaults to the Monday of the current week (UTC). No earlier than today minus (7 x `cycle_length_weeks` - 1) days.",
+        "example": "2026-11-02"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a teamspace",
+  "action": "Create",
+  "object": "teamspace",
+  "description": "<b>Required scope: </b><code>command_teamspaces:write</code>\n\nCreates a Command teamspace and sets it up the way the web app does: its board view, the Command fields (ticket type, work stage, releases, ticket ID and predicted dates) and the Insights dashboard. The Insights dashboard can finish setting up shortly after the response. Returns the full record of the new teamspace.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "created_at",
+            "current_cycle",
+            "current_cycle.end_on",
+            "current_cycle.start_on",
+            "cycle_length_weeks",
+            "cycle_start_on",
+            "description",
+            "html_description",
+            "is_archived",
+            "labels",
+            "labels.color",
+            "labels.name",
+            "modified_at",
+            "name",
+            "owner",
+            "owner.name",
+            "permalink_url",
+            "ticket_prefix",
+            "work_stages",
+            "work_stages.category",
+            "work_stages.name",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

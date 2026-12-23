@@ -1,0 +1,39 @@
+{
+  "id": "deleteCommandTeamspace",
+  "group": "Command Teamspaces",
+  "groupSlug": "command-teamspaces",
+  "label": "Delete a teamspace",
+  "verb": "DELETE",
+  "path": "/command/teamspaces/{teamspace_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a teamspace",
+  "action": "Delete",
+  "object": "teamspace",
+  "description": "<b>Required scope: </b><code>command_teamspaces:delete</code>\n\nMoves the teamspace to the trash, where it can be restored, as deleting a project does. Allowed for teamspace admins with full Command access and for organization admins. The gid of a project that isn't a teamspace returns 404. Returns an empty data record.",
+  "params": [
+    {
+      "name": "teamspace_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the Command teamspace.",
+        "example": "67890"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

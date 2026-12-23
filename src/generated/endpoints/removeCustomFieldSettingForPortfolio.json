@@ -1,0 +1,49 @@
+{
+  "id": "removeCustomFieldSettingForPortfolio",
+  "group": "Portfolios",
+  "groupSlug": "portfolios",
+  "label": "Remove a custom field from a portfolio",
+  "verb": "POST",
+  "path": "/portfolios/{portfolio_gid}/removeCustomFieldSetting",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "custom_field",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The custom field to remove from this portfolio.",
+        "example": "14916"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Remove a custom field from a portfolio",
+  "action": "Remove",
+  "object": "custom field from a portfolio",
+  "description": "<b>Required scope: </b><code>portfolios:write</code>\n\nRemoves a custom field setting from a portfolio.",
+  "params": [
+    {
+      "name": "portfolio_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the portfolio.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "getAiStudioSeats",
+  "group": "AI Studio usage API",
+  "groupSlug": "ai-studio-usage-api",
+  "label": "Get AI Studio seats",
+  "verb": "GET",
+  "path": "/workspaces/{workspace_gid}/ai_studio/seats",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get AI Studio seats",
+  "action": "Get",
+  "object": "AI Studio seats",
+  "description": "Returns a current snapshot of AI Studio seat allocations for the workspace — who has access, at what license tier, and the state of each seat. This is a point-in-time snapshot; customers build their own history tables on top of periodic pulls.\n\nThe list is always [paginated](/docs/pagination). When more results exist, the response includes a `next_page` with an `offset` that can be used to retrieve the next set of rows.\n\nThis endpoint is restricted to [service accounts](https://help.asana.com/s/article/service-accounts) in organizations licensed for AI Studio.",
+  "params": [
+    {
+      "name": "workspace_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the workspace or organization.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "active",
+          "revoked"
+        ],
+        "description": "Filter seats to this state."
+      }
+    },
+    {
+      "name": "division_gid",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Scope results to a single division (its gid). Omitted ⇒ the org's first licensed division. Use this to retrieve only one division's slice (e.g. for a division-level admin or billing owner) rather than the whole organization."
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    }
+  ]
+}

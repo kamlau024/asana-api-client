@@ -1,0 +1,39 @@
+{
+  "id": "deleteTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Delete a task",
+  "verb": "DELETE",
+  "path": "/tasks/{task_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a task",
+  "action": "Delete",
+  "object": "task",
+  "description": "<b>Required scope: </b><code>tasks:delete</code>\n\nA specific, existing task can be deleted by making a DELETE request on\nthe URL for that task. Deleted tasks go into the “trash” of the user\nmaking the delete request. Tasks can be recovered from the trash within a\nperiod of 30 days; afterward they are completely removed from the system.\n\nReturns an empty data record.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

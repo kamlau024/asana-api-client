@@ -1,0 +1,392 @@
+{
+  "id": "createRole",
+  "group": "Roles",
+  "groupSlug": "roles",
+  "label": "Create a role",
+  "verb": "POST",
+  "path": "/roles",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the role.",
+        "example": "Developer"
+      }
+    },
+    {
+      "name": "description",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The description of the role.",
+        "example": "This role has exclusive access to create app and PAT tokens."
+      }
+    },
+    {
+      "name": "is_standard_role",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "Whether the role is a standard role or a custom role. Defaults to `false`.",
+        "example": false
+      }
+    },
+    {
+      "name": "base_role_type",
+      "required": true,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "guest",
+          "member",
+          "admin"
+        ],
+        "description": "The base role type of the role."
+      }
+    },
+    {
+      "name": "permissions",
+      "required": false,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "create_app_authorization",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create app authorizations",
+              "example": true
+            }
+          },
+          {
+            "name": "create_pat_authorization",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create PAT authorizations",
+              "example": true
+            }
+          },
+          {
+            "name": "share_goal_with_domain",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create company-wide goals",
+              "example": true
+            }
+          },
+          {
+            "name": "share_portfolios_with_org",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create portfolios that are shared with the organization and share existing portfolios to the organization",
+              "example": true
+            }
+          },
+          {
+            "name": "assign_roles",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can assign guest, member, and admin roles to other users",
+              "example": true
+            }
+          },
+          {
+            "name": "manage_roles",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create, edit, and delete roles",
+              "example": true
+            }
+          },
+          {
+            "name": "export_project_data",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can export project data",
+              "example": true
+            }
+          },
+          {
+            "name": "task_deletion_policy",
+            "required": false,
+            "schema": {
+              "kind": "enum",
+              "options": [
+                "all",
+                "owned",
+                "none"
+              ],
+              "description": "Determines what tasks users with this role are allowed to delete",
+              "example": "all"
+            }
+          },
+          {
+            "name": "download_mobile_attachments",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can download attachments from mobile app",
+              "example": true
+            }
+          },
+          {
+            "name": "import_data",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can import data into the domain",
+              "example": true
+            }
+          },
+          {
+            "name": "create_global_custom_fields",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create global custom fields",
+              "example": true
+            }
+          },
+          {
+            "name": "upload_attachments",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can upload attachments",
+              "example": true
+            }
+          },
+          {
+            "name": "create_team",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create teams",
+              "example": true
+            }
+          },
+          {
+            "name": "allowed_guest_invites",
+            "required": false,
+            "schema": {
+              "kind": "enum",
+              "options": [
+                "all",
+                "none"
+              ],
+              "description": "Controls what type of email users with this role are allowed to invite",
+              "example": "all"
+            }
+          },
+          {
+            "name": "create_and_edit_ai_automations",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create and edit AI automations",
+              "example": true
+            }
+          },
+          {
+            "name": "proactive_ai",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can use proactive AI features",
+              "example": true
+            }
+          },
+          {
+            "name": "standard_ai",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can use standard AI features",
+              "example": true
+            }
+          },
+          {
+            "name": "create_and_edit_ai_teammates",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create and edit AI teammates",
+              "example": true
+            }
+          },
+          {
+            "name": "share_teams_with_org",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can share teams with the organization",
+              "example": true
+            }
+          },
+          {
+            "name": "create_goal",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create goals",
+              "example": true
+            }
+          },
+          {
+            "name": "create_project",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create projects",
+              "example": true
+            }
+          },
+          {
+            "name": "create_read_only_link",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create read-only links",
+              "example": true
+            }
+          },
+          {
+            "name": "create_portfolio",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can create portfolios",
+              "example": true
+            }
+          },
+          {
+            "name": "view_public_teams",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can view public teams",
+              "example": true
+            }
+          },
+          {
+            "name": "view_shared_with_org_projects",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can view projects shared with the organization",
+              "example": true
+            }
+          },
+          {
+            "name": "view_shared_with_org_tasks",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can view tasks shared with the organization",
+              "example": true
+            }
+          },
+          {
+            "name": "view_shared_with_org_portfolios",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether users with this role can view portfolios shared with the organization",
+              "example": true
+            }
+          }
+        ],
+        "description": "The permissions of the role."
+      }
+    },
+    {
+      "name": "workspace",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "*Create-only*. The GID of the workspace this role is associated with. Once created, roles cannot be moved to a different workspace. This attribute can only be specified at creation time.",
+        "example": "12345"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a role",
+  "action": "Create",
+  "object": "role",
+  "description": "<b>Required scope: </b><code>roles:write</code>\n\nCreates a new RBAC role in the workspace.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "base_role_type",
+            "creation_time",
+            "description",
+            "is_standard_role",
+            "modified_at",
+            "name",
+            "permissions",
+            "permissions.allowed_guest_invites",
+            "permissions.assign_roles",
+            "permissions.create_and_edit_ai_automations",
+            "permissions.create_and_edit_ai_teammates",
+            "permissions.create_app_authorization",
+            "permissions.create_global_custom_fields",
+            "permissions.create_goal",
+            "permissions.create_pat_authorization",
+            "permissions.create_portfolio",
+            "permissions.create_project",
+            "permissions.create_read_only_link",
+            "permissions.create_team",
+            "permissions.download_mobile_attachments",
+            "permissions.export_project_data",
+            "permissions.import_data",
+            "permissions.manage_roles",
+            "permissions.proactive_ai",
+            "permissions.share_goal_with_domain",
+            "permissions.share_portfolios_with_org",
+            "permissions.share_teams_with_org",
+            "permissions.standard_ai",
+            "permissions.task_deletion_policy",
+            "permissions.upload_attachments",
+            "permissions.view_public_teams",
+            "permissions.view_shared_with_org_portfolios",
+            "permissions.view_shared_with_org_projects",
+            "permissions.view_shared_with_org_tasks",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

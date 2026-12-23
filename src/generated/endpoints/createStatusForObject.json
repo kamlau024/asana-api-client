@@ -1,0 +1,129 @@
+{
+  "id": "createStatusForObject",
+  "group": "Status updates",
+  "groupSlug": "status-updates",
+  "label": "Create a status update",
+  "verb": "POST",
+  "path": "/status_updates",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "title",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The title of the status update.",
+        "example": "Status Update - Jun 15"
+      }
+    },
+    {
+      "name": "text",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The text content of the status update.",
+        "example": "The project is moving forward according to plan..."
+      }
+    },
+    {
+      "name": "html_text",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "[Opt In](/docs/inputoutput-options). The text content of the status update with formatting as HTML. See [rich text](/docs/rich-text).",
+        "example": "<body>The project <strong>is</strong> moving forward according to plan...</body>"
+      }
+    },
+    {
+      "name": "status_type",
+      "required": true,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "on_track",
+          "at_risk",
+          "off_track",
+          "on_hold",
+          "complete",
+          "achieved",
+          "partial",
+          "missed",
+          "dropped"
+        ],
+        "description": "The type associated with the status update. This represents the current state of the object this object is on.\n\nThe valid values for `status_type` depend on the parent of the status update:\n- Projects: `on_track`, `at_risk`, `off_track`, `on_hold`, `complete`, `dropped`.\n- Portfolios: `on_track`, `at_risk`, `off_track`, `on_hold`, `complete`, `dropped`.\n- Goals: `on_track`, `at_risk`, `off_track`, `achieved`, `partial`, `missed`, `dropped`."
+      }
+    },
+    {
+      "name": "parent",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The id of parent to send this status update to. This can be a project, goal or portfolio."
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a status update",
+  "action": "Create",
+  "object": "status update",
+  "description": "Creates a new status update on an object.\nReturns the full record of the newly created status update.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "author",
+            "author.name",
+            "created_at",
+            "created_by",
+            "created_by.name",
+            "hearted",
+            "hearts",
+            "hearts.user",
+            "hearts.user.name",
+            "html_text",
+            "liked",
+            "likes",
+            "likes.user",
+            "likes.user.name",
+            "modified_at",
+            "num_hearts",
+            "num_likes",
+            "parent",
+            "parent.name",
+            "parent.resource_subtype",
+            "reaction_summary",
+            "reaction_summary.count",
+            "reaction_summary.emoji_base",
+            "reaction_summary.reacted",
+            "reaction_summary.variant",
+            "resource_subtype",
+            "status_type",
+            "text",
+            "title"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

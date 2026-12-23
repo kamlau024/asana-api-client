@@ -1,0 +1,50 @@
+{
+  "id": "triggerRule",
+  "group": "Rules",
+  "groupSlug": "rules",
+  "label": "Trigger a rule",
+  "verb": "POST",
+  "path": "/rule_triggers/{rule_trigger_gid}/run",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "resource",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The ID of the resource. For the duration of the beta, this resource is always a task, and this task must exist in the project in which the rule is created.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "action_data",
+      "required": true,
+      "schema": {
+        "kind": "map",
+        "description": "The dynamic keys and values of the request. These fields are intended to be used in the action for the rule associated with this trigger.",
+        "example": {
+          "jira_ticket_name": "Test",
+          "jira_ticket_id": "123"
+        }
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Trigger a rule",
+  "action": "Trigger",
+  "object": "rule",
+  "description": "Trigger a rule which uses an [\"incoming web request\"](/docs/incoming-web-requests) trigger.",
+  "params": [
+    {
+      "name": "rule_trigger_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The ID of the incoming web request trigger. This value is a path parameter that is automatically generated for the API endpoint.",
+        "example": "12345"
+      }
+    }
+  ]
+}

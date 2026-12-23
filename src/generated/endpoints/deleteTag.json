@@ -1,0 +1,39 @@
+{
+  "id": "deleteTag",
+  "group": "Tags",
+  "groupSlug": "tags",
+  "label": "Delete a tag",
+  "verb": "DELETE",
+  "path": "/tags/{tag_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a tag",
+  "action": "Delete",
+  "object": "tag",
+  "description": "A specific, existing tag can be deleted by making a DELETE request on\nthe URL for that tag.\n\nReturns an empty data record.",
+  "params": [
+    {
+      "name": "tag_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the tag.",
+        "example": "11235"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

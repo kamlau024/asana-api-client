@@ -1,0 +1,67 @@
+{
+  "id": "insertSectionForProject",
+  "group": "Sections",
+  "groupSlug": "sections",
+  "label": "Move or Insert sections",
+  "verb": "POST",
+  "path": "/projects/{project_gid}/sections/insert",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "section",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The section to reorder.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "before_section",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Insert the given section immediately before the section specified by this parameter.",
+        "example": "86420"
+      }
+    },
+    {
+      "name": "after_section",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Insert the given section immediately after the section specified by this parameter.",
+        "example": "987654"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Move or Insert sections",
+  "action": "Move",
+  "object": "or Insert sections",
+  "description": "<b>Required scope: </b><code>projects:write</code>\n\nMove sections relative to each other. One of\n`before_section` or `after_section` is required.\n\nSections cannot be moved between projects.\n\nReturns an empty data block.",
+  "params": [
+    {
+      "name": "project_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the project.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

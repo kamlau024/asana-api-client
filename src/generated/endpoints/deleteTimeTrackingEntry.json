@@ -1,0 +1,39 @@
+{
+  "id": "deleteTimeTrackingEntry",
+  "group": "Time tracking entries",
+  "groupSlug": "time-tracking-entries",
+  "label": "Delete a time tracking entry",
+  "verb": "DELETE",
+  "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a time tracking entry",
+  "action": "Delete",
+  "object": "time tracking entry",
+  "description": "A specific, existing time tracking entry can be deleted by making a `DELETE` request on\nthe URL for that time tracking entry.\n\nReturns an empty data record.\n\n#### Access requirements\n\nThis endpoint is available only when time tracking is available through the domain's\nplan or add-ons. A request from a domain without time tracking access returns a\n`402 Payment Required` error.",
+  "params": [
+    {
+      "name": "time_tracking_entry_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the time tracking entry.",
+        "example": "917392"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

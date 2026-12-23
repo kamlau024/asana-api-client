@@ -1,0 +1,50 @@
+{
+  "id": "deleteCommandTicket",
+  "group": "Command Tickets",
+  "groupSlug": "command-tickets",
+  "label": "Delete a ticket",
+  "verb": "DELETE",
+  "path": "/command/tickets/{ticket_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a ticket",
+  "action": "Delete",
+  "object": "ticket",
+  "description": "<b>Required scope: </b><code>command_tickets:delete</code>\n\nMoves the ticket to the trash, where it can be restored, as deleting a task does. The gid of a task that isn't a ticket returns 404. Returns an empty data record.",
+  "params": [
+    {
+      "name": "ticket_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "workspace",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

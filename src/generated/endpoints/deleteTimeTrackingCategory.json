@@ -1,0 +1,39 @@
+{
+  "id": "deleteTimeTrackingCategory",
+  "group": "Time tracking categories",
+  "groupSlug": "time-tracking-categories",
+  "label": "Delete a time tracking category",
+  "verb": "DELETE",
+  "path": "/time_tracking_categories/{time_tracking_category_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a time tracking category",
+  "action": "Delete",
+  "object": "time tracking category",
+  "description": "<b>Required scope: </b><code>time_tracking_categories:delete</code>\n\nDeletes a specific, existing time tracking category.\n\nReturns an empty data record.",
+  "params": [
+    {
+      "name": "time_tracking_category_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the time tracking category.",
+        "example": "917392"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

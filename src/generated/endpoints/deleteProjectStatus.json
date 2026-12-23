@@ -1,0 +1,39 @@
+{
+  "id": "deleteProjectStatus",
+  "group": "Project statuses",
+  "groupSlug": "project-statuses",
+  "label": "Delete a project status",
+  "verb": "DELETE",
+  "path": "/project_statuses/{project_status_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a project status",
+  "action": "Delete",
+  "object": "project status",
+  "description": "*Deprecated: new integrations should prefer the `/status_updates/{status_gid}` route.*\n\nDeletes a specific, existing project status update.\n\nReturns an empty data record.",
+  "params": [
+    {
+      "name": "project_status_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The project status update to get.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

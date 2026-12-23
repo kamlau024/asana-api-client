@@ -1,0 +1,28 @@
+{
+  "id": "approveAccessRequest",
+  "group": "Access requests",
+  "groupSlug": "access-requests",
+  "label": "Approve an access request",
+  "verb": "POST",
+  "path": "/access_requests/{access_request_gid}/approve",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Approve an access request",
+  "action": "Approve",
+  "object": "access request",
+  "description": "Approves an access request for a target object.",
+  "params": [
+    {
+      "name": "access_request_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the access request.",
+        "example": "12345"
+      }
+    }
+  ]
+}

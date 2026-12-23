@@ -1,0 +1,112 @@
+{
+  "id": "getFavoritesForUser",
+  "group": "Users",
+  "groupSlug": "users",
+  "label": "Get a user's favorites",
+  "verb": "GET",
+  "path": "/users/{user_gid}/favorites",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get a user's favorites",
+  "action": "Get",
+  "object": "user's favorites",
+  "description": "<b>Required scope: </b><code>users:read</code>\n\nReturns all of a user's favorites within a specified workspace and of a given type. The results are ordered exactly as they appear in the user's Asana sidebar in the web application. Note that this endpoint currently only returns favorites for the current user (i.e., the user associated with the authentication token).",
+  "params": [
+    {
+      "name": "user_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user.",
+        "example": "me"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    },
+    {
+      "name": "resource_type",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "portfolio",
+          "project",
+          "tag",
+          "task",
+          "user",
+          "project_template"
+        ],
+        "description": "The resource type of favorites to be returned."
+      }
+    },
+    {
+      "name": "workspace",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The workspace in which to get favorites.",
+        "example": "1234"
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "name",
+            "offset",
+            "path",
+            "uri"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

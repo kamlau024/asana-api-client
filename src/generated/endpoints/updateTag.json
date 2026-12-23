@@ -1,0 +1,113 @@
+{
+  "id": "updateTag",
+  "group": "Tags",
+  "groupSlug": "tags",
+  "label": "Update a tag",
+  "verb": "PUT",
+  "path": "/tags/{tag_gid}",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Name of the tag. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.",
+        "example": "Stuff to buy"
+      }
+    },
+    {
+      "name": "color",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "dark-pink",
+          "dark-green",
+          "dark-blue",
+          "dark-red",
+          "dark-teal",
+          "dark-brown",
+          "dark-orange",
+          "dark-purple",
+          "dark-warm-gray",
+          "light-pink",
+          "light-green",
+          "light-blue",
+          "light-red",
+          "light-teal",
+          "light-brown",
+          "light-orange",
+          "light-purple",
+          "light-warm-gray"
+        ],
+        "nullable": true,
+        "description": "Color of the tag.",
+        "example": "light-green"
+      }
+    },
+    {
+      "name": "notes",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "Free-form textual information associated with the tag (i.e. its description).",
+        "example": "Mittens really likes the stuff from Humboldt."
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Update a tag",
+  "action": "Update",
+  "object": "tag",
+  "description": "<b>Required scope: </b><code>tags:write</code>\n\nUpdates the properties of a tag. Only the fields provided in the `data`\nblock will be updated; any unspecified fields will remain unchanged.\n\nWhen using this method, it is best to specify only those fields you wish\nto change, or else you may overwrite changes made by another user since\nyou last retrieved the tag.\n\nReturns the complete updated tag record.",
+  "params": [
+    {
+      "name": "tag_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the tag.",
+        "example": "11235"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "color",
+            "created_at",
+            "followers",
+            "followers.name",
+            "name",
+            "notes",
+            "permalink_url",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

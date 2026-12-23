@@ -1,0 +1,151 @@
+{
+  "id": "createCommandRelease",
+  "group": "Command Releases",
+  "groupSlug": "command-releases",
+  "label": "Create a release",
+  "verb": "POST",
+  "path": "/command/releases",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "workspace",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of the workspace to create the release in.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "name",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the release.",
+        "example": "Command API v1"
+      }
+    },
+    {
+      "name": "description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The release's description as plain text. Send `description` or `html_description`, not both.",
+        "example": "Everything that ships with the first Command API."
+      }
+    },
+    {
+      "name": "html_description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "The release's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        "example": "<body>Everything that ships with the first Command API.</body>"
+      }
+    },
+    {
+      "name": "owner",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "The release owner. This can either be the string \"me\", an email, or the gid of a user. Defaults to the user who creates the release. `null` creates the release without an owner.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "start_on",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "format": "date",
+        "nullable": true,
+        "description": "The day work on the release starts. Needs a `due_on` and can't be after it.",
+        "example": "2026-11-02"
+      }
+    },
+    {
+      "name": "due_on",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "format": "date",
+        "nullable": true,
+        "description": "The day the release is due.",
+        "example": "2026-12-14"
+      }
+    },
+    {
+      "name": "teamspaces",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string"
+        },
+        "description": "The gids of the teamspaces to link the release to. The user needs admin access to each one.",
+        "example": [
+          "67890"
+        ]
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a release",
+  "action": "Create",
+  "object": "release",
+  "description": "<b>Required scope: </b><code>command_releases:write</code>\n\nCreates a Command release the way the web app does and links it to the teamspaces sent. New releases are visible to their members only. Returns the full record of the new release.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "completed_at",
+            "created_at",
+            "dependencies",
+            "dependencies.name",
+            "dependents",
+            "dependents.name",
+            "description",
+            "due_on",
+            "forecast",
+            "html_description",
+            "is_completed",
+            "modified_at",
+            "name",
+            "owner",
+            "owner.name",
+            "permalink_url",
+            "start_on",
+            "status",
+            "teamspaces",
+            "teamspaces.is_archived",
+            "teamspaces.name",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

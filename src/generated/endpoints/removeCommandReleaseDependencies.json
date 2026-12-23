@@ -1,0 +1,93 @@
+{
+  "id": "removeCommandReleaseDependencies",
+  "group": "Command Releases",
+  "groupSlug": "command-releases",
+  "label": "Remove dependencies from a release",
+  "verb": "POST",
+  "path": "/command/releases/{release_gid}/dependencies/remove",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "dependencies",
+      "required": true,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string"
+        },
+        "description": "The gids of the releases this release depends on. The user needs view access to each one.",
+        "example": [
+          "12345",
+          "67890"
+        ]
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Remove dependencies from a release",
+  "action": "Remove",
+  "object": "dependencies from a release",
+  "description": "<b>Required scope: </b><code>command_releases:write</code>\n\nRemoves the dependencies of the release on other releases. Releases it doesn't depend on are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.",
+  "params": [
+    {
+      "name": "release_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the Command release.",
+        "example": "987654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "completed_at",
+            "created_at",
+            "dependencies",
+            "dependencies.name",
+            "dependents",
+            "dependents.name",
+            "description",
+            "due_on",
+            "forecast",
+            "html_description",
+            "is_completed",
+            "modified_at",
+            "name",
+            "owner",
+            "owner.name",
+            "permalink_url",
+            "start_on",
+            "status",
+            "teamspaces",
+            "teamspaces.is_archived",
+            "teamspaces.name",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

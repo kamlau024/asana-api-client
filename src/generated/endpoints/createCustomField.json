@@ -1,0 +1,474 @@
+{
+  "id": "createCustomField",
+  "group": "Custom fields",
+  "groupSlug": "custom-fields",
+  "label": "Create a custom field",
+  "verb": "POST",
+  "path": "/custom_fields",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "The name of the custom field.",
+        "example": "Status"
+      }
+    },
+    {
+      "name": "enum_options",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "name",
+              "required": false,
+              "schema": {
+                "kind": "string",
+                "description": "The name of the enum option.",
+                "example": "Low"
+              }
+            },
+            {
+              "name": "enabled",
+              "required": false,
+              "schema": {
+                "kind": "boolean",
+                "description": "Whether or not the enum option is a selectable value for the custom field.",
+                "example": true
+              }
+            },
+            {
+              "name": "color",
+              "required": false,
+              "schema": {
+                "kind": "string",
+                "description": "The color of the enum option. Defaults to `none`.",
+                "example": "blue"
+              }
+            }
+          ],
+          "description": "Enum options are the possible values which an enum custom field can adopt. An enum custom field must contain at least 1 enum option but no more than 500.\n\nYou can add enum options to a custom field by using the `POST /custom_fields/custom_field_gid/enum_options` endpoint.\n\n**It is not possible to remove or delete an enum option**. Instead, enum options can be disabled by updating the `enabled` field to false with the `PUT /enum_options/enum_option_gid` endpoint. Other attributes can be updated similarly.\n\nOn creation of an enum option, `enabled` is always set to `true`, meaning the enum option is a selectable value for the custom field. Setting `enabled=false` is equivalent to “trashing” the enum option in the Asana web app within the “Edit Fields” dialog. The enum option will no longer be selectable but, if the enum option value was previously set within a task, the task will retain the value.\n\nEnum options are an ordered list and by default new enum options are inserted at the end. Ordering in relation to existing enum options can be specified on creation by using `insert_before` or `insert_after` to reference an existing enum option. Only one of `insert_before` and `insert_after` can be provided when creating a new enum option.\n\nAn enum options list can be reordered with the `POST /custom_fields/custom_field_gid/enum_options/insert` endpoint."
+        },
+        "description": "*Conditional*. Only relevant for custom fields of type `enum` or `multi_enum`. This array specifies the possible values which an `enum` custom field can adopt. To modify the enum options, refer to [working with enum options](/reference/createenumoptionforcustomfield)."
+      }
+    },
+    {
+      "name": "id_prefix",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "This field is the unique custom ID string for the custom field.",
+        "example": "ID"
+      }
+    },
+    {
+      "name": "input_restrictions",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "task",
+            "project",
+            "portfolio",
+            "goal",
+            "team",
+            "record",
+            "note",
+            "customrecordtype",
+            "commandticket",
+            "serviceticket",
+            "contact",
+            "release",
+            "article",
+            "page",
+            "meeting",
+            "artifact"
+          ],
+          "description": "*Conditional*. Only relevant for custom fields of type `reference`. This array of strings reflects the allowed types of objects that can be written to a `reference` custom field value. Existing fields configured in Asana can also return product-specific source names, such as `contact`, `release`, or `page`. When reference-source interoperability is enabled, configuration writes ignore these names and preserve all saved product-specific sources, even when omitted. Updates containing only product-specific names leave the configuration unchanged; creation still requires a supported generic source. With interoperability disabled, the API uses its original input validation. Generic Records writes use `recorditem`; reads return `record`."
+        },
+        "example": [
+          "task"
+        ]
+      }
+    },
+    {
+      "name": "is_formula_field",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Conditional*. This flag describes whether a custom field is a formula custom field.",
+        "example": false
+      }
+    },
+    {
+      "name": "is_lookup_field",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Conditional*. This flag describes whether a custom field is a lookup custom field.",
+        "example": false
+      }
+    },
+    {
+      "name": "date_value",
+      "required": false,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "date",
+            "required": false,
+            "schema": {
+              "kind": "string",
+              "description": "A string representing the date in YYYY-MM-DD format.",
+              "example": "2024-08-23"
+            }
+          },
+          {
+            "name": "date_time",
+            "required": false,
+            "schema": {
+              "kind": "string",
+              "description": "A string representing the date in ISO 8601 format. If no time value is selected, the value of `date-time` will be `null`.",
+              "example": "2024-08-23T22:00:00.000Z"
+            }
+          }
+        ],
+        "nullable": true,
+        "description": "*Conditional*. Only relevant for custom fields of type `date`. This object reflects the chosen date (and optionally, time) value of a `date` custom field. If no date is selected, the value of `date_value` will be `null`."
+      }
+    },
+    {
+      "name": "enum_value",
+      "required": false,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "name",
+            "required": false,
+            "schema": {
+              "kind": "string",
+              "description": "The name of the enum option.",
+              "example": "Low"
+            }
+          },
+          {
+            "name": "enabled",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Whether or not the enum option is a selectable value for the custom field.",
+              "example": true
+            }
+          },
+          {
+            "name": "color",
+            "required": false,
+            "schema": {
+              "kind": "string",
+              "description": "The color of the enum option. Defaults to `none`.",
+              "example": "blue"
+            }
+          }
+        ],
+        "nullable": true,
+        "description": "*Conditional*. Only relevant for custom fields of type `enum`. This object is the chosen value of an `enum` custom field."
+      }
+    },
+    {
+      "name": "multi_enum_values",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "name",
+              "required": false,
+              "schema": {
+                "kind": "string",
+                "description": "The name of the enum option.",
+                "example": "Low"
+              }
+            },
+            {
+              "name": "enabled",
+              "required": false,
+              "schema": {
+                "kind": "boolean",
+                "description": "Whether or not the enum option is a selectable value for the custom field.",
+                "example": true
+              }
+            },
+            {
+              "name": "color",
+              "required": false,
+              "schema": {
+                "kind": "string",
+                "description": "The color of the enum option. Defaults to `none`.",
+                "example": "blue"
+              }
+            }
+          ],
+          "description": "Enum options are the possible values which an enum custom field can adopt. An enum custom field must contain at least 1 enum option but no more than 500.\n\nYou can add enum options to a custom field by using the `POST /custom_fields/custom_field_gid/enum_options` endpoint.\n\n**It is not possible to remove or delete an enum option**. Instead, enum options can be disabled by updating the `enabled` field to false with the `PUT /enum_options/enum_option_gid` endpoint. Other attributes can be updated similarly.\n\nOn creation of an enum option, `enabled` is always set to `true`, meaning the enum option is a selectable value for the custom field. Setting `enabled=false` is equivalent to “trashing” the enum option in the Asana web app within the “Edit Fields” dialog. The enum option will no longer be selectable but, if the enum option value was previously set within a task, the task will retain the value.\n\nEnum options are an ordered list and by default new enum options are inserted at the end. Ordering in relation to existing enum options can be specified on creation by using `insert_before` or `insert_after` to reference an existing enum option. Only one of `insert_before` and `insert_after` can be provided when creating a new enum option.\n\nAn enum options list can be reordered with the `POST /custom_fields/custom_field_gid/enum_options/insert` endpoint."
+        },
+        "description": "*Conditional*. Only relevant for custom fields of type `multi_enum`. This object is the chosen values of a `multi_enum` custom field."
+      }
+    },
+    {
+      "name": "number_value",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": false,
+        "nullable": true,
+        "description": "*Conditional*. This number is the value of a `number` custom field.",
+        "example": 5.2
+      }
+    },
+    {
+      "name": "text_value",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "*Conditional*. This string is the value of a `text` custom field.",
+        "example": "Some Value"
+      }
+    },
+    {
+      "name": "description",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "multiline": true,
+        "description": "[Opt In](/docs/inputoutput-options). The description of the custom field.",
+        "example": "Development team priority"
+      }
+    },
+    {
+      "name": "precision",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "description": "Only relevant for custom fields of type `Number`. This field dictates the number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.\nThe identifier format will always have a precision of 0.",
+        "example": 2
+      }
+    },
+    {
+      "name": "format",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "currency",
+          "identifier",
+          "percentage",
+          "custom",
+          "duration",
+          "none"
+        ],
+        "description": "The format of this custom field.",
+        "example": "custom"
+      }
+    },
+    {
+      "name": "currency_code",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "ISO 4217 currency code to format this custom field. This will be null if the `format` is not `currency`.",
+        "example": "EUR"
+      }
+    },
+    {
+      "name": "custom_label",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "This is the string that appears next to the custom field value. This will be null if the `format` is not `custom`.",
+        "example": "gold pieces"
+      }
+    },
+    {
+      "name": "custom_label_position",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "prefix",
+          "suffix"
+        ],
+        "nullable": true,
+        "description": "Only relevant for custom fields with `custom` format. This depicts where to place the custom label. This will be null if the `format` is not `custom`.",
+        "example": "suffix"
+      }
+    },
+    {
+      "name": "has_notifications_enabled",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Conditional*. This flag describes whether a follower of a task with this field should receive inbox notifications from changes to this field.",
+        "example": true
+      }
+    },
+    {
+      "name": "workspace",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "*Create-Only* The workspace to create a custom field in.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "owned_by_app",
+      "required": false,
+      "schema": {
+        "kind": "boolean",
+        "description": "*Allow-listed*. Instructs the API that this Custom Field is app-owned. This parameter is allow-listed to specific apps at this point in time. For apps that are not allow-listed, providing this parameter will result in a `403 Forbidden`."
+      }
+    },
+    {
+      "name": "people_value",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string",
+          "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user."
+        },
+        "description": "*Conditional*. Only relevant for custom fields of type `people`. This array of user GIDs, emails, or the string \"me\", reflects the users to be written to a `people` custom field. Note that *write* operations will replace existing users (if any) in the custom field with the users specified in this array.",
+        "example": [
+          "12345"
+        ]
+      }
+    },
+    {
+      "name": "reference_value",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string",
+          "description": "The GID of an object."
+        },
+        "description": "*Conditional*. Only relevant for custom fields of type `reference`. This array of GIDs reflects the objects to be written to a `reference` custom field. Note that *write* operations will replace existing objects (if any) in the custom field with the objects specified in this array.",
+        "example": [
+          "12345"
+        ]
+      }
+    },
+    {
+      "name": "resource_subtype",
+      "required": true,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "text",
+          "enum",
+          "multi_enum",
+          "number",
+          "date",
+          "people",
+          "reference"
+        ],
+        "description": "The type of the custom field. Must be one of the given values.",
+        "example": "text"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a custom field",
+  "action": "Create",
+  "object": "custom field",
+  "description": "<b>Required scope: </b><code>custom_fields:write</code>\n\nCreates a new custom field in a workspace. Every custom field is required\nto be created in a specific workspace, and this workspace cannot be\nchanged once set.\n\nA custom field’s name must be unique within a workspace and not conflict\nwith names of existing task properties such as `Due Date` or `Assignee`.\nA custom field’s type must be one of `text`, `enum`, `multi_enum`, `number`,\n`date`, or `people`.\n\nReturns the full record of the newly created custom field.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "asana_created_field",
+            "created_by",
+            "created_by.name",
+            "currency_code",
+            "custom_label",
+            "custom_label_position",
+            "date_value",
+            "date_value.date",
+            "date_value.date_time",
+            "default_access_level",
+            "description",
+            "display_value",
+            "enabled",
+            "enum_options",
+            "enum_options.color",
+            "enum_options.enabled",
+            "enum_options.name",
+            "enum_value",
+            "enum_value.color",
+            "enum_value.enabled",
+            "enum_value.name",
+            "format",
+            "has_notifications_enabled",
+            "html_text_value",
+            "id_prefix",
+            "input_restrictions",
+            "is_formula_field",
+            "is_global_to_workspace",
+            "is_lookup_field",
+            "is_value_read_only",
+            "multi_enum_values",
+            "multi_enum_values.color",
+            "multi_enum_values.enabled",
+            "multi_enum_values.name",
+            "name",
+            "number_value",
+            "people_value",
+            "people_value.name",
+            "precision",
+            "privacy_setting",
+            "reference_value",
+            "reference_value.name",
+            "representation_type",
+            "resource_subtype",
+            "text_value",
+            "type"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

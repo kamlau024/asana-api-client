@@ -1,0 +1,149 @@
+{
+  "id": "createBudget",
+  "group": "Budgets",
+  "groupSlug": "budgets",
+  "label": "Create a budget",
+  "verb": "POST",
+  "path": "/budgets",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "budget_type",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "cost",
+          "time"
+        ],
+        "description": "The type of the budget, in \"cost\" or \"time\". The value of this property will dictate how the corresponding values for actual, estimate, and total are interpreted."
+      }
+    },
+    {
+      "name": "estimate",
+      "required": false,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "billable_status_filter",
+            "required": false,
+            "schema": {
+              "kind": "enum",
+              "options": [
+                "billable",
+                "non_billable",
+                "any"
+              ],
+              "description": "Billable status filter applied to the estimate when `source` is `tasks`. Ignored when `source` is `capacity_plans` or `none`. When not provided, defaults to `billable`."
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "schema": {
+              "kind": "enum",
+              "options": [
+                "none",
+                "tasks",
+                "capacity_plans"
+              ],
+              "description": "The data source for the estimate. `tasks`: use task-level estimated time attributed to the parent. `capacity_plans`: use capacity plan estimates attributed to the parent. `none`: disables the estimate; only valid when `enabled` is `false`. When `enabled` is `true`, `source` must not be `none`.",
+              "example": "tasks"
+            }
+          },
+          {
+            "name": "enabled",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Controls whether the estimate is displayed in the budget. This flag primarily affects UI presentation and the response payload. When `false` (and `source` is `none`), the estimate is hidden and the API response will return `value: null` and `units: null` for this field.",
+              "example": true
+            }
+          }
+        ],
+        "description": "Defines how the estimate portion of a budget is configured. This object controls whether the estimate is enabled, what data source it uses, and which tasks (by billable status) are included in calculating the estimate value. When disabled (enabled: false and source: none), the estimate is hidden and the API response will return `value: null` and `units: null` for this field."
+      }
+    },
+    {
+      "name": "actual",
+      "required": false,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "billable_status_filter",
+            "required": false,
+            "schema": {
+              "kind": "enum",
+              "options": [
+                "billable",
+                "non_billable",
+                "any"
+              ],
+              "description": "Billable status filter applied to time tracking entries contributing to the actual value. Determines which entries are included in aggregation. When not provided, defaults to `billable`.",
+              "example": "billable"
+            }
+          }
+        ],
+        "description": "Defines the configuration of the actual portion of a budget. The actual value represents aggregated time tracking data attributed to the budget’s parent. This object controls which time entries are included based on their billable status. When no entries match the selected filter, the value will be 0."
+      }
+    },
+    {
+      "name": "total",
+      "required": false,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "enabled",
+            "required": false,
+            "schema": {
+              "kind": "boolean",
+              "description": "Indicates whether the total value is active and should be displayed in the budget. This flag primarily affects UI presentation and the response payload.",
+              "example": true
+            }
+          },
+          {
+            "name": "value",
+            "required": false,
+            "schema": {
+              "kind": "number",
+              "integer": false,
+              "description": "The user-set value for the total budget. When `budget_type` is `time`, represents minutes. When `budget_type` is `cost`, represents the monetary amount in the domain's currency. This value is stored separately for each `budget_type`, so switching between types preserves each value.",
+              "example": 100
+            }
+          }
+        ],
+        "description": "Defines how the total portion of a budget is configured. The total represents a user-defined target value, not an aggregated one. This object specifies whether the total is displayed and the current value for the selected budget_type."
+      }
+    },
+    {
+      "name": "parent",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique ID of the parent object: project. Can only be set on create, immutable thereafter.",
+        "example": "181636"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a budget",
+  "action": "Create",
+  "object": "budget",
+  "description": "Creates a new budget.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

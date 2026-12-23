@@ -1,0 +1,39 @@
+{
+  "id": "getBudgets",
+  "group": "Budgets",
+  "groupSlug": "budgets",
+  "label": "Get all budgets",
+  "verb": "GET",
+  "path": "/budgets",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get all budgets",
+  "action": "Get",
+  "object": "all budgets",
+  "description": "Gets all budgets for a given *parent*. This will at most return a list of size 1 for a given *parent*.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "parent",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the budget's parent object. This currently can only be a `project`.",
+        "example": "1331"
+      }
+    }
+  ]
+}

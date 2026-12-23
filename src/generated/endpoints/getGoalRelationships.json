@@ -1,0 +1,102 @@
+{
+  "id": "getGoalRelationships",
+  "group": "Goal relationships",
+  "groupSlug": "goal-relationships",
+  "label": "Get goal relationships",
+  "verb": "GET",
+  "path": "/goal_relationships",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get goal relationships",
+  "action": "Get",
+  "object": "goal relationships",
+  "description": "Returns compact goal relationship records.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    },
+    {
+      "name": "supported_goal",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the supported goal in the goal relationship.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "resource_subtype",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "If provided, filter to goal relationships with a given resource_subtype.",
+        "example": "subgoal"
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "contribution_weight",
+            "offset",
+            "path",
+            "resource_subtype",
+            "supported_goal",
+            "supported_goal.name",
+            "supported_goal.owner",
+            "supported_goal.owner.name",
+            "supporting_resource",
+            "supporting_resource.name",
+            "supporting_resource.resource_subtype",
+            "uri"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "createSectionForProject",
+  "group": "Sections",
+  "groupSlug": "sections",
+  "label": "Create a section in a project",
+  "verb": "POST",
+  "path": "/projects/{project_gid}/sections",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "name",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The text to be displayed as the section name. This cannot be an empty string.",
+        "example": "Next Actions"
+      }
+    },
+    {
+      "name": "insert_before",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "An existing section within this project before which the added section should be inserted. Cannot be provided together with insert_after.",
+        "example": "86420"
+      }
+    },
+    {
+      "name": "insert_after",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "description": "An existing section within this project after which the added section should be inserted. Cannot be provided together with insert_before.",
+        "example": "987654"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Create a section in a project",
+  "action": "Create",
+  "object": "section in a project",
+  "description": "<b>Required scope: </b><code>projects:write</code>\n\nCreates a new section in a project.\nReturns the full record of the newly created section.",
+  "params": [
+    {
+      "name": "project_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the project.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "created_at",
+            "name",
+            "project",
+            "project.name",
+            "project.resource_subtype",
+            "projects",
+            "projects.name",
+            "projects.resource_subtype"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

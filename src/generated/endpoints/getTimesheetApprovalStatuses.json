@@ -1,0 +1,136 @@
+{
+  "id": "getTimesheetApprovalStatuses",
+  "group": "Timesheet approval statuses",
+  "groupSlug": "timesheet-approval-statuses",
+  "label": "Get multiple timesheet approval statuses",
+  "verb": "GET",
+  "path": "/timesheet_approval_statuses",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get multiple timesheet approval statuses",
+  "action": "Get",
+  "object": "multiple timesheet approval statuses",
+  "description": "<b>Required scope: </b><code>timesheet_approval_statuses:read</code>\n\nReturns a list of timesheet approval statuses filtered by workspace and optionally by user, date range, or approval status.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "workspace",
+      "in": "query",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the workspace.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "user",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the user to filter timesheet approval statuses by.",
+        "example": "67890"
+      }
+    },
+    {
+      "name": "from_date",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "format": "date",
+        "description": "The start date for filtering timesheet approval statuses.",
+        "example": "2025-11-01"
+      }
+    },
+    {
+      "name": "to_date",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "format": "date",
+        "description": "The end date for filtering timesheet approval statuses.",
+        "example": "2025-11-30"
+      }
+    },
+    {
+      "name": "approval_statuses",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Filter by approval status. Can be one or more of draft, submitted, approved, or rejected.",
+        "example": "draft"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "approval_status",
+            "created_at",
+            "end_date",
+            "offset",
+            "path",
+            "start_date",
+            "uri",
+            "user",
+            "user.name",
+            "workspace",
+            "workspace.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

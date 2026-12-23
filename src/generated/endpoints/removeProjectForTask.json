@@ -1,0 +1,49 @@
+{
+  "id": "removeProjectForTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Remove a project from a task",
+  "verb": "POST",
+  "path": "/tasks/{task_gid}/removeProject",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "project",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The project to remove the task from.",
+        "example": "13579"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Remove a project from a task",
+  "action": "Remove",
+  "object": "project from a task",
+  "description": "<b>Required scope: </b><code>tasks:write</code>\n\nRemoves the task from the specified project. The task will still exist in\nthe system, but it will not be in the project anymore.\n\nReturns an empty data block.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

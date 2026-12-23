@@ -1,0 +1,39 @@
+{
+  "id": "deleteTaskTemplate",
+  "group": "Task templates",
+  "groupSlug": "task-templates",
+  "label": "Delete a task template",
+  "verb": "DELETE",
+  "path": "/task_templates/{task_template_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete a task template",
+  "action": "Delete",
+  "object": "task template",
+  "description": "A specific, existing task template can be deleted by making a DELETE request on the URL for that task template. Returns an empty data record.",
+  "params": [
+    {
+      "name": "task_template_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the task template.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

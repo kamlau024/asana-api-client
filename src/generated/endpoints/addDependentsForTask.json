@@ -1,0 +1,66 @@
+{
+  "id": "addDependentsForTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Set dependents for a task",
+  "verb": "POST",
+  "path": "/tasks/{task_gid}/addDependents",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "dependents",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "string"
+        },
+        "description": "An array of task gids that are dependents of the given task."
+      }
+    },
+    {
+      "name": "dependency_type",
+      "required": false,
+      "schema": {
+        "kind": "enum",
+        "options": [
+          "finish_to_start",
+          "finish_to_finish",
+          "start_to_start",
+          "start_to_finish"
+        ],
+        "description": "The type to use for new dependencies created by this request. Existing dependencies keep their type, even when a different type is supplied.",
+        "example": "start_to_start"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Set dependents for a task",
+  "action": "Set",
+  "object": "dependents for a task",
+  "description": "<b>Required scope: </b><code>tasks:write</code>\n\nMarks a set of tasks as dependents of this task, if they are not already dependents. *A task can have at most 30 dependents and dependencies combined*.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

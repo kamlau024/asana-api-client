@@ -1,0 +1,49 @@
+{
+  "id": "removeSupportingRelationship",
+  "group": "Goal relationships",
+  "groupSlug": "goal-relationships",
+  "label": "Removes a supporting goal relationship",
+  "verb": "POST",
+  "path": "/goals/{goal_gid}/removeSupportingRelationship",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "supporting_resource",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The gid of the supporting resource to remove from the parent goal. Must be the gid of a goal, project, task, or portfolio.",
+        "example": "12345"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Removes a supporting goal relationship",
+  "action": "Remove",
+  "object": "supporting goal relationship",
+  "description": "Removes a goal relationship for a given parent goal.",
+  "params": [
+    {
+      "name": "goal_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the goal.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "createBatchRequest",
+  "group": "Batch API",
+  "groupSlug": "batch-api",
+  "label": "Submit parallel requests",
+  "verb": "POST",
+  "path": "/batch",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "actions",
+      "required": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "relative_path",
+              "required": true,
+              "schema": {
+                "kind": "string",
+                "description": "The path of the desired endpoint relative to the API’s base URL. Query parameters are not accepted here; put them in `data` instead.",
+                "example": "/tasks/123"
+              }
+            },
+            {
+              "name": "method",
+              "required": true,
+              "schema": {
+                "kind": "enum",
+                "options": [
+                  "get",
+                  "post",
+                  "put",
+                  "delete",
+                  "patch",
+                  "head"
+                ],
+                "description": "The HTTP method you wish to emulate for the action.",
+                "example": "get"
+              }
+            },
+            {
+              "name": "data",
+              "required": false,
+              "schema": {
+                "kind": "json",
+                "description": "For `GET` requests, this should be a map of query parameters you would have normally passed in the URL. Options and pagination are not accepted here; put them in `options` instead. For `POST`, `PATCH`, and `PUT` methods, this should be the content you would have normally put in the data field of the body.",
+                "example": {
+                  "assignee": "me",
+                  "workspace": "1337"
+                }
+              }
+            },
+            {
+              "name": "options",
+              "required": false,
+              "schema": {
+                "kind": "object",
+                "fields": [
+                  {
+                    "name": "limit",
+                    "required": false,
+                    "schema": {
+                      "kind": "number",
+                      "integer": true,
+                      "description": "Pagination limit for the request.",
+                      "example": 50
+                    }
+                  },
+                  {
+                    "name": "offset",
+                    "required": false,
+                    "schema": {
+                      "kind": "number",
+                      "integer": true,
+                      "description": "Pagination offset for the request.",
+                      "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+                    }
+                  },
+                  {
+                    "name": "fields",
+                    "required": false,
+                    "schema": {
+                      "kind": "array",
+                      "items": {
+                        "kind": "string"
+                      },
+                      "description": "The fields to retrieve in the request.",
+                      "example": [
+                        "name",
+                        "gid",
+                        "notes",
+                        "completed"
+                      ]
+                    }
+                  }
+                ],
+                "description": "Pagination (`limit` and `offset`) and output options (`fields` or `expand`) for the action. “Pretty” JSON output is not an available option on individual actions; if you want pretty output, specify that option on the parent request.",
+                "example": {
+                  "limit": 3,
+                  "fields": [
+                    "name",
+                    "notes",
+                    "completed"
+                  ]
+                }
+              }
+            }
+          ],
+          "description": "An action object for use in a batch request."
+        }
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Submit parallel requests",
+  "action": "Submit",
+  "object": "parallel requests",
+  "description": "Make multiple requests in parallel to Asana's API.",
+  "params": [
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "body",
+            "headers",
+            "status_code"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

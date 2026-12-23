@@ -1,0 +1,49 @@
+{
+  "id": "removeTagForTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Remove a tag from a task",
+  "verb": "POST",
+  "path": "/tasks/{task_gid}/removeTag",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "tag",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The tag's gid to remove from the task.",
+        "example": "13579"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Remove a tag from a task",
+  "action": "Remove",
+  "object": "tag from a task",
+  "description": "<b>Required scope: </b><code>tasks:write</code>\n\nRemoves a tag from a task. Returns an empty data block.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

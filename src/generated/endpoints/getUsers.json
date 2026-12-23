@@ -1,0 +1,131 @@
+{
+  "id": "getUsers",
+  "group": "Users",
+  "groupSlug": "users",
+  "label": "Get multiple users",
+  "verb": "GET",
+  "path": "/users",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get multiple users",
+  "action": "Get",
+  "object": "multiple users",
+  "description": "<b>Required scope: </b><code>users:read</code>\n\nReturns the user records for users accessible to the authenticated\nuser. Results are sorted by user ID.\n\nSpecify `workspace` or `team` to scope the results. If both are\nspecified, `team` takes precedence and the results contain the team's\nmembers.\n\nTo paginate with `limit`, you must specify `workspace` or `team`.\nOtherwise the request returns `400 Bad Request`.\n\nWithout `workspace`, `team` or `limit`, the request returns users from\nall workspaces and organizations the authenticated user belongs to.\nWhen the `cross_workspace_deprecation` change is enabled for the\nrequest, for example with the `Asana-Enable` header, and the\nauthenticated user belongs to more than one workspace, this request\nreturns `400 Bad Request` instead. Specify `workspace` or `team` to\navoid this.",
+  "params": [
+    {
+      "name": "workspace",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The workspace or organization ID to filter users on.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "team",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The team ID to filter users on.",
+        "example": "15627"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "number",
+        "integer": true,
+        "min": 1,
+        "max": 100,
+        "description": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+        "example": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+        "example": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "custom_fields",
+            "custom_fields.date_value",
+            "custom_fields.date_value.date",
+            "custom_fields.date_value.date_time",
+            "custom_fields.display_value",
+            "custom_fields.enabled",
+            "custom_fields.enum_options",
+            "custom_fields.enum_options.color",
+            "custom_fields.enum_options.enabled",
+            "custom_fields.enum_options.name",
+            "custom_fields.enum_value",
+            "custom_fields.enum_value.color",
+            "custom_fields.enum_value.enabled",
+            "custom_fields.enum_value.name",
+            "custom_fields.id_prefix",
+            "custom_fields.input_restrictions",
+            "custom_fields.is_formula_field",
+            "custom_fields.is_lookup_field",
+            "custom_fields.multi_enum_values",
+            "custom_fields.multi_enum_values.color",
+            "custom_fields.multi_enum_values.enabled",
+            "custom_fields.multi_enum_values.name",
+            "custom_fields.name",
+            "custom_fields.number_value",
+            "custom_fields.representation_type",
+            "custom_fields.text_value",
+            "custom_fields.type",
+            "email",
+            "name",
+            "offset",
+            "path",
+            "photo",
+            "photo.image_1024x1024",
+            "photo.image_128x128",
+            "photo.image_21x21",
+            "photo.image_27x27",
+            "photo.image_36x36",
+            "photo.image_60x60",
+            "uri",
+            "workspaces",
+            "workspaces.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

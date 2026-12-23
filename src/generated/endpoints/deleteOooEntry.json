@@ -1,0 +1,39 @@
+{
+  "id": "deleteOooEntry",
+  "group": "Ooo entries",
+  "groupSlug": "ooo-entries",
+  "label": "Delete an OOO entry",
+  "verb": "DELETE",
+  "path": "/ooo_entries/{ooo_entry_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete an OOO entry",
+  "action": "Delete",
+  "object": "OOO entry",
+  "description": "<b>Required scope: </b><code>ooo_entries:delete</code>\n\nA specific, existing OOO entry can be deleted by making a DELETE request on the URL for that OOO entry.\n\nReturns an empty data record.",
+  "params": [
+    {
+      "name": "ooo_entry_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the OOO entry.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

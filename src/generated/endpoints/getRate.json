@@ -1,0 +1,63 @@
+{
+  "id": "getRate",
+  "group": "Rates",
+  "groupSlug": "rates",
+  "label": "Get a rate",
+  "verb": "GET",
+  "path": "/rates/{rate_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Get a rate",
+  "action": "Get",
+  "object": "rate",
+  "description": "Returns the complete rate record for a single rate.",
+  "params": [
+    {
+      "name": "rate_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the rate.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "created_by",
+            "created_by.name",
+            "currency_code",
+            "parent",
+            "parent.name",
+            "parent.resource_subtype",
+            "rate",
+            "resource",
+            "resource.name"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

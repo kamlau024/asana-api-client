@@ -1,0 +1,74 @@
+{
+  "id": "updateGoalRelationship",
+  "group": "Goal relationships",
+  "groupSlug": "goal-relationships",
+  "label": "Update a goal relationship",
+  "verb": "PUT",
+  "path": "/goal_relationships/{goal_relationship_gid}",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "contribution_weight",
+      "required": false,
+      "schema": {
+        "kind": "number",
+        "integer": false,
+        "description": "The weight that the supporting resource's progress contributes to the supported goal's progress. This can be 0, 1, or any value in between.",
+        "example": 1
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Update a goal relationship",
+  "action": "Update",
+  "object": "goal relationship",
+  "description": "An existing goal relationship can be updated by making a PUT request on the URL for\nthat goal relationship. Only the fields provided in the `data` block will be updated;\nany unspecified fields will remain unchanged.\n\nReturns the complete updated goal relationship record.",
+  "params": [
+    {
+      "name": "goal_relationship_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the goal relationship.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    },
+    {
+      "name": "opt_fields",
+      "in": "query",
+      "required": false,
+      "explode": false,
+      "schema": {
+        "kind": "array",
+        "items": {
+          "kind": "enum",
+          "options": [
+            "contribution_weight",
+            "resource_subtype",
+            "supported_goal",
+            "supported_goal.name",
+            "supported_goal.owner",
+            "supported_goal.owner.name",
+            "supporting_resource",
+            "supporting_resource.name",
+            "supporting_resource.resource_subtype"
+          ]
+        },
+        "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields)."
+      }
+    }
+  ]
+}

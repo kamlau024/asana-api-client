@@ -1,0 +1,39 @@
+{
+  "id": "deleteAttachment",
+  "group": "Attachments",
+  "groupSlug": "attachments",
+  "label": "Delete an attachment",
+  "verb": "DELETE",
+  "path": "/attachments/{attachment_gid}",
+  "bodyKind": "none",
+  "body": [],
+  "deprecated": false,
+  "summary": "Delete an attachment",
+  "action": "Delete",
+  "object": "attachment",
+  "description": "<b>Required scope: </b><code>attachments:delete</code>\n\nDeletes a specific, existing attachment.\n\nReturns an empty data record.",
+  "params": [
+    {
+      "name": "attachment_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the attachment.",
+        "example": "12345"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

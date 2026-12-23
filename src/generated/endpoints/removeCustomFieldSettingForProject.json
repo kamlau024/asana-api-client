@@ -1,0 +1,49 @@
+{
+  "id": "removeCustomFieldSettingForProject",
+  "group": "Projects",
+  "groupSlug": "projects",
+  "label": "Remove a custom field from a project",
+  "verb": "POST",
+  "path": "/projects/{project_gid}/removeCustomFieldSetting",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "custom_field",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The custom field to remove from this portfolio.",
+        "example": "14916"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Remove a custom field from a project",
+  "action": "Remove",
+  "object": "custom field from a project",
+  "description": "<b>Required scope: </b><code>projects:write</code>\n\nRemoves a custom field setting from a project.",
+  "params": [
+    {
+      "name": "project_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "Globally unique identifier for the project.",
+        "example": "1331"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}

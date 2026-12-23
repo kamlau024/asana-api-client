@@ -1,0 +1,79 @@
+{
+  "id": "addProjectForTask",
+  "group": "Tasks",
+  "groupSlug": "tasks",
+  "label": "Add a project to a task",
+  "verb": "POST",
+  "path": "/tasks/{task_gid}/addProject",
+  "bodyKind": "json",
+  "body": [
+    {
+      "name": "project",
+      "required": true,
+      "schema": {
+        "kind": "string",
+        "description": "The project to add the task to.",
+        "example": "13579"
+      }
+    },
+    {
+      "name": "insert_after",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "A task in the project to insert the task after, or `null` to insert at the beginning of the list. When used with `section`, `null` will insert at the beginning of the specified section, otherwise the task must be in the specified section.",
+        "example": "124816"
+      }
+    },
+    {
+      "name": "insert_before",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "A task in the project to insert the task before, or `null` to insert at the end of the list. When used with `section`, `null` will insert at the end of the specified section, otherwise the task must be in the specified section.",
+        "example": "432134"
+      }
+    },
+    {
+      "name": "section",
+      "required": false,
+      "schema": {
+        "kind": "string",
+        "nullable": true,
+        "description": "A section in the project to insert the task into. The task will be inserted at the bottom of the section unless combined with `insert_before: null` (end of section) or `insert_after: null` (beginning of section). Can also be combined with non-null `insert_before` or `insert_after` to position relative to a task within the section.",
+        "example": "987654"
+      }
+    }
+  ],
+  "deprecated": false,
+  "summary": "Add a project to a task",
+  "action": "Add",
+  "object": "project to a task",
+  "description": "<b>Required scope: </b><code>tasks:write</code>\n\nAdds the task to the specified project, in the optional location\nspecified. If no location arguments are given, the task will be added to\nthe end of the project.\n\n`addProject` can also be used to reorder a task within a project or\nsection that already contains it.\n\n**Positioning the task:**\n- Use `insert_before` or `insert_after` with a task ID to position relative to another task\n- Use `section` alone to add the task to the end of a section\n- Use `section` with `insert_after: null` to add to the **beginning** of a section\n- Use `section` with `insert_before: null` to add to the **end** of a section\n- Use `section` with `insert_before` or `insert_after` (non-null) to position relative to a task within that section. The anchor task must be in the specified section.\n\nAt most one of `insert_before` or `insert_after` should be specified (both cannot be used together).\n\nA task can have at most 20 projects multi-homed to it.\n\nReturns an empty data block.",
+  "params": [
+    {
+      "name": "task_gid",
+      "in": "path",
+      "required": true,
+      "explode": true,
+      "schema": {
+        "kind": "string",
+        "description": "The task to operate on.",
+        "example": "321654"
+      }
+    },
+    {
+      "name": "opt_pretty",
+      "in": "query",
+      "required": false,
+      "explode": true,
+      "schema": {
+        "kind": "boolean",
+        "description": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+        "example": true
+      }
+    }
+  ]
+}
