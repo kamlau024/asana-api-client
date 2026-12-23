@@ -1,7 +1,8 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ToggleButton } from "@heroui/react";
+import { ChevronRight, Pin } from "lucide-react";
+import { type RefObject, useEffect, useRef } from "react";
 import { Button, Tree, TreeItem, TreeItemContent } from "react-aria-components";
 import { EndpointIcon, GroupIcon } from "@/components/common/ApiIcon";
 import { VerbChip } from "@/components/common/VerbChip";
@@ -13,21 +14,37 @@ const ROW =
   "hover:bg-surface-tertiary focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus";
 
 type Props = {
+  label: string;
   groups: Manifest["groups"];
   openGroups: string[];
   onOpenGroupsChange: (slugs: string[]) => void;
+  pinnedGroups: string[];
+  onPinnedChange: (slug: string, isPinned: boolean) => void;
+  /** The group just pinned or unpinned, until its new button has the focus. */
+  movedRef: RefObject<string | null>;
   currentId: string | null;
   onNavigate: () => void;
 };
 
 /** HeroUI has no tree, so this is React Aria's Tree wearing the HeroUI theme. */
-export function ApiTree({ groups, openGroups, onOpenGroupsChange, currentId, onNavigate }: Props) {
+export function ApiTree(props: Props) {
+  const {
+    label,
+    groups,
+    openGroups,
+    onOpenGroupsChange,
+    pinnedGroups,
+    onPinnedChange,
+    movedRef,
+    currentId,
+    onNavigate,
+  } = props;
   const toggle = (slug: string) =>
     onOpenGroupsChange(openGroups.includes(slug) ? openGroups.filter((s) => s !== slug) : [...openGroups, slug]);
 
   return (
     <Tree
-      aria-label="API Resources"
+      aria-label={label}
       className="flex flex-col gap-0.5 p-2 outline-none"
       expandedKeys={openGroups}
       onExpandedChange={(keys) => onOpenGroupsChange([...keys].map(String))}
@@ -48,6 +65,12 @@ export function ApiTree({ groups, openGroups, onOpenGroupsChange, currentId, onN
             <GroupIcon group={group.name} className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">{group.name}</span>
             <span className="text-xs text-muted tabular-nums">{group.endpoints.length}</span>
+            <PinButton
+              group={group}
+              isPinned={pinnedGroups.includes(group.slug)}
+              onChange={(isPinned) => onPinnedChange(group.slug, isPinned)}
+              movedRef={movedRef}
+            />
           </TreeItemContent>
           {group.endpoints.map((e) => (
             <EndpointItem key={e.id} endpoint={e} isCurrent={e.id === currentId} onNavigate={onNavigate} />
@@ -55,6 +78,44 @@ export function ApiTree({ groups, openGroups, onOpenGroupsChange, currentId, onN
         </TreeItem>
       ))}
     </Tree>
+  );
+}
+
+type PinProps = {
+  group: Manifest["groups"][number];
+  isPinned: boolean;
+  onChange: (isPinned: boolean) => void;
+  movedRef: Props["movedRef"];
+};
+
+function PinButton({ group, isPinned, onChange, movedRef }: PinProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (movedRef.current !== group.slug) return;
+    movedRef.current = null;
+    // With a mouse the list stays where it is, so that several groups can be pinned in a row.
+    // The row goes first, because a tree that gets the focus on a button would send it to its first row.
+    ref.current?.closest<HTMLElement>('[role="row"]')?.focus({ preventScroll: true });
+    ref.current?.focus({ preventScroll: true });
+    if (ref.current?.matches(":focus-visible")) ref.current.scrollIntoView({ block: "nearest" });
+  }, [group.slug, movedRef]);
+  return (
+    <ToggleButton
+      ref={ref}
+      isIconOnly
+      size="sm"
+      variant="ghost"
+      aria-label={`Pin ${group.name}`}
+      isSelected={isPinned}
+      onChange={(next) => {
+        // This tree must know it has lost the focus, or it takes it back when the group leaves.
+        ref.current?.blur();
+        onChange(next);
+      }}
+      className="group/pin -my-1 -mr-1 size-7 min-w-7 shrink-0"
+    >
+      <Pin className="size-3.5 text-muted group-data-selected/pin:fill-current group-data-selected/pin:text-foreground" />
+    </ToggleButton>
   );
 }
 

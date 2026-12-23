@@ -46,6 +46,13 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await seriousIssues(page)).toEqual([]);
     });
 
+    test("pinned groups have no serious accessibility issues", async ({ page }) => {
+      await open(page, "/");
+      await page.getByRole("button", { name: "Pin Jobs", exact: true }).click();
+      await expect(page.getByRole("region", { name: "Pinned" })).toBeVisible();
+      expect(await seriousIssues(page)).toEqual([]);
+    });
+
     test("the API totals popup has no serious accessibility issues", async ({ page }) => {
       await open(page, "/");
       await page.getByRole("button", { name: "About API Resources" }).click();

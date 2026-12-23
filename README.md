@@ -9,7 +9,7 @@ A web app for exploring the [Asana REST API](https://developers.asana.com/refere
 
 ## What it does
 
-- **Browse** every endpoint in a searchable tree, by name, path or verb.
+- **Browse** every endpoint in a searchable tree, by name, path or verb. Pin the groups you use most to keep them at the top.
 - **Fill in** each parameter with an input that suits its type: date pickers, searchable lists, on/off/not-set switches, nested groups, file uploads, or raw JSON for the whole body.
 - **Find IDs by name.** An input that needs the ID of a project, person, section or other object opens a picker that searches your Asana, so you never have to look an ID up on another page. You can still paste one.
 - **Send** the request and see the status code, response headers, request headers, request body and any error message from Asana.

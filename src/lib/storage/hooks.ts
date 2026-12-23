@@ -46,20 +46,23 @@ export function useToken() {
   return { token, ready, save, clear };
 }
 
-export type NavState = { width: number; collapsed: boolean; openGroups: string[] };
+export type NavState = { width: number; collapsed: boolean; openGroups: string[]; pinnedGroups: string[] };
 
 export const NAV_WIDTH = { min: 240, max: 560 };
-export const DEFAULT_NAV: NavState = { width: 320, collapsed: false, openGroups: [] };
+export const DEFAULT_NAV: NavState = { width: 320, collapsed: false, openGroups: [], pinnedGroups: [] };
 
 const clampWidth = (width: number) => Math.round(Math.min(NAV_WIDTH.max, Math.max(NAV_WIDTH.min, width)));
 
+const textList = (raw: unknown) => (Array.isArray(raw) ? raw.filter((item) => typeof item === "string") : []);
+
 const navStore = createStore<NavState>("localStorage", "nav", DEFAULT_NAV, (raw) => {
   if (!isRecord(raw)) return DEFAULT_NAV;
-  const { width, collapsed, openGroups } = raw;
+  const { width, collapsed, openGroups, pinnedGroups } = raw;
   return {
     width: typeof width === "number" ? clampWidth(width) : DEFAULT_NAV.width,
     collapsed: collapsed === true,
-    openGroups: Array.isArray(openGroups) ? openGroups.filter((g) => typeof g === "string") : [],
+    openGroups: textList(openGroups),
+    pinnedGroups: textList(pinnedGroups),
   };
 });
 

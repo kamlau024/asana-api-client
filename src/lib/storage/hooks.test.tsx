@@ -49,7 +49,7 @@ describe("useToken", () => {
 });
 
 describe("useNavState", () => {
-  test.each(["{broken", '"text"', "null", '{"width":"wide","openGroups":[1]}'])(
+  test.each(["{broken", '"text"', "null", '{"width":"wide","openGroups":[1],"pinnedGroups":"jobs"}'])(
     "falls back when storage holds %s",
     (raw) => {
       localStorage.setItem(`${PREFIX}nav`, raw);

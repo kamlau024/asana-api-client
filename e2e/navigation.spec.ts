@@ -51,3 +51,33 @@ test("pages carry security headers", async ({ request }) => {
   expect(headers["referrer-policy"]).toBe("no-referrer");
   expect(headers["x-content-type-options"]).toBe("nosniff");
 });
+
+test("pinned groups move to the top, survive a reload and can be cleared", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: "Pin Tasks", exact: true }).click();
+  await page.getByRole("button", { name: "Pin Jobs", exact: true }).click();
+  const pinned = page.getByRole("region", { name: "Pinned" });
+  await expect(pinned.getByRole("row")).toHaveText([/Jobs/, /Tasks/]);
+  await page.reload();
+  await expect(pinned.getByRole("row")).toHaveText([/Jobs/, /Tasks/]);
+  await pinned.getByRole("button", { name: "Pin Jobs" }).click();
+  await expect(pinned.getByRole("row")).toHaveText([/Tasks/]);
+  await pinned.getByRole("button", { name: "Clear pinned groups" }).click();
+  await expect(pinned).toBeHidden();
+  await expect(page.getByRole("button", { name: "Pin Tasks", exact: true })).toHaveAttribute("aria-pressed", "false");
+});
+
+test("pinning by keyboard keeps the focus on the group", async ({ page }) => {
+  await open(page, "/");
+  const pin = page.getByRole("button", { name: "Pin Agents", exact: true });
+  await page.getByRole("row", { name: /^Access requests/ }).focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowLeft");
+  await expect(pin).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("region", { name: "Pinned" }).getByRole("row")).toHaveCount(1);
+  await expect(pin).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("region", { name: "Pinned" })).toBeHidden();
+  await expect(pin).toBeFocused();
+});

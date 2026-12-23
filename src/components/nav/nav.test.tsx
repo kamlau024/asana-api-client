@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { location, router } from "../../../tests/navigation";
 import { Providers } from "@/components/shell/Providers";
+import { manifest } from "@/lib/spec/load";
 import { ApiNav } from "./ApiNav";
 import { ResizablePanel } from "./ResizablePanel";
 
@@ -126,6 +127,100 @@ describe("ApiNav", () => {
     expect(row(/Get access requests/)).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     expect(router.push).toHaveBeenCalledWith("/endpoints/access-requests/getAccessRequests", undefined);
+  });
+});
+
+describe("pinned groups", () => {
+  const pin = (name: string) => screen.getByRole("button", { name: `Pin ${name}` });
+  const section = () => screen.queryByRole("region", { name: "Pinned" });
+  const namesIn = (tree: string) =>
+    within(screen.getByRole("treegrid", { name: tree }))
+      .getAllByRole("row")
+      .map((r) => r.getAttribute("aria-label")!.split(",")[0]);
+
+  test("there is no section until something is pinned", () => {
+    renderNav();
+    expect(section()).toBeNull();
+    expect(pin("Jobs")).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("pinning moves groups to the top, in alphabetical order, without opening them", async () => {
+    renderNav();
+    for (const name of ["Tasks", "Jobs", "Projects"]) await userEvent.click(pin(name));
+    expect(namesIn("Pinned")).toEqual(["Jobs", "Projects", "Tasks"]);
+    expect(namesIn("API Resources")).toHaveLength(56);
+    expect(namesIn("API Resources")).not.toContain("Jobs");
+    const main = screen.getByRole("treegrid", { name: "API Resources" });
+    expect(section()!.compareDocumentPosition(main)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(pin("Jobs")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("the same button unpins, and the section goes with the last one", async () => {
+    renderNav();
+    await userEvent.click(pin("Tasks"));
+    await userEvent.click(pin("Jobs"));
+    await userEvent.click(pin("Tasks"));
+    expect(namesIn("Pinned")).toEqual(["Jobs"]);
+    await userEvent.click(pin("Jobs"));
+    expect(section()).toBeNull();
+    expect(namesIn("API Resources")).toHaveLength(59);
+    expect(namesIn("API Resources")).toEqual([...manifest.groups.map((g) => g.name)]);
+  });
+
+  test("Clear unpins them all", async () => {
+    renderNav();
+    await userEvent.click(pin("Tasks"));
+    await userEvent.click(pin("Jobs"));
+    await userEvent.click(within(section()!).getByRole("button", { name: "Clear pinned groups" }));
+    expect(section()).toBeNull();
+    expect(namesIn("API Resources")).toHaveLength(59);
+    expect(pin("Jobs")).toHaveFocus();
+  });
+
+  test("a group stays open or closed when it moves, and opens in either place", async () => {
+    renderNav();
+    await userEvent.click(row(/^Jobs/));
+    await userEvent.click(pin("Jobs"));
+    expect(within(section()!).getByRole("row", { name: /Get a job by id/ })).toBeInTheDocument();
+    await userEvent.click(row(/^Tasks,/));
+    expect(within(section()!).getAllByRole("row")).toHaveLength(2);
+    await userEvent.click(row(/^Jobs/));
+    expect(within(section()!).getAllByRole("row")).toHaveLength(1);
+    expect(row(/Get multiple tasks/)).toBeInTheDocument();
+  });
+
+  test("searching filters the pinned groups too", async () => {
+    renderNav();
+    await userEvent.click(pin("Jobs"));
+    await userEvent.click(search());
+    await userEvent.paste("getTaskForCustomID");
+    await waitFor(() => expect(section()).toBeNull());
+    await userEvent.clear(search());
+    await userEvent.paste("getJob");
+    await waitFor(() => expect(namesIn("Pinned")[0]).toBe("Jobs"));
+    expect(screen.queryByText(/No endpoints match/)).toBeNull();
+  });
+
+  test("they are remembered", async () => {
+    const { unmount } = renderNav();
+    await userEvent.click(pin("Jobs"));
+    unmount();
+    act(() => void window.dispatchEvent(new StorageEvent("storage", { key: null })));
+    renderNav();
+    expect(namesIn("Pinned")).toEqual(["Jobs"]);
+  });
+
+  test("work from the keyboard, and focus follows the group", async () => {
+    renderNav();
+    act(() => row(/^Jobs/).focus());
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(pin("Jobs")).toHaveFocus();
+    await userEvent.keyboard(" ");
+    expect(namesIn("Pinned")).toEqual(["Jobs"]);
+    expect(pin("Jobs")).toHaveFocus();
+    await userEvent.keyboard(" ");
+    expect(section()).toBeNull();
+    expect(pin("Jobs")).toHaveFocus();
   });
 });
 
