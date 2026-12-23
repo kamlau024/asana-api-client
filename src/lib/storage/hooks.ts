@@ -1,0 +1,90 @@
+"use client";
+
+import { useCallback, useSyncExternalStore } from "react";
+import type { JsonValue } from "@/lib/request/build";
+import { emptyForm, type FormValues } from "@/lib/request/form";
+import type { Endpoint } from "@/lib/spec/types";
+import { createStore, isRecord, type Store } from "./store";
+
+function useStore<T>(store: Store<T>): T {
+  return useSyncExternalStore(store.subscribe, store.get, store.getServer);
+}
+
+const noop = () => () => {};
+
+/** False while rendering on the server and during hydration. */
+export function useReady(): boolean {
+  return useSyncExternalStore(noop, () => true, () => false);
+}
+
+const tokenStore = createStore<string | null>("localStorage", "token", null, (raw) =>
+  typeof raw === "string" && raw.trim() ? raw.trim() : null,
+);
+
+export function useToken() {
+  const token = useStore(tokenStore);
+  const ready = useReady();
+  const save = useCallback((value: string) => tokenStore.set(value.trim() || null), []);
+  const clear = useCallback(() => tokenStore.set(null), []);
+  return { token, ready, save, clear };
+}
+
+export type NavState = { width: number; collapsed: boolean; openGroups: string[] };
+
+export const NAV_WIDTH = { min: 240, max: 560 };
+export const DEFAULT_NAV: NavState = { width: 320, collapsed: false, openGroups: [] };
+
+const clampWidth = (width: number) => Math.round(Math.min(NAV_WIDTH.max, Math.max(NAV_WIDTH.min, width)));
+
+const navStore = createStore<NavState>("localStorage", "nav", DEFAULT_NAV, (raw) => {
+  if (!isRecord(raw)) return DEFAULT_NAV;
+  const { width, collapsed, openGroups } = raw;
+  return {
+    width: typeof width === "number" ? clampWidth(width) : DEFAULT_NAV.width,
+    collapsed: collapsed === true,
+    openGroups: Array.isArray(openGroups) ? openGroups.filter((g) => typeof g === "string") : [],
+  };
+});
+
+export function useNavState(): [NavState, (patch: Partial<NavState>) => void] {
+  const state = useStore(navStore);
+  const update = useCallback((patch: Partial<NavState>) => {
+    const next = { ...navStore.get(), ...patch };
+    navStore.set({ ...next, width: clampWidth(next.width) });
+  }, []);
+  return [state, update];
+}
+
+const formStores = new Map<string, Store<FormValues>>();
+
+function formStore(endpoint: Endpoint): Store<FormValues> {
+  let store = formStores.get(endpoint.id);
+  if (!store) {
+    store = createStore("sessionStorage", `form:${endpoint.id}`, emptyForm(), (raw) => parseForm(raw, endpoint));
+    formStores.set(endpoint.id, store);
+  }
+  return store;
+}
+
+/** Keeps only values for inputs the endpoint still has. */
+function parseForm(raw: unknown, endpoint: Endpoint): FormValues {
+  if (!isRecord(raw)) return emptyForm();
+  const names = (where: "path" | "query") => endpoint.params.filter((p) => p.in === where).map((p) => p.name);
+  const pick = (value: unknown, allowed: string[]) =>
+    isRecord(value) ? Object.entries(value).filter(([key]) => allowed.includes(key)) : [];
+  return {
+    path: Object.fromEntries(
+      pick(raw.path, names("path")).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+    ),
+    query: Object.fromEntries(pick(raw.query, names("query"))) as Record<string, JsonValue>,
+    body: Object.fromEntries(pick(raw.body, endpoint.body.map((f) => f.name))) as Record<string, JsonValue>,
+    bodyJson: typeof raw.bodyJson === "string" ? raw.bodyJson : null,
+  };
+}
+
+export function useFormValues(endpoint: Endpoint): [FormValues, (values: FormValues) => void, () => void] {
+  const store = formStore(endpoint);
+  const values = useStore(store);
+  const reset = useCallback(() => store.set(store.getServer()), [store]);
+  return [values, store.set, reset];
+}
