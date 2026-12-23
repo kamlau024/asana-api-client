@@ -1,0 +1,12 @@
+Asana API Client
+Copyright 2026 Kam Lau
+
+This project includes the Asana OpenAPI specification:
+
+  File:     spec/asana_oas.yaml (unmodified)
+  Source:   https://github.com/Asana/openapi
+  License:  Apache License 2.0, see spec/LICENSE
+
+The files in src/generated are derived from that specification. They were
+changed: reorganized into one JSON file per endpoint, with parts this app does
+not use left out.
