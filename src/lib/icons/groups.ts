@@ -4,7 +4,7 @@ import {
   FileText, FolderCog, FolderKanban, Folders, Gauge, GitBranch, Handshake, HardDriveDownload, Heading, Headset,
   IdCard, KeyRound, Layers, LayoutTemplate, ListChecks, ListTodo, Loader, type LucideIcon, Megaphone, MessageSquare,
   Paperclip, Radio, Rocket, ScrollText, Shapes, SlidersHorizontal, Smile, Sparkles, SquareCheckBig, Table, Tag, Tags,
-  Target, TextSearch, Ticket, Timer, User, UserCheck, UserCog, Users, UsersRound, Webhook, Workflow, Zap,
+  Target, TextSearch, Ticket, Timer, User, UserCheck, UserCog, Users, UsersRound, Webhook, Workflow,
 } from "lucide-react";
 
 /** One icon per API group. A test fails if the spec gains a group without one. */
