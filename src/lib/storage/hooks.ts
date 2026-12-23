@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { clearLookups } from "@/lib/lookup/memory";
 import { asText, type JsonValue } from "@/lib/request/build";
 import { emptyForm, type FormValues } from "@/lib/request/form";
 import { conform } from "@/lib/request/schema-values";
@@ -25,6 +26,15 @@ export function useReady(): boolean {
 const tokenStore = createStore<string | null>("localStorage", "token", null, (raw) =>
   typeof raw === "string" && raw.trim() ? raw.trim() : null,
 );
+
+if (typeof window !== "undefined") {
+  let last = tokenStore.get();
+  // Another token can mean another account, whose names must not be mixed with this one's.
+  tokenStore.subscribe(() => {
+    if (tokenStore.get() !== last) clearLookups();
+    last = tokenStore.get();
+  });
+}
 
 export function useToken() {
   const token = useStore(tokenStore);
