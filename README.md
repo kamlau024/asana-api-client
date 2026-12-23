@@ -2,6 +2,10 @@
 
 A web app for exploring the [Asana REST API](https://developers.asana.com/reference/rest-api-reference). It has one test page for each of the 311 endpoints in Asana's OpenAPI spec, with an input for every parameter and a readable view of everything that comes back.
 
+**Try the demo: <https://asana-api-client.vercel.app>**
+
+You need your own Asana token. The demo stores it in your browser and sends it through the demo's server to Asana with each request; the server does not save or log it. If you would rather not send your token through someone else's server, [run the app yourself](#get-started).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/response-dark.png">
   <img alt="The Get multiple projects page, with its inputs on the left and the response shown as tables on the right" src=".github/images/response-light.png">
@@ -35,7 +39,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>, then follow the steps in [Use it](#use-it).
+Open <http://localhost:3000> (or the [demo](https://asana-api-client.vercel.app)), then follow the steps in [Use it](#use-it).
 
 > [!WARNING]
 > Requests run against your real Asana data. The app asks for confirmation before a `DELETE`, but not before other changes. Use a test workspace when you can.
