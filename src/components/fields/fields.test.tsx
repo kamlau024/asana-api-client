@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { JsonValue } from "@/lib/request/build";
 import type { FieldSchema } from "@/lib/spec/types";
 import { resetStorage, stubAsana } from "../../../tests/asana-stub";
-import { clearLookups, rememberParent } from "@/lib/lookup/memory";
+import { clearLookups, rememberNames, rememberParent } from "@/lib/lookup/memory";
 import { SchemaField } from "./SchemaField";
 
 /** Renders a field that keeps its own value, and reports the latest one. */
@@ -276,6 +276,21 @@ describe("custom fields", () => {
     expect(screen.getByRole("textbox", { name: "Value" })).toHaveValue("hello");
     await choose(user, /^Custom field/, /Effort/);
     expect(value()).toEqual({ "31": "hello" });
+  });
+
+  test("a saved option comes back as an option with its name", () => {
+    act(() => rememberNames([{ id: "40", name: "High" }]));
+    const { value } = setup(schema, { name: "custom_fields", value: { "30": "40" } });
+    expect(screen.getByRole("button", { name: /^Option/ })).toHaveTextContent("High");
+    expect(value()).toEqual({ "30": "40" });
+  });
+
+  test("switching text to an option keeps an ID, but not other text", async () => {
+    const { value, user } = setup(schema, { name: "custom_fields", value: { "30": "41", "31": "hello" } });
+    const [first, second] = screen.getAllByRole("radio", { name: "Option" });
+    await user.click(first);
+    await user.click(second);
+    expect(value()).toEqual({ "30": "41" });
   });
 
   test("rich text fields have no options, and other maps keep typed keys", async () => {

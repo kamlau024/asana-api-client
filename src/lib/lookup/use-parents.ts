@@ -39,12 +39,11 @@ export function useParents({ type, reference, given, token }: Options) {
     known[parent] = chosen[parent] ?? onPage ?? remembered[parent];
   }
 
-  const isIncomplete = !!type && missingParents(type, known).length > 0;
   const only = (parent: LookupType) => ({
     type: parent,
     known: { ...known },
     search: "",
-    isOpen: isIncomplete && chain.includes(parent) && !known[parent],
+    isOpen: chain.includes(parent) && !known[parent],
     token,
   });
   const names: Record<string, string> = {};
@@ -53,8 +52,15 @@ export function useParents({ type, reference, given, token }: Options) {
     known[parent] = choices[0].id;
     names[choices[0].id] = choices[0].name;
   };
-  settle("workspace", useLookup(only("workspace")));
-  settle("user_task_list", useLookup(only("user_task_list")));
+  const workspaces = useLookup(only("workspace"));
+  settle("workspace", workspaces);
+  const taskLists = useLookup(only("user_task_list"));
+  settle("user_task_list", taskLists);
+  const missing = type ? missingParents(type, known) : [];
+  // Matters only while it holds up the lookup itself.
+  const pending = missing.length
+    ? [workspaces, taskLists].find(({ status }) => status === "loading" || status === "error")
+    : undefined;
 
   const choose = (parent: LookupType, choice: Choice) => {
     rememberNames([choice]);
@@ -64,5 +70,5 @@ export function useParents({ type, reference, given, token }: Options) {
     setChosen({ ...chosen, ...Object.fromEntries(dropped), [parent]: choice.id });
   };
 
-  return { chain, known, names, missing: type ? missingParents(type, known) : [], choose };
+  return { chain, known, names, missing, pending, choose };
 }

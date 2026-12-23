@@ -72,6 +72,29 @@ export const choiceCache = {
 };
 
 /** Forgets everything that came from the account in use. */
+/** Which token this tab's names belong to: a fingerprint, so the token itself is not copied. */
+const owner = createStore<string | null>("sessionStorage", "lookup:owner", null, (raw) =>
+  typeof raw === "string" ? raw : null,
+);
+
+function fingerprint(token: string | null): string | null {
+  if (!token) return null;
+  let hash = 0;
+  for (const char of token) hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  return String(hash);
+}
+
+/**
+ * Forgets what this tab knows if it was learned with another token, which can mean another account.
+ * Storage outlives a closed page, so the token may have changed while no code was running to notice.
+ */
+export function claimLookups(token: string | null): void {
+  if (owner.get() === fingerprint(token)) return;
+  names.set(NOTHING);
+  parents.set(NOTHING);
+  owner.set(fingerprint(token));
+}
+
 export function clearLookups(): void {
   cache.clear();
   names.set(NOTHING);

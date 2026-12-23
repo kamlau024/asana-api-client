@@ -3,7 +3,9 @@
 import { Button, Disclosure, Input, Label, TextArea, TextField } from "@heroui/react";
 import { Plus, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
+import { useNames } from "@/lib/lookup/memory";
 import type { Reference } from "@/lib/lookup/types";
+import { isCompleteId } from "@/lib/lookup/words";
 import type { JsonValue } from "@/lib/request/build";
 import { placeholderFor } from "@/lib/request/placeholder";
 import { variantIndex } from "@/lib/request/schema-values";
@@ -67,7 +69,7 @@ const ROW_TYPES = [
   { id: "number", label: "Number" },
   { id: "json", label: "JSON" },
 ];
-const OPTION = { id: "option", label: "Option" };
+const OPTION = { id: "option" as const, label: "Option" };
 
 function toRow([key, value]: [string, JsonValue]): MapRow {
   if (typeof value === "string") return { key, type: "text", text: value };
@@ -96,7 +98,15 @@ export function KeyValueEditor(props: FieldProps & { keyRef?: Reference }) {
   const id = useId();
   // Rich text custom fields cannot be dropdowns.
   const types = keyRef && !props.field.name.startsWith("html_") ? [...ROW_TYPES, OPTION] : ROW_TYPES;
-  const [rows, setRows] = useState(() => Object.entries(asObject(props.value)).map(toRow));
+  const names = useNames();
+  const [rows, setRows] = useState(() =>
+    Object.entries(asObject(props.value))
+      .map(toRow)
+      // Only something chosen by name has a known name, so this text is an option's ID.
+      .map((row) =>
+        types.includes(OPTION) && row.type === "text" && names[row.text] ? { ...row, type: OPTION.id } : row,
+      ),
+  );
   const update = (next: MapRow[]) => {
     setRows(next);
     const entries = next.flatMap((row): [string, JsonValue][] => {
@@ -148,13 +158,13 @@ export function KeyValueEditor(props: FieldProps & { keyRef?: Reference }) {
                 label="Value type"
                 options={types}
                 value={row.type}
-                onChange={(type) =>
-                  // An option's ID means nothing as a typed value, nor the reverse.
-                  patch(i, {
-                    type: type as RowType,
-                    ...((type === "option") !== (row.type === "option") && { text: "" }),
-                  })
-                }
+                onChange={(type) => {
+                  // Typed text may already be an option's ID. Otherwise neither means anything as the other.
+                  const isKept =
+                    (type === "option") === (row.type === "option") ||
+                    (row.type === "text" && isCompleteId(row.text, false));
+                  patch(i, { type: type as RowType, ...(!isKept && { text: "" }) });
+                }}
               />
               <Button
                 isIconOnly

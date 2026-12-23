@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
+import { resetStorage } from "../../../tests/asana-stub";
 import { useToken } from "@/lib/storage/hooks";
 import { choiceCache, clearLookups, rememberNames, rememberParent, useNames, useRememberedParents } from "./memory";
 
@@ -8,8 +9,7 @@ const TOKEN = "asana-api-client:v1:token";
 
 beforeEach(() => {
   clearLookups();
-  localStorage.clear();
-  sessionStorage.clear();
+  resetStorage(null);
 });
 
 const name = (id: string) => renderHook(() => useNames()).result.current[id];
@@ -102,5 +102,42 @@ describe("when the token changes", () => {
     fill();
     act(() => t.save("old"));
     expect(remains()).toEqual(["Secret plan", { choices: [], next: null }, { workspace: "1", project: "5" }]);
+  });
+});
+
+describe("when a tab starts again", () => {
+  const start = async () => {
+    vi.resetModules();
+    await import("@/lib/storage/hooks");
+    const fresh = await import("./memory");
+    return {
+      names: renderHook(() => fresh.useNames()).result.current,
+      parents: renderHook(() => fresh.useRememberedParents()).result.current,
+    };
+  };
+  beforeEach(() => {
+    const t = token();
+    act(() => t.save("old"));
+    act(() => {
+      rememberNames([{ id: "1", name: "Secret plan" }]);
+      rememberParent("workspace", "1");
+      rememberParent("project", "5");
+    });
+  });
+
+  test("with the same token, it remembers", async () => {
+    expect(await start()).toEqual({ names: { "1": "Secret plan" }, parents: { workspace: "1", project: "5" } });
+  });
+
+  test("with a token replaced meanwhile, it keeps only what the new account chose", async () => {
+    localStorage.setItem(TOKEN, '"new"');
+    localStorage.setItem("asana-api-client:v1:lookup:workspace", '"2"');
+    expect(await start()).toEqual({ names: {}, parents: { workspace: "2" } });
+  });
+
+  test("the token itself is not copied", () => {
+    const t = token();
+    act(() => t.save("very-secret-token"));
+    expect(JSON.stringify({ ...sessionStorage })).not.toContain("very-secret-token");
   });
 });

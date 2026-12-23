@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { clearLookups } from "@/lib/lookup/memory";
+import { claimLookups, clearLookups } from "@/lib/lookup/memory";
 import { asText, type JsonValue } from "@/lib/request/build";
 import { emptyForm, type FormValues } from "@/lib/request/form";
 import { conform } from "@/lib/request/schema-values";
@@ -29,10 +29,12 @@ const tokenStore = createStore<string | null>("localStorage", "token", null, (ra
 
 if (typeof window !== "undefined") {
   let last = tokenStore.get();
+  claimLookups(last);
   // Another token can mean another account, whose names must not be mixed with this one's.
   tokenStore.subscribe(() => {
     if (tokenStore.get() !== last) clearLookups();
     last = tokenStore.get();
+    claimLookups(last);
   });
 }
 

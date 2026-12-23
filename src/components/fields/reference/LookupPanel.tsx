@@ -37,9 +37,11 @@ const ME: Choice = { id: "me", name: "Me" };
 export function LookupPanel(props: Props) {
   const { type, onTypeChange, reference, given, chosen, search, onSearchChange, typedIds, onChoose, onRemove } = props;
   const { token } = useToken();
-  const { chain, known, names, missing, choose } = useParents({ type, reference, given, token });
+  const { chain, known, names, missing, pending, choose } = useParents({ type, reference, given, token });
   const lookup = useLookup({ type: type ?? "job", known, search, isOpen: true, token });
-  const { status, choices, hasMore, isLoadingMore, error, source } = lookup;
+  const { status, choices, hasMore, isLoadingMore, source } = lookup;
+  // While a parent is being looked up, its progress or failure is what the user needs to know.
+  const shown = pending ?? lookup;
   const text = search.trim();
 
   const options: Option[] = [];
@@ -115,21 +117,21 @@ export function LookupPanel(props: Props) {
             </>
           ) : !type ? (
             "Choose a type to see its names."
-          ) : missing.length ? (
+          ) : missing.length && !pending ? (
             `Choose ${withArticle(labelOf(missing[0]))} to see its ${plural(labelOf(type))}.`
-          ) : status === "loading" ? (
+          ) : shown.status === "loading" ? (
             <span className="flex items-center gap-2">
               <Spinner size="sm" /> Loading…
             </span>
-          ) : status === "ready" ? (
+          ) : shown.status === "ready" ? (
             summary(type, choices.length, hasMore, text)
           ) : null}
         </div>
-        {error && (
+        {shown.error && (
           <div role="alert" className="flex flex-wrap items-center gap-2 text-sm font-medium text-danger">
-            <span className="min-w-0 break-words">{error}</span>
-            {status === "error" && (
-              <Button size="sm" variant="outline" onPress={lookup.refresh}>
+            <span className="min-w-0 break-words">{shown.error}</span>
+            {shown.status === "error" && (
+              <Button size="sm" variant="outline" onPress={shown.refresh}>
                 Try again
               </Button>
             )}

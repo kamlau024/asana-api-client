@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { failure, queryOf, resetStorage, stubAsana } from "../../../../tests/asana-stub";
 import { EndpointView } from "@/components/endpoint/EndpointView";
 import { clearLookups, rememberParent } from "@/lib/lookup/memory";
@@ -165,4 +165,52 @@ test("resetting the inputs empties the picker", async () => {
   await paste("project", "55");
   await user.click(screen.getByRole("button", { name: "Reset inputs" }));
   expect(input("project")).not.toHaveTextContent("55");
+});
+
+describe("with a single workspace", () => {
+  const single = { getWorkspaces: () => workspaces.slice(0, 1) };
+
+  test("it stays chosen once a project is, also when the picker opens again", async () => {
+    const { user, input, parent, pick } = await show("getTasks", single);
+    await user.click(input("section"));
+    await pick("Project", /project in 1/);
+    await screen.findByRole("option", { name: /Doing 10/ });
+    expect(await parent("Workspace")).toHaveTextContent("Acme");
+    await user.keyboard("{Escape}{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await user.click(input("section"));
+    await waitFor(async () => expect(await parent("Workspace")).toHaveTextContent("Acme"));
+    expect(await parent("Project")).toBeEnabled();
+  });
+
+  test("a project Asana rejects can be changed", async () => {
+    const { user, input, paste, pick } = await show("getTasks", single);
+    await paste("project", "404");
+    await user.click(input("section"));
+    await screen.findByRole("alert");
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Project:/ })).toBeEnabled());
+    await pick("Project", /project in 1/);
+    await screen.findByRole("option", { name: /Doing 10/ });
+  });
+});
+
+test("says why workspaces cannot be listed, and tries again", async () => {
+  let isRefused = true;
+  const { user, input } = await show("getTasks", {
+    getWorkspaces: () => (isRefused ? failure(401, "Unauthorized", "Bad token") : workspaces.slice(0, 1)),
+  });
+  await user.click(input("project"));
+  expect(await screen.findByRole("alert")).toHaveTextContent("401 Unauthorized: Bad token");
+  isRefused = false;
+  await user.click(screen.getByRole("button", { name: "Try again" }));
+  await screen.findByRole("option", { name: /project in 1/ });
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
+test("says it is loading, not that a choice is needed, while workspaces load", async () => {
+  const { user, input } = await show("getTasks");
+  vi.stubGlobal("fetch", () => new Promise(() => {}));
+  await user.click(input("project"));
+  expect(await screen.findByText("Loading…")).toBeInTheDocument();
+  expect(screen.queryByText(/Choose a workspace/)).toBeNull();
 });
