@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { location, router } from "../../../tests/navigation";
@@ -33,12 +33,45 @@ describe("ApiNav", () => {
     expect(rows()).toHaveLength(59);
   });
 
-  test("expands and collapses every group", async () => {
+  test("one button expands every group, then collapses them", async () => {
     renderNav();
     await userEvent.click(screen.getByRole("button", { name: "Expand all" }));
     expect(rows()).toHaveLength(59 + 311);
+    expect(screen.queryByRole("button", { name: "Expand all" })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Collapse all" }));
     expect(rows()).toHaveLength(59);
+    expect(screen.getByRole("button", { name: "Expand all" })).toHaveFocus();
+  });
+
+  test("the button expands the rest when only some groups are open", async () => {
+    renderNav();
+    await userEvent.click(row(/^Jobs/));
+    await userEvent.click(screen.getByRole("button", { name: "Expand all" }));
+    expect(rows()).toHaveLength(59 + 311);
+  });
+
+  test("while searching, the button works on the matches", async () => {
+    renderNav();
+    await userEvent.click(search());
+    await userEvent.paste("getTaskForCustomID");
+    await waitFor(() => expect(rows()).toHaveLength(2));
+    await userEvent.click(screen.getByRole("button", { name: "Collapse all" }));
+    expect(rows()).toHaveLength(1);
+    await userEvent.click(screen.getByRole("button", { name: "Expand all" }));
+    expect(rows()).toHaveLength(2);
+  });
+
+  test("the info button shows the totals for the whole API, also while searching", async () => {
+    renderNav();
+    await userEvent.click(search());
+    await userEvent.paste("getTaskForCustomID");
+    await userEvent.click(screen.getByRole("button", { name: "About API Resources" }));
+    const popup = await screen.findByRole("dialog", { name: "API Resources" });
+    const total = (name: string) => within(popup).getByText(name).nextElementSibling;
+    expect(total("Groups")).toHaveTextContent(/^59$/);
+    expect(total("Endpoints")).toHaveTextContent(/^311$/);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   test("clicking a group opens it, and clicking an endpoint goes to its page", async () => {

@@ -1,6 +1,7 @@
-import { Card } from "@heroui/react";
+import { Card, Link } from "@heroui/react";
 import type { Metadata } from "next";
 import { TokenForm } from "@/components/settings/TokenForm";
+import { SPEC_FILE, SPEC_PAGE } from "@/lib/spec/source";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -26,6 +27,25 @@ export default function SettingsPage() {
         </Card.Header>
         <Card.Content>
           <TokenForm />
+        </Card.Content>
+      </Card>
+      <Card>
+        <Card.Header>
+          <Card.Title>OpenAPI spec</Card.Title>
+          <Card.Description>
+            Every test page here is generated from the OpenAPI spec that Asana publishes. These links open the latest
+            version, which can be newer than the one this app was built from.
+          </Card.Description>
+        </Card.Header>
+        <Card.Content className="flex flex-row flex-wrap gap-x-6 gap-y-2 text-sm">
+          <Link href={SPEC_PAGE} target="_blank" rel="noreferrer">
+            View on GitHub
+            <Link.Icon />
+          </Link>
+          <Link href={SPEC_FILE} target="_blank" rel="noreferrer">
+            Open the YAML file
+            <Link.Icon />
+          </Link>
         </Card.Content>
       </Card>
     </div>

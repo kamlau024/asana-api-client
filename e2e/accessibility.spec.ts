@@ -46,6 +46,13 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await seriousIssues(page)).toEqual([]);
     });
 
+    test("the API totals popup has no serious accessibility issues", async ({ page }) => {
+      await open(page, "/");
+      await page.getByRole("button", { name: "About API Resources" }).click();
+      await expect(page.getByRole("dialog", { name: "API Resources" })).toContainText("311");
+      expect(await seriousIssues(page)).toEqual([]);
+    });
+
     test("an open picker has no serious accessibility issues", async ({ page }) => {
       await saveToken(page);
       await open(page, "/endpoints/tasks/getTasks");

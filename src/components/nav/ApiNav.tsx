@@ -8,9 +8,8 @@ import { FilterInput } from "@/components/common/FilterInput";
 import { findEndpoint, manifest } from "@/lib/spec/load";
 import { filterManifest } from "@/lib/spec/search";
 import { useNavState, useReady } from "@/lib/storage/hooks";
+import { ApiTotals } from "./ApiTotals";
 import { ApiTree } from "./ApiTree";
-
-const ALL_GROUPS = manifest.groups.map((g) => g.slug);
 
 export function ApiNav({ onNavigate }: { onNavigate: () => void }) {
   const [{ openGroups }, updateNav] = useNavState();
@@ -35,6 +34,7 @@ export function ApiNav({ onNavigate }: { onNavigate: () => void }) {
 
   const found = groups.map((g) => g.slug);
   const open = isSearching ? found.filter((slug) => !closedInSearch.includes(slug)) : openGroups;
+  const isAllOpen = found.length > 0 && found.every((slug) => open.includes(slug));
   const setOpen = (slugs: string[]) => {
     if (isSearching) setClosedInSearch(found.filter((slug) => !slugs.includes(slug)));
     else updateNav({ openGroups: slugs });
@@ -44,12 +44,18 @@ export function ApiNav({ onNavigate }: { onNavigate: () => void }) {
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex flex-col gap-2 border-b border-separator p-3">
         <div className="flex items-center gap-1">
-          <h2 className="mr-auto text-sm font-semibold">API Resources</h2>
-          <Button isIconOnly size="sm" variant="ghost" aria-label="Expand all" onPress={() => setOpen(ALL_GROUPS)}>
-            <ChevronsUpDown />
-          </Button>
-          <Button isIconOnly size="sm" variant="ghost" aria-label="Collapse all" onPress={() => setOpen([])}>
-            <ChevronsDownUp />
+          <h2 className="text-sm font-semibold">API Resources</h2>
+          <ApiTotals />
+          <Button
+            isIconOnly
+            size="sm"
+            variant="ghost"
+            className="ml-auto"
+            isDisabled={!found.length}
+            aria-label={isAllOpen ? "Collapse all" : "Expand all"}
+            onPress={() => setOpen(isAllOpen ? [] : found)}
+          >
+            {isAllOpen ? <ChevronsDownUp /> : <ChevronsUpDown />}
           </Button>
         </div>
         <FilterInput

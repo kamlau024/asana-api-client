@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { TokenNotice } from "@/components/common/TokenNotice";
 import type { RelayResult } from "@/lib/relay/contract";
+import SettingsPage from "@/app/settings/page";
 import { TokenForm } from "./TokenForm";
 
 const KEY = "asana-api-client:v1:token";
@@ -99,4 +100,18 @@ test("TokenNotice points to Settings only while no token is saved", async () => 
   localStorage.setItem(KEY, '"tok"');
   reread();
   await waitFor(() => expect(screen.queryByRole("link")).not.toBeInTheDocument());
+});
+
+test("the Settings page links to the OpenAPI spec, in a new tab", () => {
+  render(<SettingsPage />);
+  expect(screen.getByText("OpenAPI spec")).toBeInTheDocument();
+  const file = "Asana/openapi/";
+  for (const [name, href] of [
+    [/View on GitHub/, `https://github.com/${file}blob/master/defs/asana_oas.yaml`],
+    [/Open the YAML file/, `https://raw.githubusercontent.com/${file}master/defs/asana_oas.yaml`],
+  ] as const) {
+    const link = screen.getByRole("link", { name });
+    expect(link).toHaveAttribute("href", href);
+    expect(link).toHaveAttribute("target", "_blank");
+  }
 });
