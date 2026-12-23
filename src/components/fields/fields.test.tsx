@@ -147,6 +147,21 @@ describe("lists", () => {
   });
 });
 
+test("removing a group keeps the right text in the groups that remain", async () => {
+  const { value, user } = setup({
+    kind: "array",
+    items: { kind: "object", fields: [{ name: "data", required: false, schema: { kind: "json" } }] },
+  });
+  for (const who of ["FIRST", "SECOND"]) {
+    await user.click(screen.getByRole("button", { name: /Add/ }));
+    await user.click(screen.getAllByRole("textbox").at(-1)!);
+    await user.paste(`{"who":"${who}"}`);
+  }
+  await user.click(screen.getByRole("button", { name: "Remove item 1" }));
+  expect(value()).toEqual([{ data: { who: "SECOND" } }]);
+  expect(screen.getByRole("textbox")).toHaveValue('{"who":"SECOND"}');
+});
+
 describe("objects", () => {
   test("nested fields update one property", async () => {
     const { value, user } = setup(

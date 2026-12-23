@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { JsonValue } from "@/lib/request/build";
+import { asText, type JsonValue } from "@/lib/request/build";
 import { emptyForm, type FormValues } from "@/lib/request/form";
-import type { Endpoint } from "@/lib/spec/types";
+import { conform } from "@/lib/request/schema-values";
+import type { Endpoint, Field } from "@/lib/spec/types";
 import { createStore, isRecord, type Store } from "./store";
 
 function useStore<T>(store: Store<T>): T {
@@ -70,23 +71,22 @@ function formStore(endpoint: Endpoint): Store<FormValues> {
   return store;
 }
 
-/** Keeps only values for inputs the endpoint still has. */
+/** Keeps only values that still fit an input of the endpoint. */
 function parseForm(raw: unknown, endpoint: Endpoint): FormValues {
   if (!isRecord(raw)) return emptyForm();
-  const names = (where: "path" | "query") => endpoint.params.filter((p) => p.in === where).map((p) => p.name);
-  const pick = (value: unknown, allowed: string[]) =>
-    isRecord(value) ? Object.entries(value).filter(([key]) => allowed.includes(key)) : [];
+  const pick = (saved: unknown, fields: Field[]) =>
+    (conform({ kind: "object", fields }, saved as JsonValue) ?? {}) as Record<string, JsonValue>;
+  const path = pick(
+    raw.path,
+    endpoint.params.filter((p) => p.in === "path"),
+  );
   return {
-    path: Object.fromEntries(
-      pick(raw.path, names("path")).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+    path: Object.fromEntries(Object.entries(path).map(([name, value]) => [name, asText(value)])),
+    query: pick(
+      raw.query,
+      endpoint.params.filter((p) => p.in === "query"),
     ),
-    query: Object.fromEntries(pick(raw.query, names("query"))) as Record<string, JsonValue>,
-    body: Object.fromEntries(
-      pick(
-        raw.body,
-        endpoint.body.map((f) => f.name),
-      ),
-    ) as Record<string, JsonValue>,
+    body: pick(raw.body, endpoint.body),
     bodyJson: typeof raw.bodyJson === "string" ? raw.bodyJson : null,
   };
 }

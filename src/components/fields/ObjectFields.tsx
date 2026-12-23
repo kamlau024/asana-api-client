@@ -5,6 +5,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import type { JsonValue } from "@/lib/request/build";
 import { placeholderFor } from "@/lib/request/placeholder";
+import { variantIndex } from "@/lib/request/schema-values";
 import type { Field, FieldSchema } from "@/lib/spec/types";
 import { ChoiceGroup } from "./ChoiceGroup";
 import { FieldGroup, FieldHelp, FieldName, FieldProblem, fieldId, type FieldProps } from "./FieldParts";
@@ -153,18 +154,10 @@ export function KeyValueEditor(props: FieldProps) {
   );
 }
 
-function fits(schema: FieldSchema, value: JsonValue): boolean {
-  if (schema.kind === "string") return typeof value === "string";
-  if (schema.kind === "object") return typeof value === "object" && value !== null && !Array.isArray(value);
-  return false;
-}
-
 /** Choose one of several shapes, then fill it in. */
 export function OneOfField(props: FieldProps & { variants: { label: string; schema: FieldSchema }[] }) {
   const { field, value, onChange, variants, idPrefix } = props;
-  const [chosen, setChosen] = useState(() =>
-    Math.max(0, value === undefined ? 0 : variants.findIndex((v) => fits(v.schema, value))),
-  );
+  const [chosen, setChosen] = useState(() => Math.max(0, value === undefined ? 0 : variantIndex(variants, value)));
   return (
     <FieldGroup {...props}>
       <ChoiceGroup

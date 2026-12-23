@@ -85,4 +85,29 @@ describe("useFormValues", () => {
     act(() => result.current[2]());
     expect(result.current[0]).toEqual(emptyForm());
   });
+
+  test("drops saved values that no longer fit their input", () => {
+    const e = makeEndpoint({
+      id: "formShapes",
+      params: [
+        {
+          name: "opt_fields",
+          required: false,
+          in: "query",
+          explode: false,
+          schema: { kind: "array", items: { kind: "enum", options: ["name"] } },
+        },
+      ],
+      body: [text("name"), { name: "due_on", required: false, schema: { kind: "string", format: "date" } }],
+    });
+    sessionStorage.setItem(
+      `${PREFIX}form:formShapes`,
+      JSON.stringify({ path: {}, query: { opt_fields: ["name", "name"] }, body: { name: 5, due_on: "nope" } }),
+    );
+    reread();
+    expect(renderHook(() => useFormValues(e)).result.current[0]).toEqual({
+      ...emptyForm(),
+      query: { opt_fields: ["name"] },
+    });
+  });
 });

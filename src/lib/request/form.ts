@@ -1,5 +1,6 @@
 import type { Endpoint } from "@/lib/spec/types";
 import { asText, type JsonValue, type RequestInput } from "./build";
+import { prune } from "./schema-values";
 
 export type FormValues = {
   path: Record<string, string>;
@@ -27,7 +28,7 @@ export function toRequestInput(endpoint: Endpoint, values: FormValues): FormResu
       else errors.push(`Enter a value for ${param.name}. It is part of the URL.`);
       continue;
     }
-    const value = prune(values.query[param.name]);
+    const value = prune(param.schema, values.query[param.name]);
     if (value === undefined) {
       if (param.required) warnings.push(missing(param.name));
     } else if (!Array.isArray(value)) {
@@ -51,7 +52,7 @@ export function toRequestInput(endpoint: Endpoint, values: FormValues): FormResu
     return { input, errors, warnings };
   }
 
-  const fields = bodyFromForm(values.body);
+  const fields = bodyFromForm(endpoint, values.body);
   for (const { name, required } of endpoint.body) {
     if (required && !(name in fields)) warnings.push(missing(name));
   }
@@ -59,23 +60,8 @@ export function toRequestInput(endpoint: Endpoint, values: FormValues): FormResu
   return { input, errors, warnings };
 }
 
-export function bodyFromForm(body: FormValues["body"]): Record<string, JsonValue> {
-  return (prune(body) as Record<string, JsonValue> | undefined) ?? {};
+export function bodyFromForm(endpoint: Endpoint, body: FormValues["body"]): Record<string, JsonValue> {
+  return (prune({ kind: "object", fields: endpoint.body }, body) as Record<string, JsonValue> | undefined) ?? {};
 }
 
 const missing = (name: string) => `${name} is required by Asana. You can still send the request without it.`;
-
-/** Removes everything the user left blank. `0` and `false` are real values and stay. */
-function prune(value: JsonValue | Record<string, JsonValue | undefined> | undefined): JsonValue | undefined {
-  if (value === undefined || value === "") return undefined;
-  if (typeof value !== "object" || value === null) return value;
-  if (Array.isArray(value)) {
-    const items = value.map(prune).filter((v) => v !== undefined);
-    return items.length ? items : undefined;
-  }
-  const entries = Object.entries(value).flatMap(([key, v]) => {
-    const kept = prune(v);
-    return kept === undefined ? [] : [[key, kept] as const];
-  });
-  return entries.length ? Object.fromEntries(entries) : undefined;
-}

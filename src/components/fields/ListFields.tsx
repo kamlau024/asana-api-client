@@ -103,12 +103,14 @@ function ChosenTags({ label, values, onChange }: { label: string; values: string
 export function RepeatableGroup(props: FieldProps & { items: FieldSchema }) {
   const { field, value, onChange, items: schema, idPrefix } = props;
   const items = Array.isArray(value) ? value : [];
+  // Inputs inside an item can hold text of their own, so each item needs an identity that outlives its position.
+  const [ids, setIds] = useState(() => items.map((_, i) => i));
   const replace = (index: number, next: JsonValue | undefined) =>
     onChange(items.map((item, i) => (i === index ? (next ?? {}) : item)));
   return (
     <FieldGroup {...props}>
       {items.map((item, i) => (
-        <div key={i} className="flex items-start gap-2 rounded-xl border border-border p-3">
+        <div key={ids[i]} className="flex items-start gap-2 rounded-xl border border-border p-3">
           <div className="min-w-0 flex-1">
             <SchemaField
               field={{ name: `item ${i + 1}`, required: true, schema: { ...schema, description: undefined } }}
@@ -122,13 +124,23 @@ export function RepeatableGroup(props: FieldProps & { items: FieldSchema }) {
             size="sm"
             variant="ghost"
             aria-label={`Remove item ${i + 1}`}
-            onPress={() => onChange(orUnset(items.filter((_, other) => other !== i)))}
+            onPress={() => {
+              setIds(ids.filter((_, other) => other !== i));
+              onChange(orUnset(items.filter((_, other) => other !== i)));
+            }}
           >
             <Trash2 />
           </Button>
         </div>
       ))}
-      <Button size="sm" variant="outline" onPress={() => onChange([...items, {}])}>
+      <Button
+        size="sm"
+        variant="outline"
+        onPress={() => {
+          setIds([...ids, Math.max(-1, ...ids) + 1]);
+          onChange([...items, {}]);
+        }}
+      >
         <Plus /> Add item
       </Button>
     </FieldGroup>

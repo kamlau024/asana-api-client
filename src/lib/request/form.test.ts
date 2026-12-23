@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { makeEndpoint, text } from "../../../tests/endpoints";
-import type { Param } from "@/lib/spec/types";
+import type { FieldSchema, Param } from "@/lib/spec/types";
 import { emptyForm, toRequestInput } from "./form";
 
 const param = (name: string, over: Partial<Param> = {}): Param => ({
@@ -16,7 +16,7 @@ describe("toRequestInput", () => {
     const e = makeEndpoint({
       verb: "GET",
       bodyKind: "none",
-      params: ["limit", "completed", "a", "b", "c"].map((n) => param(n)),
+      params: [...["limit", "completed", "a", "b"].map((n) => param(n)), { ...list(true), name: "c" }],
     });
     const { input } = toRequestInput(e, {
       ...emptyForm(),
@@ -42,13 +42,30 @@ describe("toRequestInput", () => {
     ]);
   });
 
-  test("wraps the body in data and prunes empty values at every depth", () => {
-    const e = makeEndpoint({ body: ["name", "done", "size", "nested", "tags"].map((n) => text(n)) });
+  test("wraps the body in data and leaves out blank inputs at every depth", () => {
+    const inner: FieldSchema = { kind: "object", fields: [text("z")] };
+    const e = makeEndpoint({
+      body: [
+        ...["name", "done", "size"].map((n) => text(n)),
+        {
+          name: "nested",
+          required: false,
+          schema: { kind: "object", fields: [text("x"), { ...text("y"), schema: inner }] },
+        },
+        { name: "tags", required: false, schema: { kind: "array", items: { kind: "string" } } },
+      ],
+    });
     const { input } = toRequestInput(e, {
       ...emptyForm(),
-      body: { name: "A", done: false, size: 0, nested: { x: "", y: { z: [] } }, tags: ["", "t"] },
+      body: { name: "A", done: false, size: 0, nested: { x: "", y: { z: "" } }, tags: ["", "t"] },
     });
     expect(input.body).toEqual({ data: { name: "A", done: false, size: 0, tags: ["t"] } });
+  });
+
+  test("an empty list in a custom field is sent, because it clears the field", () => {
+    const e = makeEndpoint({ body: [{ name: "custom_fields", required: false, schema: { kind: "map" } }] });
+    const { input } = toRequestInput(e, { ...emptyForm(), body: { custom_fields: { "123": [] } } });
+    expect(input.body).toEqual({ data: { custom_fields: { "123": [] } } });
   });
 
   test("a JSON endpoint with nothing filled in still sends an envelope", () => {

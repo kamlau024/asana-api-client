@@ -36,7 +36,7 @@ export function BodyEditor(props: Props) {
   if (endpoint.bodyKind === "multipart") return <BodyFields {...props} />;
 
   const { bodyJson } = values;
-  const text = bodyJson ?? JSON.stringify({ data: bodyFromForm(values.body) }, null, 2);
+  const text = bodyJson ?? JSON.stringify({ data: bodyFromForm(endpoint, values.body) }, null, 2);
   const useForm = (
     <Button size="sm" variant="outline" onPress={() => onChange({ ...values, bodyJson: null })}>
       Use the form instead
