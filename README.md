@@ -63,13 +63,13 @@ flowchart LR
     data --> relay[Relay]
 ```
 
-| Folder | Contents |
-| --- | --- |
-| `scripts/` | Downloads the spec and turns it into page data |
-| `src/lib/` | Logic without any interface: building requests, the relay, response tables, storage |
-| `src/components/` | Reusable components built on [HeroUI](https://heroui.com) |
-| `src/app/` | Next.js routes |
-| `e2e/`, `tests/` | Browser tests, and a local stand-in for Asana |
+| Folder            | Contents                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `scripts/`        | Downloads the spec and turns it into page data                                      |
+| `src/lib/`        | Logic without any interface: building requests, the relay, response tables, storage |
+| `src/components/` | Reusable components built on [HeroUI](https://heroui.com)                           |
+| `src/app/`        | Next.js routes                                                                      |
+| `e2e/`, `tests/`  | Browser tests, and a local stand-in for Asana                                       |
 
 ## Your token
 
