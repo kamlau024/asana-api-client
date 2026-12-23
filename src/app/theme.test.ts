@@ -5,7 +5,9 @@ const css = readFileSync("src/app/theme.css", "utf8");
 
 function tokens(selector: RegExp): Record<string, string> {
   const block = css.match(new RegExp(`${selector.source}\\s*\\{([^}]*)\\}`))![1];
-  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6});/g)].map((m) => [m[1], m[2].toUpperCase()]));
+  return Object.fromEntries(
+    [...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6});/g)].map((m) => [m[1], m[2].toUpperCase()]),
+  );
 }
 
 function luminance(hex: string) {
