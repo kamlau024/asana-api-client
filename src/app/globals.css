@@ -1,2 +1,24 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+@import "./theme.css";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --color-brand-coral: var(--brand-coral);
+  --color-brand-pink: var(--brand-pink);
+  --color-on-brand: var(--on-brand);
+  --color-verb-get: var(--verb-get);
+  --color-verb-post: var(--verb-post);
+  --color-verb-put: var(--verb-put);
+  --color-verb-delete: var(--verb-delete);
+}
+
+@layer components {
+  .button--secondary {
+    --button-bg: var(--brand-pink);
+    --button-bg-hover: color-mix(in oklab, var(--brand-pink) 88%, var(--on-brand));
+    --button-bg-pressed: var(--button-bg-hover);
+    --button-fg: var(--on-brand);
+  }
+}

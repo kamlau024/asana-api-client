@@ -1,0 +1,69 @@
+/*
+ * Asana's brand colors mapped onto HeroUI's theme variables.
+ * Values that are not in the brand guide are marked "derived": they are brand
+ * colors shifted just enough to stay readable, which theme.test.ts checks.
+ */
+:root,
+.light {
+  --brand-coral: #FF584A;
+  --brand-pink: #FFC9FF;
+  --on-brand: #0B0505;
+
+  --verb-get: #9EDCF2;
+  --verb-post: #9EF2A4;
+  --verb-put: #FFB469;
+  --verb-delete: #FFADCD;
+
+  --background: #F3F3F3;
+  --foreground: #0B0505;
+  --surface: #FFFFFF;
+  --surface-secondary: #F7F6F6; /* derived */
+  --surface-tertiary: #EEECEC; /* derived */
+  --overlay: #FFFFFF;
+  --muted: #5F5A5A; /* derived */
+  --default: #EAE8E8; /* derived */
+  --default-foreground: #0B0505;
+  --border: #D7D9DB;
+  --separator: #E3E2E2; /* derived */
+
+  --accent: #0B0505;
+  --accent-foreground: #FFFFFF;
+  --focus: #0071FF;
+
+  --success: #9EF2A4;
+  --success-foreground: #0B0505;
+  --warning: #FFB469;
+  --warning-foreground: #0B0505;
+  --danger: #C4006A; /* derived from Magenta */
+  --danger-foreground: #FFFFFF;
+
+  --field-foreground: #0B0505;
+  --field-background: #FFFFFF;
+  --field-border-width: 1px;
+  --field-border: #B5B1B1; /* derived */
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #0B0505;
+  --foreground: #FFFFFF;
+  --surface: #1A1313; /* derived */
+  --surface-secondary: #241C1C; /* derived */
+  --surface-tertiary: #2E2525; /* derived */
+  --overlay: #1F1717; /* derived */
+  --muted: #B8B1B1; /* derived */
+  --default: #332A2A; /* derived */
+  --default-foreground: #FFFFFF;
+  --border: #433939; /* derived */
+  --separator: #332A2A; /* derived */
+
+  --accent: #FFFFFF;
+  --accent-foreground: #0B0505;
+
+  --danger: #FFADCD;
+  --danger-foreground: #0B0505;
+
+  --field-foreground: #FFFFFF;
+  --field-background: #120B0B; /* derived */
+  --field-border: #6B6060; /* derived */
+}

@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <main>
+    <section>
       <h1>Asana API Client</h1>
-    </main>
+    </section>
   );
 }
