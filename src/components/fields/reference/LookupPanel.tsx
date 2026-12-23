@@ -20,12 +20,13 @@ type Props = {
   reference: Reference;
   given: ParentValues;
   chosen: string[];
-  isMultiple: boolean;
   search: string;
   onSearchChange: (search: string) => void;
   /** Set when the search text is one or more complete IDs. */
   typedIds: Choice[];
   onChoose: (choices: Choice[]) => void;
+  /** Set when several can be chosen. */
+  onRemove?: (id: string) => void;
 };
 
 type Option = { key: string; title: string; note?: string; choices: Choice[] };
@@ -34,8 +35,7 @@ const ME: Choice = { id: "me", name: "Me" };
 
 /** Finds objects by name. Everything here only steers the search until a choice is made. */
 export function LookupPanel(props: Props) {
-  const { type, onTypeChange, reference, given, chosen, isMultiple, search, onSearchChange, typedIds, onChoose } =
-    props;
+  const { type, onTypeChange, reference, given, chosen, search, onSearchChange, typedIds, onChoose, onRemove } = props;
   const { token } = useToken();
   const { chain, known, names, missing, choose } = useParents({ type, reference, given, token });
   const lookup = useLookup({ type: type ?? "job", known, search, isOpen: true, token });
@@ -76,13 +76,18 @@ export function LookupPanel(props: Props) {
           aria-label="Choices"
           className="max-h-64 overflow-y-auto empty:hidden"
           items={options}
-          selectionMode={isMultiple ? "multiple" : "single"}
+          selectionMode={onRemove ? "multiple" : "single"}
           selectedKeys={chosen}
+          // Escape closes the panel. By default it would also empty the selection.
+          escapeKeyBehavior="none"
           onSelectionChange={(keys) => {
+            if (keys === "all") return;
             const next = keys as Set<string>;
-            // A single choice pressed again is removed from the set, but is still what the user wants.
-            const pressed = [...next].find((key) => !chosen.includes(key)) ?? chosen.find((key) => !next.has(key));
-            const option = options.find((o) => o.key === pressed);
+            const added = [...next].find((key) => !chosen.includes(key));
+            const removed = chosen.find((key) => !next.has(key));
+            if (added === undefined && removed !== undefined && onRemove) return onRemove(removed);
+            // Pressing a single choice again removes it from the set, but it is still what the user wants.
+            const option = options.find((o) => o.key === (added ?? removed));
             if (option) onChoose(option.choices);
           }}
         >

@@ -1,9 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { JsonValue } from "@/lib/request/build";
 import type { FieldSchema } from "@/lib/spec/types";
+import { resetStorage, stubAsana } from "../../../tests/asana-stub";
+import { clearLookups, rememberParent } from "@/lib/lookup/memory";
 import { SchemaField } from "./SchemaField";
 
 /** Renders a field that keeps its own value, and reports the latest one. */
@@ -234,5 +236,52 @@ describe("files", () => {
     await user.upload(screen.getByLabelText(/File/), new File([new Uint8Array(4 * 1024 * 1024 + 1)], "big.bin"));
     expect(onFile).toHaveBeenLastCalledWith(null);
     expect(screen.getByText(/up to 4 MB/)).toBeInTheDocument();
+  });
+});
+
+describe("custom fields", () => {
+  const schema: FieldSchema = { kind: "map", keyRef: { types: ["custom_field"] } };
+  const priority = { gid: "30", name: "Priority" };
+  const choose = async (user: ReturnType<typeof userEvent.setup>, button: RegExp, option: RegExp) => {
+    await user.click(screen.getByRole("button", { name: button }));
+    await user.click(await screen.findByRole("option", { name: option }));
+  };
+  beforeEach(() => {
+    resetStorage();
+    act(clearLookups);
+    act(() => rememberParent("workspace", "1"));
+    stubAsana({
+      typeaheadForWorkspace: () => [priority, { gid: "31", name: "Effort" }],
+      getCustomField: ({ path }) => ({ gid: path.custom_field_gid, enum_options: [{ gid: "40", name: "High" }] }),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  test("the field and its option are found by name", async () => {
+    const { value, user } = setup(schema, { name: "custom_fields" });
+    await user.click(screen.getByRole("button", { name: "Add row" }));
+    await user.click(screen.getByRole("radio", { name: "Option" }));
+    expect(screen.getByText("Choose a custom field first.")).toBeInTheDocument();
+    await choose(user, /^Custom field/, /Priority/);
+    await choose(user, /^Option/, /High/);
+    expect(value()).toEqual({ "30": "40" });
+
+    // An option belongs to one field, so it cannot follow to another.
+    await choose(user, /^Custom field/, /Effort/);
+    expect(value()).toBeUndefined();
+  });
+
+  test("a typed value stays when the field changes, and saved rows load", async () => {
+    const { value, user } = setup(schema, { name: "custom_fields", value: { "30": "hello" } });
+    expect(screen.getByRole("textbox", { name: "Value" })).toHaveValue("hello");
+    await choose(user, /^Custom field/, /Effort/);
+    expect(value()).toEqual({ "31": "hello" });
+  });
+
+  test("rich text fields have no options, and other maps keep typed keys", async () => {
+    const { user } = setup(schema, { name: "html_custom_fields" });
+    await user.click(screen.getByRole("button", { name: "Add row" }));
+    expect(screen.getByRole("button", { name: /^Custom field/ })).toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: "Option" })).toBeNull();
   });
 });

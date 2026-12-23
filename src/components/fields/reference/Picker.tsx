@@ -13,9 +13,9 @@ export type PickerProps = {
   given?: ParentValues;
   /** IDs chosen so far. */
   chosen: string[];
-  /** Stays open so that more can be chosen. */
-  isMultiple?: boolean;
   onChoose: (choices: Choice[]) => void;
+  /** Lets several be chosen: the panel stays open, and choosing one again removes it. */
+  onRemove?: (id: string) => void;
   /** The button that opens the panel. */
   children: ReactNode;
 };
@@ -27,7 +27,8 @@ function idsIn(text: string, { types }: Reference, isMultiple: boolean): Choice[
 }
 
 /** A button that opens a panel for finding objects by name. */
-export function Picker({ reference, given = {}, chosen, isMultiple = false, onChoose, children }: PickerProps) {
+export function Picker({ reference, given = {}, chosen, onChoose, onRemove, children }: PickerProps) {
+  const isMultiple = !!onRemove;
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<LookupType | null>(null);
@@ -60,11 +61,11 @@ export function Picker({ reference, given = {}, chosen, isMultiple = false, onCh
             reference={reference}
             given={given}
             chosen={chosen}
-            isMultiple={isMultiple}
             search={search}
             onSearchChange={setSearch}
             typedIds={typedIds}
             onChoose={choose}
+            onRemove={onRemove}
           />
         </Popover.Dialog>
       </Popover.Content>

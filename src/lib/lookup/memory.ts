@@ -30,8 +30,10 @@ export function useNames(): Record<string, string> {
   return useSyncExternalStore(names.subscribe, names.get, names.getServer);
 }
 
+/** An ID typed by hand comes without a name, and must not replace one that is known. */
 export function rememberNames(choices: Choice[]): void {
-  names.set({ ...names.get(), ...Object.fromEntries(choices.map((c) => [c.id, c.name])) });
+  const named = choices.filter((c) => c.name !== c.id);
+  if (named.length) names.set({ ...names.get(), ...Object.fromEntries(named.map((c) => [c.id, c.name])) });
 }
 
 /** The parents last used to narrow a lookup. */

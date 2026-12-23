@@ -2,13 +2,15 @@
 
 import { Button, Disclosure, Input, Label, TextArea, TextField } from "@heroui/react";
 import { Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
+import type { Reference } from "@/lib/lookup/types";
 import type { JsonValue } from "@/lib/request/build";
 import { placeholderFor } from "@/lib/request/placeholder";
 import { variantIndex } from "@/lib/request/schema-values";
 import type { Field, FieldSchema } from "@/lib/spec/types";
 import { ChoiceGroup } from "./ChoiceGroup";
 import { FieldGroup, FieldHelp, FieldName, FieldProblem, fieldId, type FieldProps } from "./FieldParts";
+import { ReferenceControl } from "./reference/ReferenceField";
 import { SchemaField } from "./SchemaField";
 
 type JsonObject = { [key: string]: JsonValue };
@@ -58,13 +60,14 @@ export function ObjectField(props: FieldProps & { fields: Field[] }) {
   );
 }
 
-type RowType = "text" | "number" | "json";
+type RowType = "text" | "number" | "json" | "option";
 type MapRow = { key: string; type: RowType; text: string };
 const ROW_TYPES = [
   { id: "text", label: "Text" },
   { id: "number", label: "Number" },
   { id: "json", label: "JSON" },
 ];
+const OPTION = { id: "option", label: "Option" };
 
 function toRow([key, value]: [string, JsonValue]): MapRow {
   if (typeof value === "string") return { key, type: "text", text: value };
@@ -75,7 +78,7 @@ function toRow([key, value]: [string, JsonValue]): MapRow {
 /** Undefined means the row is blank; an error means it cannot be sent. */
 function rowValue({ type, text }: MapRow): { value?: JsonValue; error?: string } {
   if (text.trim() === "") return {};
-  if (type === "text") return { value: text };
+  if (type === "text" || type === "option") return { value: text };
   if (type === "number") {
     const value = Number(text);
     return Number.isFinite(value) ? { value } : { error: "This is not a number, so the row is not sent." };
@@ -88,7 +91,11 @@ function rowValue({ type, text }: MapRow): { value?: JsonValue; error?: string }
 }
 
 /** Rows of key and value, for objects whose keys the caller chooses. */
-export function KeyValueEditor(props: FieldProps) {
+export function KeyValueEditor(props: FieldProps & { keyRef?: Reference }) {
+  const { keyRef } = props;
+  const id = useId();
+  // Rich text custom fields cannot be dropdowns.
+  const types = keyRef && !props.field.name.startsWith("html_") ? [...ROW_TYPES, OPTION] : ROW_TYPES;
   const [rows, setRows] = useState(() => Object.entries(asObject(props.value)).map(toRow));
   const update = (next: MapRow[]) => {
     setRows(next);
@@ -113,19 +120,41 @@ export function KeyValueEditor(props: FieldProps) {
             className="flex flex-col gap-2 rounded-xl border border-border p-3"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <TextField
-                aria-label="Key"
-                className="min-w-32 flex-1"
-                value={row.key}
-                onChange={(key) => patch(i, { key })}
-              >
-                <Input fullWidth placeholder="Key, e.g. a custom field id" />
-              </TextField>
+              {keyRef ? (
+                <div className="min-w-56 flex-1">
+                  <div id={`${id}-key-${i}`} className="pb-1 text-xs font-medium">
+                    Custom field
+                  </div>
+                  <ReferenceControl
+                    labelledBy={`${id}-key-${i}`}
+                    clearLabel="Clear custom field"
+                    reference={keyRef}
+                    value={row.key}
+                    // An option belongs to one field, so it cannot follow to another.
+                    onChange={(key = "") => patch(i, { key, ...(row.type === "option" && { text: "" }) })}
+                  />
+                </div>
+              ) : (
+                <TextField
+                  aria-label="Key"
+                  className="min-w-32 flex-1"
+                  value={row.key}
+                  onChange={(key) => patch(i, { key })}
+                >
+                  <Input fullWidth placeholder="Key, e.g. a custom field id" />
+                </TextField>
+              )}
               <ChoiceGroup
                 label="Value type"
-                options={ROW_TYPES}
+                options={types}
                 value={row.type}
-                onChange={(type) => patch(i, { type: type as RowType })}
+                onChange={(type) =>
+                  // An option's ID means nothing as a typed value, nor the reverse.
+                  patch(i, {
+                    type: type as RowType,
+                    ...((type === "option") !== (row.type === "option") && { text: "" }),
+                  })
+                }
               />
               <Button
                 isIconOnly
@@ -137,12 +166,32 @@ export function KeyValueEditor(props: FieldProps) {
                 <Trash2 />
               </Button>
             </div>
-            <TextField aria-label="Value" fullWidth value={row.text} onChange={(text) => patch(i, { text })}>
-              <Input
-                fullWidth
-                placeholder={row.type === "json" ? '["12345", "67890"]' : row.type === "number" ? "e.g. 5.2" : "Value"}
-              />
-            </TextField>
+            {row.type !== "option" ? (
+              <TextField aria-label="Value" fullWidth value={row.text} onChange={(text) => patch(i, { text })}>
+                <Input
+                  fullWidth
+                  placeholder={
+                    row.type === "json" ? '["12345", "67890"]' : row.type === "number" ? "e.g. 5.2" : "Value"
+                  }
+                />
+              </TextField>
+            ) : row.key ? (
+              <div>
+                <div id={`${id}-option-${i}`} className="pb-1 text-xs font-medium">
+                  Option
+                </div>
+                <ReferenceControl
+                  labelledBy={`${id}-option-${i}`}
+                  clearLabel="Clear option"
+                  reference={{ types: ["enum_option"] }}
+                  given={{ custom_field: row.key }}
+                  value={row.text}
+                  onChange={(text = "") => patch(i, { text })}
+                />
+              </div>
+            ) : (
+              <p className="text-xs text-muted">Choose a custom field first.</p>
+            )}
             {error && <FieldProblem>{error}</FieldProblem>}
           </div>
         );

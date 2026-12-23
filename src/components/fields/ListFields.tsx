@@ -2,7 +2,7 @@
 
 import { Button, ComboBox, Input, Label, ListBox, Tag, TagGroup, TextField } from "@heroui/react";
 import { Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import type { JsonValue } from "@/lib/request/build";
 import { humanize, placeholderFor } from "@/lib/request/placeholder";
 import type { FieldSchema } from "@/lib/spec/types";
@@ -83,14 +83,23 @@ export function TagInput(props: FieldProps) {
   );
 }
 
-function ChosenTags({ label, values, onChange }: { label: string; values: string[]; onChange: (v: string[]) => void }) {
+type ChosenTagsProps = {
+  label: string;
+  values: string[];
+  onChange: (values: string[]) => void;
+  /** What to show for a value, if not the value itself. */
+  show?: (value: string) => ReactNode;
+  textOf?: (value: string) => string;
+};
+
+export function ChosenTags({ label, values, onChange, show = (v) => v, textOf = (v) => v }: ChosenTagsProps) {
   if (!values.length) return null;
   return (
     <TagGroup aria-label={label} size="sm" onRemove={(keys) => onChange(values.filter((v) => !keys.has(v)))}>
       <TagGroup.List>
         {values.map((v) => (
-          <Tag key={v} id={v} textValue={v}>
-            {v}
+          <Tag key={v} id={v} textValue={textOf(v)}>
+            {show(v)}
             <Tag.RemoveButton />
           </Tag>
         ))}
