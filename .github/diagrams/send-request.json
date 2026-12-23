@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Send a request",
+    "output": "send-request.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/kamlau024/asana-api-client.git",
+      "revision": "5c777bb39180f867434ac0297d248a476a656316"
+    },
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "token"
+        },
+        "emphasis": {
+          "label": "request"
+        },
+        "return": {
+          "label": "answer"
+        },
+        "default": {
+          "label": "your action"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "type": "frontend",
+      "label": "Endpoint page",
+      "sublabel": "one per operation",
+      "sources": [
+        {
+          "path": "src/components/endpoint/EndpointView.tsx",
+          "line": 1,
+          "end_line": 70
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "Browser storage",
+      "sublabel": "this browser only",
+      "sources": [
+        {
+          "path": "src/lib/storage/hooks.ts",
+          "line": 26,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "type": "backend",
+      "label": "Relay",
+      "sublabel": "/api/relay",
+      "sources": [
+        {
+          "path": "src/lib/relay/handler.ts",
+          "line": 46,
+          "end_line": 73
+        }
+      ]
+    },
+    {
+      "id": "asana",
+      "type": "external",
+      "icon": "cloud",
+      "label": "Asana API",
+      "sublabel": "app.asana.com",
+      "sources": [
+        {
+          "path": "src/lib/relay/handler.ts",
+          "line": 126,
+          "end_line": 142
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "storage",
+      "to": "page",
+      "y": 160,
+      "label": "saved token",
+      "variant": "security"
+    },
+    {
+      "id": "m2",
+      "from": "you",
+      "to": "page",
+      "y": 200,
+      "label": "fill in, then send",
+      "variant": "default"
+    },
+    {
+      "id": "m3",
+      "from": "page",
+      "to": "relay",
+      "y": 240,
+      "label": "operation ID + inputs + token",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m4",
+      "from": "relay",
+      "to": "asana",
+      "y": 280,
+      "label": "the built request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m5",
+      "from": "asana",
+      "to": "relay",
+      "y": 320,
+      "label": "status, headers, body",
+      "variant": "return"
+    },
+    {
+      "id": "m6",
+      "from": "relay",
+      "to": "page",
+      "y": 360,
+      "label": "full exchange, token masked",
+      "variant": "return"
+    },
+    {
+      "id": "m7",
+      "from": "page",
+      "to": "you",
+      "y": 400,
+      "label": "tables and headers",
+      "variant": "return"
+    }
+  ]
+}

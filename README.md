@@ -35,28 +35,52 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>, go to **Settings** and save your token.
+Open <http://localhost:3000>, then follow the steps in [Use it](#use-it).
 
 > [!WARNING]
 > Requests run against your real Asana data. The app asks for confirmation before a `DELETE`, but not before other changes. Use a test workspace when you can.
 
+## Use it
+
+### 1. Save your token
+
+1. In Asana's [developer console](https://app.asana.com/0/my-apps), create a Personal Access Token and copy it.
+2. In the app, open **Settings** (the gear at the top right), paste the token and select **Save token**.
+3. Select **Test connection**. The app asks Asana who you are and shows "Connected as" with your name.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/diagrams/save-token-dark.svg">
+  <img alt="Sequence: you paste the token in Settings, which stores it in the browser. Test connection sends it through the relay to Asana, and the answer comes back as Connected as your name" src=".github/diagrams/save-token-light.svg">
+</picture>
+
+### 2. Fill in an endpoint, and find IDs by name
+
+Choose an endpoint in **API Resources** and fill in its inputs. When one needs the ID of an Asana object, open its picker and type part of the name. Some objects live inside others, so the picker may first ask for a workspace or project. Lists are kept in memory for five minutes, so opening the same one again sends nothing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/diagrams/find-id-dark.svg">
+  <img alt="Sequence: you open the picker and type a name, the relay asks Asana for the matching list, and the object you choose fills the input with its ID" src=".github/diagrams/find-id-light.svg">
+</picture>
+
+### 3. Send the request
+
+Select the button named after the action, such as **Get multiple projects**. A `DELETE` asks you to confirm first. The results show Asana's status, headers and body, and the `curl` command for the same request.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/diagrams/send-request-dark.svg">
+  <img alt="Sequence: the page sends the operation ID, your inputs and the token to the relay, which calls Asana and returns the full exchange with the token masked" src=".github/diagrams/send-request-light.svg">
+</picture>
+
 ## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/diagrams/architecture-dark.svg">
+  <img alt="Architecture: Settings, browser storage, the endpoint pages and the ID picker run in your browser. They call the relay on the app's server, which looks up the operation and calls the Asana API" src=".github/diagrams/architecture-light.svg">
+</picture>
 
 Asana's browser rules hide most response headers from web pages. To show all of them, the page sends each request to a small relay on the app's own server, and the relay calls Asana.
 
-```mermaid
-sequenceDiagram
-    participant Page as Endpoint page
-    participant Relay as /api/relay
-    participant Asana as app.asana.com
-    Page->>Relay: Operation id, inputs and token
-    Relay->>Relay: Look up the operation and build the URL
-    Relay->>Asana: The request
-    Asana-->>Relay: Status, headers and body
-    Relay-->>Page: The full exchange, with the token masked
-```
-
-The relay accepts operation ids, not URLs, so it can only call endpoints in the Asana spec.
+The relay accepts operation IDs, not URLs, so it can only call endpoints in the Asana spec. It refuses requests that do not come from the app's own pages, and masks the token in what it sends back.
 
 The endpoint pages are not written by hand. A script turns the spec into one small JSON file per endpoint, and a single page template renders them all:
 
