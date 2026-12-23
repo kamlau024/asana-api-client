@@ -6,6 +6,7 @@ import { CodeBlock } from "@/components/common/CodeBlock";
 import { Section } from "@/components/common/Section";
 import { TokenNotice } from "@/components/common/TokenNotice";
 import { ResultsPanel } from "@/components/results/ResultsPanel";
+import { LookupProvider } from "@/lib/lookup/context";
 import { toRequestInput } from "@/lib/request/form";
 import { previewCurl } from "@/lib/request/preview";
 import { useExecute } from "@/lib/request/use-execute";
@@ -38,15 +39,17 @@ export function EndpointView({ endpoint }: { endpoint: Endpoint }) {
         <div className="grid items-start gap-5 @4xl:grid-cols-2">
           {/* Text typed before React takes over the page would be lost, so the inputs wait for it. */}
           <fieldset disabled={!ready} className="flex min-w-0 flex-col gap-4">
-            <EndpointForm
-              // Some inputs keep unfinished text of their own. A new key makes them start again
-              // when the inputs are reset, and when saved values load after the first render.
-              key={`${resets}-${ready}`}
-              endpoint={endpoint}
-              values={values}
-              onChange={setValues}
-              onFile={setFile}
-            />
+            <LookupProvider endpoint={endpoint} values={values}>
+              <EndpointForm
+                // Some inputs keep unfinished text of their own. A new key makes them start again
+                // when the inputs are reset, and when saved values load after the first render.
+                key={`${resets}-${ready}`}
+                endpoint={endpoint}
+                values={values}
+                onChange={setValues}
+                onFile={setFile}
+              />
+            </LookupProvider>
             <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-2 border-t border-border bg-background px-1 py-3">
               <Messages errors={errors} warnings={warnings} />
               <ExecuteButton

@@ -4,6 +4,7 @@ import { findEndpoint } from "@/lib/spec/load";
 import type { ParentValues } from "./parents";
 import { requestedFields, RULES } from "./rules";
 import type { Choice, LookupType } from "./types";
+import { capitalize } from "./words";
 
 export const PAGE_SIZE = 100;
 const MAX_TEXT = 80;
@@ -77,4 +78,3 @@ function textAt(value: unknown, path: string): string {
 }
 
 const shorten = (text: string) => (text.length > MAX_TEXT ? `${text.slice(0, MAX_TEXT - 1)}…` : text);
-export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
